@@ -29,8 +29,13 @@ import { readFileSync } from 'node:fs';
 const SHOP_HOST = process.env.SHOP_HOST || 'meowerair.myshopify.com';
 const SITE = process.env.SITE_URL || 'https://meowerair.com';
 const EXPECTED_HOSTNAME = process.env.STOREFRONT_HOSTNAME || 'meowerair.com';
-const UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+/**
+ * **别改成浏览器 UA。** 2026-12-03 实测：Shopify 前面那层机器人识别对
+ * 「浏览器 UA + Accept-Encoding」的 curl 一律回 403（同一个 URL 换成非浏览器
+ * UA 或去掉 `--compressed` 就 200），于是自检会把 403 误判成「跳转主题没装」，
+ * 白折腾一轮。用自己名字的 UA，Shopify 反而痛快放行。
+ */
+const UA = 'MeowerRedirectCheck/1.0 (+https://meowerair.com)';
 
 const ok = (msg) => console.log(`  \x1b[32m✓\x1b[0m ${msg}`);
 const bad = (msg) => console.log(`  \x1b[31m✗\x1b[0m ${msg}`);
@@ -116,6 +121,12 @@ if (root.error) {
 if (root.status === '302' && root.redirect.includes('/password')) {
   fail(`根路径 302 → ${root.redirect}：密码保护还开着，跳转代码不会执行`);
   info('后台 → 在线商店 → 偏好设置 → 取消「密码保护」');
+} else if (/^(403|429|503)$/.test(root.status)) {
+  // 被 Shopify 的机器人识别挡了。这不代表配置有问题，别报「主题没装」——
+  // 之前就是这么误判的，害得把线上已经好使的跳转当成坏的。
+  console.error(`\x1b[33m${SHOP_HOST} 返回 ${root.status}，被 Shopify 挡在门外\x1b[0m`);
+  console.error('这是网络/风控问题，不是配置问题：过几分钟重跑，或换掉 UA（见本文件 UA 注释）。\n');
+  process.exit(2);
 } else if (root.status !== '200') {
   fail(`根路径返回 ${root.status}（期望 200）`);
 } else {

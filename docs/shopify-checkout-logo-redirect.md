@@ -1,23 +1,40 @@
 # 结账页点 Logo 返回 meowerair.com（而不是 Shopify 页面）
 
-## 零、2026-11-25 回归：跳转又没了（先看这一节）
+## 零、当前状态：跳转是好的（2026-12-03 复核，先看这一节）
 
-线上实测（`npm run check:redirect`）：
+**结论：线上现在就是跳的，不用再改。** 2026-12-03 用真浏览器（headless Chromium，
+不是 curl）实测：
 
-| 检查 | 结果 |
+| 打开 | 落到 |
 |---|---|
-| `https://meowerair.myshopify.com/` | `200`，渲染的是市场主题 **Dwell**（theme id `188747940066`），**一点跳转代码都没有** |
-| `/collections/all`、`/products`、`/cart` | 都是 `200`，都没被送去主站 |
-| `/password` | `302`（密码保护是关的，这条没问题） |
+| `https://meowerair.myshopify.com/` | `https://meowerair.com/` |
+| `…myshopify.com/products/framed-cat-scratching-board` | `https://meowerair.com/products/woven-sisal-cat-scratcher` |
+| `…myshopify.com/collections/all` | `https://meowerair.com/products` |
+| `…myshopify.com/pages/about` | `https://meowerair.com/business` |
 
-也就是说 2026-11-14 配好的那套（下面的方案 A `theme.liquid` 片段，或方案 B 的跳转主题）
-**在换主题 / 更新主题时被覆盖了**。表现是：付款完成页（`myshopify.com/…/thank_you`）上的
-Logo 和「Continue shopping」落在 Shopify 的 Dwell 首页上，不再回 `meowerair.com`。
+线上发布的就是**方案 B 那套跳转主题**（theme id `189952196834`，不再是 Dwell），
+根路径 HTML 里带着 `storefrontHostname = "meowerair.com"` 和 13 条 `custom_redirects`，
+`src/data/products.js` 里 10 个 handle≠slug 的商品映射一条不缺，落地页都 200。
 
-### 现在的做法：上传这个已经配好的包
+### 但它看起来「还是没跳」的三种情况
 
-```text
-parked/shopify-headless-theme-meowerair.zip
+| 你看到的现象 | 真实原因 |
+|---|---|
+| 地址栏打 `meower.myshopify.com`，一片空白 / 404 | **这个店不存在**。真正的店铺域名是 `meowerair.myshopify.com`（少一个 `air`） |
+| 昨天还跳，今天不跳 | 换了主题编辑器里的预览、或者主题被换回 Dwell。`npm run check:redirect` 退出码 0 就没事 |
+| 打开 `…myshopify.com/cart/c/…`、`/checkouts/…`、`/orders/…` 没跳 | **本来就不该跳**。结账相关的路径故意不拦，否则付不了款 |
+
+> ⚠️ 2026-12-03 之前 `npm run check:redirect` 会误报红：脚本原来带浏览器 UA 去 curl，
+> Shopify 的风控对这种请求一律回 `403`，脚本把 403 当成「跳转主题没装」，
+> 于是线上明明是好的，自检却显示不通过。**现在已修**（换非浏览器 UA，遇到 403 直接报
+> 「被挡在门外」并以退出码 2 结束，不再误判成配置问题）。
+
+### 主题又丢了怎么复原
+
+复原包不再手工维护，用脚本从原版重新生成（配置内容与线上当前这套逐字节一致）：
+
+```bash
+npm run theme:zip          # → parked/shopify-headless-theme-meowerair.zip
 ```
 
 1. Shopify 后台 → **在线商店 → 模板 → 添加模板 → 上传 zip 文件** → 选它；
@@ -31,6 +48,9 @@ parked/shopify-headless-theme-meowerair.zip
   下面那 13 条 `custom_redirects` —— 上传+发布即可，不用再进主题编辑器手填；
 - 删掉 `.vscode/`、`README.md`、`LICENSE`、`package.json`；
 - 配色/字体/间距等设置全部写成 `settings_schema.json` 里的默认值，避免渲染时取到空值。
+
+`custom_redirects` 是脚本从 `src/data/products.js` 现算的，**以后加商品只要跑一次
+`npm run theme:zip` 再上传**，不会出现「新商品跳过去 404」。
 
 > 万一上传报「无效的主题文件」：改用 `parked/shopify-headless-theme.zip` 上传，
 > 再进 **主题编辑器 → 主题设置 → Storefront** 手填下面两段（内容完全一样）。
@@ -103,15 +123,15 @@ Shopify 结账页（`meowerair.myshopify.com/checkouts/...`）顶部的 Logo 是
 
 所以"改 Logo 链接"这条路不存在，**正确做法是让 Shopify 的根路径自己跳回 meowerair.com**。
 
-当前实测（2026-11-06，2026-11-25 复核）：
+当前实测（2026-11-06，2026-11-25 / 2026-12-03 复核）：
 
 | 请求 | 结果 |
 |---|---|
-| Storefront API 建购物车 → `checkoutUrl` | `https://meowerair.myshopify.com/cart/c/...`（2026-11-25 复核未变） |
-| `https://meowerair.myshopify.com/` | 2026-11-06：`302 → /password`（密码保护开着）；2026-11-25：`200` + Dwell 主题、无跳转（见「零」节） |
+| Storefront API 建购物车 → `checkoutUrl` | `https://meowerair.myshopify.com/cart/c/...`（未变） |
+| `https://meowerair.myshopify.com/` | 2026-11-06：`302 → /password`（密码保护开着）；2026-11-25：`200` + Dwell 主题、无跳转；**2026-12-03：`200` + 跳转主题，浏览器里已跳回主站**（见「零」节） |
 
-也就是说：客户在结账页点左上角 Meower，会落到 Shopify 的密码页 / 主题首页，
-而不是 meowerair.com。
+也就是说：结账页点左上角 Meower 会先落到 `meowerair.myshopify.com/`，
+再由跳转主题（JS）送回 `meowerair.com` —— 所以**主题一旦被换掉，这条路就断了**。
 
 ## 二、方案 A：主题首页跳转（推荐，10 分钟，不需要 Plus）
 
