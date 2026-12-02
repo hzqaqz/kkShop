@@ -16,13 +16,18 @@
 根路径 HTML 里带着 `storefrontHostname = "meowerair.com"` 和 13 条 `custom_redirects`，
 `src/data/products.js` 里 10 个 handle≠slug 的商品映射一条不缺，落地页都 200。
 
-### 但它看起来「还是没跳」的三种情况
+### 但它看起来「还是没跳」的四种情况
 
 | 你看到的现象 | 真实原因 |
 |---|---|
 | 地址栏打 `meower.myshopify.com`，一片空白 / 404 | **这个店不存在**。真正的店铺域名是 `meowerair.myshopify.com`（少一个 `air`） |
+| **自己的浏览器**打开还是 Dwell 商城，无痕窗口却正常跳 | **后台预览态**：这个浏览器登录着 Shopify 后台，地址栏带着 `?preview_theme_id=…`（自动补全 / 书签 / 恢复的标签页都会带上）。主题代码第一行 `if (!window.Shopify.designMode)` 就是为这种情况跳过的——不然后台编辑主题时预览会被弹走。**真实客户不会有这个登录态，看到的就是正常跳转**（2026-12-03 实测确认） |
 | 昨天还跳，今天不跳 | 换了主题编辑器里的预览、或者主题被换回 Dwell。`npm run check:redirect` 退出码 0 就没事 |
 | 打开 `…myshopify.com/cart/c/…`、`/checkouts/…`、`/orders/…` 没跳 | **本来就不该跳**。结账相关的路径故意不拦，否则付不了款 |
+
+> 判断「是配置坏了」还是「你自己看到的假象」，最省事的办法就一句：**开无痕窗口**打开
+> `https://meowerair.myshopify.com/?cb=1`。无痕跳、普通窗口不跳 = 预览态，不是 bug。
+> 想两台都干净：管理员浏览器和客户视角浏览器分开（或用 Chrome 的「个人资料」分离）。
 
 > ⚠️ 2026-12-03 之前 `npm run check:redirect` 会误报红：脚本原来带浏览器 UA 去 curl，
 > Shopify 的风控对这种请求一律回 `403`，脚本把 403 当成「跳转主题没装」，
