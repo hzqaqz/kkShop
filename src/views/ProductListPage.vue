@@ -2,7 +2,6 @@
 import { computed, nextTick, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import SiteBreadcrumbs from '../components/SiteBreadcrumbs.vue';
-import ProductFromPrice from '../components/ProductFromPrice.vue';
 import SiteHeader from '../components/SiteHeader.vue';
 import { useSeo } from '../composables/useSeo';
 import { contactEmailHref } from '../data/siteInfo';
@@ -33,7 +32,8 @@ const categories = shopCategories.map((category) => ({
   description: category.description,
   products: getShopProducts(category.id).map((product) => ({
     name: product.label,
-    image: product.image,
+    // Same artwork as the Shop mega menu, so the listing and the dropdown match.
+    image: product.navImage ?? product.image,
     shopifyHandle: product.shopifyHandle ?? '',
     priceFallback: product.priceFallback ?? '',
     to: { name: 'product-detail', params: { productId: product.id } },
@@ -158,8 +158,6 @@ watch(activeId, () => nextTick(centreActiveCategory));
           >
             <img :src="product.image" :alt="product.name" loading="lazy" decoding="async" />
             <h3>{{ product.name }}</h3>
-            <ProductFromPrice :handle="product.shopifyHandle" :fallback="product.priceFallback" />
-            <span>View product</span>
           </RouterLink>
         </div>
 
@@ -219,7 +217,7 @@ watch(activeId, () => nextTick(centreActiveCategory));
 
 .shop-eyebrow {
   margin: 0 0 12px;
-  color: #d9eee8;
+  color: #d4ebe5;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.1em;

@@ -6,12 +6,12 @@ import { Droplets, Gauge, Wind } from 'lucide-vue-next';
 const sellingPoints = [
   {
     title: 'Commercial-scale extraction.',
-    text: 'A rated 1.25 kg/h, up to 50 L/day at high temperature and a maximum capacity of 60 L/day.',
+    text: 'A rated 1.25 kg/h (2.76 lb/h), up to 50 L/day (105.7 pints/day) at high temperature and a maximum capacity of 60 L/day (126.8 pints/day).',
     icon: Droplets,
   },
   {
     title: 'Air that keeps moving.',
-    text: '320 m³/h of airflow carries dried air through warehouses, basements and garages rather than one corner.',
+    text: '320 m³/h (188 CFM) of airflow carries dried air through warehouses, basements and garages rather than one corner.',
     icon: Wind,
   },
   {
@@ -100,9 +100,9 @@ const spaces = [
 
 <style scoped>
 .commercial-dehumidifier {
-  --commercial-ink: #324f54;
+  --commercial-ink: #334c51;
   --commercial-accent: #5f858d;
-  --commercial-tint: #bfd8dc;
+  --commercial-tint: #d4ebe5;
   --band: #eef4f5;
   --price-ink: var(--commercial-ink);
   --price-muted: var(--commercial-accent);
@@ -127,7 +127,7 @@ const spaces = [
   min-height: clamp(610px, 54vw, 780px);
   /* No bottom padding: the selling-points bar closes the hero. */
   padding: clamp(130px, 12vw, 190px) max(7vw, calc((100vw - 1440px) / 2)) 0;
-  background: linear-gradient(112deg, #d5e8ea 0%, #eff6f6 56%, #fff 100%);
+  background: linear-gradient(112deg, #d4ebe5 0%, #eff6f6 56%, #fff 100%);
 }
 
 .commercial-hero-copy {
@@ -213,7 +213,7 @@ const spaces = [
 .commercial-selling-point p {
   max-width: 300px;
   margin: 0;
-  color: #3f6167;
+  color: #334c51;
   font-size: 15px;
   line-height: 1.5;
 }

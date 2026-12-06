@@ -5,6 +5,7 @@ import { useCart } from '../composables/useCart';
 import { formatMoney } from '../composables/useShopify';
 import { useShopifyProduct } from '../composables/useShopifyPrices';
 import { useVariantSelection } from '../composables/useVariantSelection';
+import ProductHeroBuyBox from './ProductHeroBuyBox.vue';
 import ProductPriceTag from './ProductPriceTag.vue';
 import { getProduct } from '../data/products';
 import { contactEmailHref } from '../data/siteInfo';
@@ -12,15 +13,15 @@ import { contactEmailHref } from '../data/siteInfo';
 /**
  * Festive plaid pet bed.
  *
- * Sizes and dimensions come from the seller: small 40 × 30 × 20 cm, medium
- * 50 × 40 × 25 cm, large 60 × 50 × 30 cm.
+ * Sizes and dimensions come from the seller: small 40 × 30 × 20 cm (15.7 × 11.8 × 7.9 in), medium
+ * 50 × 40 × 25 cm (19.7 × 15.7 × 9.8 in), large 60 × 50 × 30 cm (23.6 × 19.7 × 11.8 in).
  */
 const sizes = [
   {
     id: 'small',
     name: 'Small',
     fit: 'Cat size',
-    dimensions: '40 × 30 × 20 cm',
+    dimensions: '40 × 30 × 20 cm (15.7 × 11.8 × 7.9 in)',
     note: 'Cosy and secure for cats and small pets.',
     image: '/images/products/christmas-pet-bed/small.webp',
     alt: 'A grey tabby cat curled up in the small festive plaid pet bed',
@@ -29,7 +30,7 @@ const sizes = [
     id: 'medium',
     name: 'Medium',
     fit: 'Beagle size',
-    dimensions: '50 × 40 × 25 cm',
+    dimensions: '50 × 40 × 25 cm (19.7 × 15.7 × 9.8 in)',
     note: 'Spacious and supportive for medium dogs.',
     image: '/images/products/christmas-pet-bed/medium.webp',
     alt: 'A beagle lying in the medium festive plaid pet bed',
@@ -38,7 +39,7 @@ const sizes = [
     id: 'large',
     name: 'Large',
     fit: 'Labrador size',
-    dimensions: '60 × 50 × 30 cm',
+    dimensions: '60 × 50 × 30 cm (23.6 × 19.7 × 11.8 in)',
     note: 'Roomy and comfortable for large dogs.',
     image: '/images/products/christmas-pet-bed/large.webp',
     alt: 'A labrador resting in the large festive plaid pet bed',
@@ -128,41 +129,20 @@ const features = [
 
 <template>
   <div class="petbed-page">
-    <section class="petbed-hero" aria-labelledby="petbed-title">
-      <div class="petbed-hero-copy">
-        <p class="petbed-eyebrow">Festive collection</p>
-        <h1 id="petbed-title">Meower Christmas Plaid Bolster Cat &amp; Dog Bed, Washable Cushion</h1>
-        <p class="petbed-lead">
-          A warm bed for the spot your pet has already chosen: festive plaid outside, short plush
-          inside with a PP cotton fill, raised bolsters to curl against and red pom-poms along the
-          rim. Warm enough for winter, comfortable all year, in three sizes from cats to
-          labradors.
-        </p>
+    <ProductHeroBuyBox product-id="christmas-pet-bed" />
 
-        <ul class="petbed-hero-sizes" aria-label="Available sizes">
-          <li v-for="size in sizes" :key="size.id">
-            <strong>{{ size.name }}</strong>
-            {{ size.dimensions }}
-          </li>
-        </ul>
-
-        <ProductPriceTag :handle="shopifyHandle" note="Small · Medium · Large" />
-
-        <div class="petbed-hero-actions">
-          <a class="petbed-cta petbed-cta--primary" href="#petbed-sizes">Choose your size</a>
-          <a class="petbed-cta petbed-cta--ghost" :href="contactEmailHref">Ask about this bed</a>
-        </div>
-      </div>
-
+    <section class="petbed-fullimage" aria-label="A Little Gift, A Lot of Comfort">
       <img
-        class="petbed-hero-media"
-        src="/images/products/christmas-pet-bed/hero-sizes.webp"
+        class="petbed-fullimage-media"
+        src="/images/carousel/hero-festive-bed.webp"
         width="1600"
-        height="1067"
-        alt="The festive plaid pet bed in small, medium and large, with a cat, a beagle and a labrador"
-        loading="eager"
+        height="1066"
+        alt="A cream Ragdoll cat lying in the red and cream plaid Christmas pet bed in a sunlit living room"
+        loading="lazy"
         decoding="async"
       />
+      <span class="petbed-fullimage-scrim" aria-hidden="true"></span>
+      <h2 class="petbed-fullimage-title">A Little Gift,<br />A Lot of Comfort</h2>
     </section>
 
     <section id="petbed-sizes" class="petbed-section" aria-labelledby="petbed-sizes-title">
@@ -244,7 +224,7 @@ const features = [
         <dl class="petbed-specs">
           <div>
             <dt>Sizes</dt>
-            <dd>Small 40 × 30 × 20 cm · Medium 50 × 40 × 25 cm · Large 60 × 50 × 30 cm</dd>
+            <dd>Small 40 × 30 × 20 cm (15.7 × 11.8 × 7.9 in) · Medium 50 × 40 × 25 cm (19.7 × 15.7 × 9.8 in) · Large 60 × 50 × 30 cm (23.6 × 19.7 × 11.8 in)</dd>
           </div>
           <div>
             <dt>Outer</dt>
@@ -327,12 +307,61 @@ const features = [
 
 <style scoped>
 .petbed-page {
-  --petbed-ink: #314e53;
+  --petbed-ink: #334c51;
   --petbed-accent: #75949a;
-  --petbed-warm: #f7ece1;
+  --petbed-warm: #f1f5f4;
   --petbed-red: #a33a33;
   --price-ink: var(--petbed-ink);
   --price-muted: #7a9499;
+}
+
+/* Full-screen carousel artwork under the buy area. */
+.petbed-fullimage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 24px;
+  text-align: center;
+  background: var(--petbed-warm);
+}
+
+.petbed-fullimage-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.petbed-fullimage-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 50%,
+    rgba(10, 24, 28, 0.42) 0%,
+    rgba(10, 24, 28, 0.18) 60%,
+    rgba(10, 24, 28, 0) 100%
+  );
+}
+
+.petbed-fullimage-title {
+  position: relative;
+  z-index: 1;
+  max-width: 16ch;
+  margin: 0;
+  color: #fffdf7;
+  font-size: clamp(38px, 6vw, 84px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 8px rgba(10, 24, 28, 0.4),
+    0 16px 48px rgba(10, 24, 28, 0.5);
 }
 
 /* ── Hero ─────────────────────────────────────────────────────────────────── */
@@ -342,7 +371,7 @@ const features = [
   gap: clamp(28px, 4vw, 60px);
   align-items: center;
   padding: clamp(130px, 11vw, 178px) max(7vw, calc((100vw - 1180px) / 2)) clamp(48px, 6vw, 76px);
-  background: linear-gradient(180deg, #fdf8f3, var(--petbed-warm));
+  background: linear-gradient(180deg, #fef5ed, var(--petbed-warm));
 }
 
 .petbed-eyebrow {
@@ -386,7 +415,7 @@ const features = [
 
 .petbed-hero-sizes li {
   padding: 7px 13px;
-  border: 1px solid rgba(49, 78, 83, 0.16);
+  border: 1px solid rgba(51, 76, 81, 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
   color: #4d666b;
@@ -431,12 +460,12 @@ const features = [
 
 .petbed-cta--primary:hover,
 .petbed-cta--primary:focus-visible {
-  background: #22383c;
+  background: #334c51;
   transform: translateY(-2px);
 }
 
 .petbed-cta--ghost {
-  border: 1.5px solid rgba(49, 78, 83, 0.3);
+  border: 1.5px solid rgba(51, 76, 81, 0.3);
   color: var(--petbed-ink);
 }
 
@@ -451,7 +480,7 @@ const features = [
   width: 100%;
   border-radius: 14px;
   object-fit: cover;
-  box-shadow: 0 24px 48px rgba(49, 78, 83, 0.16);
+  box-shadow: 0 24px 48px rgba(51, 76, 81, 0.16);
 }
 
 /* ── Shared sections ─────────────────────────────────────────────────────── */
@@ -523,7 +552,7 @@ const features = [
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 12px;
   background: #fff;
 }
@@ -596,7 +625,7 @@ const features = [
   min-height: 42px;
   margin-top: 14px;
   padding: 0 18px;
-  border: 1px solid rgba(49, 78, 83, 0.24);
+  border: 1px solid rgba(51, 76, 81, 0.24);
   border-radius: 8px;
   background: #fff;
   color: var(--petbed-ink);
@@ -618,7 +647,7 @@ const features = [
 }
 
 .petbed-size-add:disabled {
-  border-color: rgba(49, 78, 83, 0.12);
+  border-color: rgba(51, 76, 81, 0.12);
   background: rgba(247, 236, 225, 0.6);
   color: #93a9ad;
   cursor: not-allowed;
@@ -688,7 +717,7 @@ const features = [
   grid-template-columns: 118px minmax(0, 1fr);
   gap: 14px;
   padding: 11px 0;
-  border-top: 1px solid rgba(49, 78, 83, 0.12);
+  border-top: 1px solid rgba(51, 76, 81, 0.12);
 }
 
 .petbed-specs dt {

@@ -97,7 +97,7 @@ const mailtoHref = computed(() => quoteHref(props.label, props.subjectPrefix));
   height: 46px;
   padding: 0 22px;
   border-radius: 14px;
-  background: #1e2e32;
+  background: #334c51;
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -106,7 +106,7 @@ const mailtoHref = computed(() => quoteHref(props.label, props.subjectPrefix));
 }
 
 .inquiry-bar-cta:hover {
-  background: #162529;
+  background: #334c51;
   transform: translateY(-1px);
 }
 

@@ -308,7 +308,7 @@ onBeforeUnmount(() => {
 
 .footer-column h2 {
   margin: 0 0 14px;
-  color: #274b52;
+  color: #334c51;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 0;
@@ -323,7 +323,7 @@ onBeforeUnmount(() => {
 }
 
 .footer-column a {
-  color: #3f6167;
+  color: #334c51;
   font-size: 14.5px;
   line-height: 1.4;
   text-decoration: none;
@@ -331,7 +331,7 @@ onBeforeUnmount(() => {
 
 .footer-column a:hover,
 .footer-column a:focus-visible {
-  color: #274b52;
+  color: #334c51;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -342,7 +342,7 @@ onBeforeUnmount(() => {
 
 .footer-social-label {
   margin: 0 0 10px;
-  color: #274b52;
+  color: #334c51;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.09em;
@@ -417,7 +417,7 @@ onBeforeUnmount(() => {
 }
 
 .footer-entity {
-  color: #274b52;
+  color: #334c51;
   font-size: 15px;
   font-weight: 600;
 }
@@ -427,7 +427,7 @@ onBeforeUnmount(() => {
    name Google has on file can be found on the landing page itself, not only on
    the About page. */
 .footer-entity-zh {
-  color: #33565c;
+  color: #334c51;
   font-size: 14px;
   font-weight: 500;
 }
@@ -447,7 +447,7 @@ onBeforeUnmount(() => {
 }
 
 .footer-fulfilment a {
-  color: #274b52;
+  color: #334c51;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -580,7 +580,7 @@ onBeforeUnmount(() => {
 
 .footer-to-top:hover,
 .footer-to-top:focus-visible {
-  background: #d9eee8;
+  background: #d4ebe5;
   transform: translateY(-2px);
 }
 

@@ -231,7 +231,7 @@ useSeo(currentMeta.value);
   padding: 12px 16px;
   border: 1px solid var(--seo-border, rgba(51, 76, 81, 0.16));
   border-radius: 10px;
-  background: var(--seo-surface, rgba(248, 251, 250, 0.8));
+  background: #fff;
   color: var(--seo-body, #40595e);
   font-size: 14.5px;
   line-height: 1.5;
@@ -242,17 +242,17 @@ useSeo(currentMeta.value);
   width: 18px;
   height: 18px;
   margin-top: 1px;
-  color: var(--seo-ink, #345258);
+  color: var(--seo-ink, #334c51);
   stroke-width: 1.9;
 }
 
 .product-fulfilment strong {
-  color: var(--seo-ink, #22383c);
+  color: var(--seo-ink, #334c51);
   font-weight: 600;
 }
 
 .product-fulfilment a {
-  color: var(--seo-ink, #274b52);
+  color: var(--seo-ink, #334c51);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;

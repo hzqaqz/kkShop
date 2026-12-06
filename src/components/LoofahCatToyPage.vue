@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { Cookie, Croissant, Donut, Droplets, PawPrint, Ruler, ShieldCheck, Sparkles } from 'lucide-vue-next';
+import ProductHeroBuyBox from './ProductHeroBuyBox.vue';
 import ProductPriceTag from './ProductPriceTag.vue';
 import { contactEmailHref } from '../data/siteInfo';
 import { getProduct } from '../data/products';
@@ -10,7 +11,7 @@ import { getProduct } from '../data/products';
  *
  * Facts come from the seller: three pieces (bread loaf, donut, star cookie)
  * made from loofah sponge with silvervine, packed in a printed bakery bag;
- * washable, thickened for chewing, 210 g and US$25 a set. Sizes are the ones
+ * washable, thickened for chewing, 210 g (7.4 oz) and US$25 a set. Sizes are the ones
  * printed on the supplied measurement artwork.
  *
  * The set is on Shopify, so the price is read live from the Storefront API the
@@ -22,19 +23,19 @@ const shopifyHandle = product?.shopifyHandle ?? '';
 const pieces = [
   {
     name: 'Bread loaf',
-    size: '11.5 × 5.5 cm',
+    size: '11.5 × 5.5 cm (4.5 × 2.2 in)',
     text: 'The biggest piece: a crusted loaf with three ridged silvervine pads set into the top, cut wide enough for a cat to hold between its front paws and chew.',
     icon: Croissant,
   },
   {
     name: 'Donut',
-    size: '7.5 × 7.5 cm',
+    size: '7.5 × 7.5 cm (3.0 × 3.0 in)',
     text: 'A flower-shaped ring with a hole in the middle — the shape cats bat along the floor and hook a claw into, and the easiest one to carry around the house.',
     icon: Donut,
   },
   {
     name: 'Star cookie',
-    size: '10.5 × 9 cm',
+    size: '10.5 × 9 cm (4.1 × 3.5 in)',
     text: 'A five-point cookie with three vent holes, so it grips a kitten’s teeth at any angle and stays light enough to toss and chase.',
     icon: Cookie,
   },
@@ -73,46 +74,7 @@ const care = [
 
 <template>
   <div class="loofah-page">
-    <section class="loofah-hero" aria-labelledby="loofah-title">
-      <div class="loofah-hero-copy">
-        <p class="loofah-eyebrow">New · Playtime and teeth</p>
-        <h1 id="loofah-title">{{ product?.title ?? 'Loofah & Silvervine Cat Chew Toy Set' }}</h1>
-        <p class="loofah-lead">
-          Three chew toys shaped like breakfast — a bread loaf, a donut and a star cookie — made from
-          loofah sponge and silvervine, and packed in a printed bakery bag. Cats roll on them, carry
-          them around and chew the ridged surface, which is what gives a kitten's teeth something to
-          work against between meals.
-        </p>
-
-        <ul class="loofah-highlights">
-          <li>Bread, donut and star cookie</li>
-          <li>Loofah sponge + silvervine</li>
-          <li>210 g for the set</li>
-          <li>Washable and air-dryable</li>
-          <li>Bakery-style gift bag</li>
-        </ul>
-
-        <ProductPriceTag
-          :handle="shopifyHandle"
-          note="per set of three, 210 g, bag included"
-        />
-
-        <div class="loofah-hero-actions">
-          <a class="loofah-cta loofah-cta--primary" href="#loofah-bag">See what is in the bag</a>
-          <a class="loofah-cta loofah-cta--ghost" :href="contactEmailHref">Ask about this toy</a>
-        </div>
-      </div>
-
-      <img
-        class="loofah-hero-media"
-        src="/images/products/loofah-cat-toy/hero.webp"
-        width="948"
-        height="950"
-        alt="The loofah cat toy set: a printed Daily fresh Baking bag with a bread loaf, donut and star cookie chew toy in front of it"
-        loading="eager"
-        decoding="async"
-      />
-    </section>
+    <ProductHeroBuyBox product-id="loofah-cat-toy" />
 
     <section id="loofah-bag" class="loofah-section" aria-labelledby="loofah-bag-title">
       <div class="loofah-heading">
@@ -200,11 +162,11 @@ const care = [
         </p>
 
         <ul class="loofah-bag-list">
-          <li>1 bread loaf — 11.5 × 5.5 cm</li>
-          <li>1 donut — 7.5 × 7.5 cm</li>
-          <li>1 star cookie — 10.5 × 9 cm</li>
+          <li>1 bread loaf — 11.5 × 5.5 cm (4.5 × 2.2 in)</li>
+          <li>1 donut — 7.5 × 7.5 cm (3.0 × 3.0 in)</li>
+          <li>1 star cookie — 10.5 × 9 cm (4.1 × 3.5 in)</li>
           <li>Loofah sponge with silvervine</li>
-          <li>210 g for the set of three</li>
+          <li>210 g (7.4 oz) for the set of three</li>
           <li>Printed bakery bag</li>
         </ul>
       </div>
@@ -229,9 +191,9 @@ const care = [
    TriangleCatBedPage, PetStrollerPage, SisalCatScratcherPage) — this page
    introduces no colours of its own. */
 .loofah-page {
-  --loofah-ink: #314e53;
+  --loofah-ink: #334c51;
   --loofah-accent: #75949a;
-  --loofah-warm: #f7ece1;
+  --loofah-warm: #f1f5f4;
   --loofah-red: #a33a33;
   /* Price lockup colours (see ProductPriceTag.vue). */
   --price-ink: var(--loofah-ink);
@@ -245,7 +207,7 @@ const care = [
   gap: clamp(26px, 4vw, 56px);
   align-items: center;
   padding: clamp(130px, 11vw, 176px) max(7vw, calc((100vw - 1180px) / 2)) clamp(48px, 6vw, 76px);
-  background: linear-gradient(180deg, #fdf8f3, var(--loofah-warm));
+  background: linear-gradient(180deg, #fef5ed, var(--loofah-warm));
 }
 
 .loofah-eyebrow {
@@ -286,7 +248,7 @@ const care = [
 
 .loofah-highlights li {
   padding: 7px 13px;
-  border: 1px solid rgba(49, 78, 83, 0.16);
+  border: 1px solid rgba(51, 76, 81, 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
   color: #4d666b;
@@ -325,12 +287,12 @@ const care = [
 
 .loofah-cta--primary:hover,
 .loofah-cta--primary:focus-visible {
-  background: #22383c;
+  background: #334c51;
   transform: translateY(-2px);
 }
 
 .loofah-cta--ghost {
-  border: 1.5px solid rgba(49, 78, 83, 0.3);
+  border: 1.5px solid rgba(51, 76, 81, 0.3);
   color: var(--loofah-ink);
 }
 
@@ -345,7 +307,7 @@ const care = [
   width: 100%;
   border-radius: 16px;
   object-fit: cover;
-  box-shadow: 0 24px 48px rgba(49, 78, 83, 0.16);
+  box-shadow: 0 24px 48px rgba(51, 76, 81, 0.16);
 }
 
 /* ── Shared section shell ────────────────────────────────────────────────── */
@@ -389,7 +351,7 @@ const care = [
 
 .loofah-piece-card {
   padding: 22px 20px 24px;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 12px;
   background: #fff;
 }
@@ -481,7 +443,7 @@ const care = [
 
 .loofah-two-col-side {
   padding: 24px 22px 26px;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 14px;
   background: var(--loofah-warm);
 }
@@ -540,7 +502,7 @@ const care = [
 .loofah-bag-list li {
   position: relative;
   padding-left: 20px;
-  color: #3f5c62;
+  color: #334c51;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;

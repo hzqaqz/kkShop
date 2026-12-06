@@ -18,6 +18,14 @@ import { products, productOrder } from './products';
  */
 export const shopCategories = [
   {
+    id: 'air-purifiers',
+    label: 'Air Purifiers',
+    title: 'Air Purifiers',
+    description:
+      'Pet-friendly HEPA H13 air purifiers that capture fur, dander, dust and everyday odours.',
+    image: '/images/categories/home-use-air-purifier.webp',
+  },
+  {
     id: 'pet-beds',
     label: 'Pet Beds',
     title: 'Pet Beds',
@@ -27,36 +35,6 @@ export const shopCategories = [
     // at a similar weight to the tall air-purifier cut-out beside it.
     image: '/images/products/christmas-pet-bed/white-tile.webp',
     icon: BedDouble,
-  },
-  {
-    id: 'pet-strollers',
-    label: 'Pet Strollers',
-    title: 'Pet Strollers',
-    description:
-      'Strollers that let small pets, senior cats and dogs travel with you comfortably.',
-    // White-background product shot, framed like the other photo tiles.
-    image: '/images/products/pet-stroller/studio.webp',
-    icon: Baby,
-  },
-  {
-    id: 'pet-carriers',
-    label: 'Pet Carriers & Bags',
-    title: 'Pet Carriers & Bags',
-    description:
-      'Carriers and bags for vet visits, travel and everyday trips out of the house.',
-    // White-background product shot, framed like the other photo tiles.
-    image: '/images/products/car-pet-seat/white-tile.webp',
-    icon: Backpack,
-  },
-  {
-    id: 'pet-toys',
-    label: 'Pet Toys',
-    title: 'Pet Toys',
-    description:
-      'Toys for playtime, enrichment and keeping indoor pets active.',
-    // White-background product shot, framed like the other photo tiles.
-    image: '/images/products/cat-toy/white-tile.webp',
-    icon: Bone,
   },
   {
     id: 'cat-scratchers',
@@ -69,12 +47,34 @@ export const shopCategories = [
     icon: Cat,
   },
   {
-    id: 'air-purifiers',
-    label: 'Air Purifiers',
-    title: 'Air Purifiers',
+    id: 'pet-toys',
+    label: 'Pet Toys',
+    title: 'Pet Toys',
     description:
-      'Pet-friendly HEPA H13 air purifiers that capture fur, dander, dust and everyday odours.',
-    image: '/images/categories/home-use-air-purifier.webp',
+      'Toys for playtime, enrichment and keeping indoor pets active.',
+    // White-background product shot, framed like the other photo tiles.
+    image: '/images/products/cat-toy/white-tile.webp',
+    icon: Bone,
+  },
+  {
+    id: 'pet-carriers',
+    label: 'Pet Carriers & Bags',
+    title: 'Pet Carriers & Bags',
+    description:
+      'Carriers and bags for vet visits, travel and everyday trips out of the house.',
+    // White-background product shot, framed like the other photo tiles.
+    image: '/images/products/car-pet-seat/white-tile.webp',
+    icon: Backpack,
+  },
+  {
+    id: 'pet-strollers',
+    label: 'Pet Strollers',
+    title: 'Pet Strollers',
+    description:
+      'Strollers that let small pets, senior cats and dogs travel with you comfortably.',
+    // White-background product shot, framed like the other photo tiles.
+    image: '/images/products/pet-stroller/studio.webp',
+    icon: Baby,
   },
 ];
 

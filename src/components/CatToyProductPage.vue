@@ -1,5 +1,6 @@
 <script setup>
 import { Bell, PawPrint, RefreshCcw, Sparkles } from 'lucide-vue-next';
+import ProductHeroBuyBox from './ProductHeroBuyBox.vue';
 import ProductPriceTag from './ProductPriceTag.vue';
 import { getProduct } from '../data/products';
 import { contactEmailHref } from '../data/siteInfo';
@@ -64,42 +65,7 @@ const features = [
 
 <template>
   <div class="cattoy-page">
-    <section class="cattoy-hero" aria-labelledby="cattoy-title">
-      <div class="cattoy-hero-copy">
-        <p class="cattoy-eyebrow">Playtime</p>
-        <h1 id="cattoy-title">Meower Interactive Cat Toy with Bell, Retractable Pom-Pom</h1>
-        <p class="cattoy-lead">
-          A battery-powered play wand with a reeling cord: one button shoots the pom-pom across the
-          room, the other winds it back. The ball is real rabbit fur, which is what sets off a cat's
-          hunting instinct, and two are included — so the game keeps moving without you bending down.
-        </p>
-
-        <ul class="cattoy-highlights">
-          <li>One button to launch, one to retract</li>
-          <li>Rabbit-fur pom-pom</li>
-          <li>2 replaceable pom-poms included</li>
-          <li>Bell on top of the ball</li>
-          <li>2 AAA batteries not included</li>
-        </ul>
-
-        <ProductPriceTag :handle="shopifyHandle" />
-
-        <div class="cattoy-hero-actions">
-          <a class="cattoy-cta cattoy-cta--primary" href="#cattoy-how">See how it plays</a>
-          <a class="cattoy-cta cattoy-cta--ghost" :href="contactEmailHref">Ask about this toy</a>
-        </div>
-      </div>
-
-      <img
-        class="cattoy-hero-media"
-        src="/images/products/cat-toy/hero.webp"
-        width="1000"
-        height="1250"
-        alt="A ragdoll kitten reaching for the pink pom-pom of the push-button cat toy"
-        loading="eager"
-        decoding="async"
-      />
-    </section>
+    <ProductHeroBuyBox product-id="pom-pom-cat-toy" />
 
     <section id="cattoy-how" class="cattoy-section" aria-labelledby="cattoy-how-title">
       <div class="cattoy-heading">
@@ -205,7 +171,7 @@ const features = [
 
 <style scoped>
 .cattoy-page {
-  --cattoy-ink: #314e53;
+  --cattoy-ink: #334c51;
   --cattoy-pink: #d98aa6;
   --cattoy-blue: #6fa9c4;
   --cattoy-warm: #fdf6f2;
@@ -265,7 +231,7 @@ const features = [
 
 .cattoy-highlights li {
   padding: 7px 13px;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 999px;
   background: #fff;
   color: #4d666b;
@@ -304,12 +270,12 @@ const features = [
 
 .cattoy-cta--primary:hover,
 .cattoy-cta--primary:focus-visible {
-  background: #22383c;
+  background: #334c51;
   transform: translateY(-2px);
 }
 
 .cattoy-cta--ghost {
-  border: 1.5px solid rgba(49, 78, 83, 0.28);
+  border: 1.5px solid rgba(51, 76, 81, 0.28);
   color: var(--cattoy-ink);
 }
 
@@ -327,7 +293,7 @@ const features = [
   /* Crop from the bottom: the pom-pom at the top of the frame must stay in. */
   object-fit: cover;
   object-position: center top;
-  box-shadow: 0 24px 48px rgba(49, 78, 83, 0.14);
+  box-shadow: 0 24px 48px rgba(51, 76, 81, 0.14);
 }
 
 /* ── Shared section shell ────────────────────────────────────────────────── */
@@ -369,7 +335,7 @@ const features = [
 
 .cattoy-step {
   overflow: hidden;
-  border: 1px solid rgba(49, 78, 83, 0.13);
+  border: 1px solid rgba(51, 76, 81, 0.13);
   border-radius: 12px;
   background: #fff;
 }
@@ -483,7 +449,7 @@ const features = [
 .cattoy-gift-list li {
   position: relative;
   padding-left: 20px;
-  color: #3f5c62;
+  color: #334c51;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;

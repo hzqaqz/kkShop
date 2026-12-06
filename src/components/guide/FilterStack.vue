@@ -119,7 +119,7 @@ const active = computed(() => stages.find((stage) => stage.id === activeId.value
 
 .tool-head h2 {
   margin: 8px 0 0;
-  color: #2c464c;
+  color: #334c51;
   font-size: clamp(20px, 2.1vw, 27px);
   font-weight: 600;
   line-height: 1.15;
@@ -207,7 +207,7 @@ const active = computed(() => stages.find((stage) => stage.id === activeId.value
 }
 
 .stack-layer--pre {
-  background: linear-gradient(180deg, #f6f2ea, #efe8dc);
+  background: linear-gradient(180deg, #fef5ed, #fef5ed);
 }
 
 .stack-layer--h13 {
@@ -227,7 +227,7 @@ const active = computed(() => stages.find((stage) => stage.id === activeId.value
   height: 34px;
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.75);
-  color: #3f5c62;
+  color: #334c51;
 }
 
 .stack-layer.is-active .stack-layer-icon {
@@ -249,7 +249,7 @@ const active = computed(() => stages.find((stage) => stage.id === activeId.value
 }
 
 .stack-layer-name {
-  color: #2c464c;
+  color: #334c51;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.2;
@@ -269,7 +269,7 @@ const active = computed(() => stages.find((stage) => stage.id === activeId.value
 
 .stack-detail-title {
   margin: 0 !important;
-  color: #2c464c !important;
+  color: #334c51 !important;
   font-size: 17px !important;
   font-weight: 600;
   line-height: 1.25;
@@ -298,7 +298,7 @@ const active = computed(() => stages.find((stage) => stage.id === activeId.value
   padding: 5px 11px;
   border-radius: 999px;
   background: rgba(212, 235, 229, 0.8);
-  color: #33555b;
+  color: #334c51;
   font-size: 12.5px;
   font-weight: 600;
 }

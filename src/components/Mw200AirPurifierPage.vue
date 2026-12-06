@@ -15,6 +15,7 @@ import {
   Wind,
   Zap,
 } from 'lucide-vue-next';
+import ProductHeroBuyBox from './ProductHeroBuyBox.vue';
 import ProductPriceTag from './ProductPriceTag.vue';
 import { getProduct } from '../data/products';
 import { contactEmailHref } from '../data/siteInfo';
@@ -25,7 +26,7 @@ import { contactEmailHref } from '../data/siteInfo';
  * chips, then room-by-room cards) so the two home products read as one family.
  *
  * Every claim here repeats a specification already published for the MW200:
- * 3-stage filtration with H13 HEPA, 360° intake, 400 m³/h CADR, 20–40 m²,
+ * 3-stage filtration with H13 HEPA, 360° intake, 400 m³/h (235 CFM) CADR, 20–40 m² (215–431 sq ft),
  * 36–50 dB(A), 4 fan speeds with auto mode, 38 W, air-quality monitoring and
  * timer shut-off.
  */
@@ -53,7 +54,7 @@ const features = [
   { label: '360° Air Intake', icon: RefreshCw },
   { label: 'H13 HEPA Media', icon: ShieldCheck },
   { label: '3-Stage Filtration', icon: Layers },
-  { label: '400 m³/h CADR', icon: Wind },
+  { label: '400 m³/h (235 CFM) CADR', icon: Wind },
   { label: '4 Fan Speeds', icon: Fan },
   { label: 'Auto Mode', icon: Sparkles },
   { label: 'Real-Time Air Quality', icon: Activity },
@@ -69,8 +70,8 @@ const filterStages = [
 ];
 
 const specs = [
-  ['Particle CADR', '400 m³/h'],
-  ['Recommended room', '20–40 m²'],
+  ['Particle CADR', '400 m³/h (235 CFM)'],
+  ['Recommended room', '20–40 m² (215–431 sq ft)'],
   ['Noise level', '36–50 dB(A)'],
   ['Rated power', '38 W'],
 ];
@@ -113,36 +114,7 @@ const spaces = [
 
 <template>
   <article class="mw200-purifier">
-    <section class="mw200-hero" aria-labelledby="mw200-title">
-      <img
-        class="mw200-hero-image"
-        src="/images/products/mw200/hero-armchair.webp"
-        width="1600"
-        height="1462"
-        alt="MW200 air purifier on a wooden floor beside a linen armchair and houseplants"
-      />
-      <div class="mw200-hero-copy">
-        <p class="mw200-eyebrow">360° Purification for Pet Homes</p>
-        <h1 id="mw200-title">
-          <span class="mw200-title-lead">Meower MW200 H13 True HEPA</span>
-          <span class="mw200-title-keep">Air Purifier</span>
-          <span class="mw200-title-sub">for Pet Dander, Hair &amp; Odor</span>
-        </h1>
-
-        <ProductPriceTag :handle="shopifyHandle" />
-
-        <div class="mw200-hero-actions">
-          <a
-            class="mw200-cta mw200-cta--primary"
-            href="#product-specs"
-            @click="scrollToSpecs"
-          >
-            View product specs
-          </a>
-          <a class="mw200-cta mw200-cta--ghost" :href="contactEmailHref">Ask about this purifier</a>
-        </div>
-      </div>
-    </section>
+    <ProductHeroBuyBox product-id="mw200" />
 
     <section class="mw200-benefits" aria-label="Everyday benefits">
       <article v-for="benefit in benefits" :key="benefit.title" class="mw200-benefit">
@@ -178,7 +150,7 @@ const spaces = [
           activated carbon stage, and puts it back into the room cleaner.
         </p>
         <p>
-          A 400 m³/h particle CADR suits rooms of roughly 20–40 m², which covers most bedrooms and
+          A 400 m³/h (235 CFM) particle CADR suits rooms of roughly 20–40 m² (215–431 sq ft), which covers most bedrooms and
           living areas without the unit running flat out to keep up. Four fan speeds, auto mode and
           a timer let it work around your day rather than the other way round.
         </p>
@@ -222,7 +194,7 @@ const spaces = [
 
 <style scoped>
 /* Same palette and rhythm as Md001DehumidifierPage.vue. */
-.mw200-purifier { --ink: #314e53; --accent: #75949a; --warm: #f5eee5; --price-ink: var(--ink); --price-muted: var(--accent); color: #202222; background: #fff; }
+.mw200-purifier { --ink: #334c51; --accent: #75949a; --warm: #f1f5f4; --price-ink: var(--ink); --price-muted: var(--accent); color: #202222; background: #fff; }
 /* Hero matched to the MD001 page: the photo fills the band (contain, anchored
    right/bottom) and a warm left-to-right wash keeps the copy readable. */
 .mw200-hero { position: relative; min-height: clamp(570px, 48vw, 760px); overflow: hidden; background: var(--warm); }
@@ -252,8 +224,8 @@ const spaces = [
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 .mw200-cta--primary { background: var(--ink); color: #fef5ed; }
-.mw200-cta--primary:hover, .mw200-cta--primary:focus-visible { background: #24444a; }
-.mw200-cta--ghost { border: 1px solid rgba(49, 78, 83, 0.28); background: rgba(255, 255, 255, 0.72); color: var(--ink); }
+.mw200-cta--primary:hover, .mw200-cta--primary:focus-visible { background: #334c51; }
+.mw200-cta--ghost { border: 1px solid rgba(51, 76, 81, 0.28); background: rgba(255, 255, 255, 0.72); color: var(--ink); }
 .mw200-cta--ghost:hover, .mw200-cta--ghost:focus-visible { border-color: var(--ink); background: #fff; }
 .mw200-benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: clamp(42px, 5vw, 78px) max(7vw, calc((100vw - 1440px) / 2)); background: var(--warm); }
 .mw200-benefit { display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start; }
@@ -265,10 +237,10 @@ const spaces = [
 .mw200-section-heading { margin-bottom: clamp(30px, 4vw, 54px); text-align: center; }
 .mw200-section-heading h2 { font-size: clamp(38px, 4vw, 64px); }
 .mw200-feature-grid { display: grid; grid-template-columns: repeat(5, minmax(130px, 1fr)); gap: 16px; width: min(1160px, 100%); margin: 0 auto; }
-.mw200-feature { display: grid; min-height: 146px; padding: 20px 12px; place-items: center; gap: 12px; border: 1px solid #ebe0d4; border-radius: 16px; background: #fdfaf6; text-align: center; }
+.mw200-feature { display: grid; min-height: 146px; padding: 20px 12px; place-items: center; gap: 12px; border: 1px solid #fef5ed; border-radius: 16px; background: #f1f5f4; text-align: center; }
 .mw200-feature svg { width: 34px; height: 34px; color: var(--accent); stroke-width: 1.65; }
 .mw200-feature strong { font-size: 14px; line-height: 1.2; }
-.mw200-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr); align-items: center; gap: clamp(38px, 7vw, 110px); min-height: 610px; padding: clamp(58px, 7vw, 106px) max(7vw, calc((100vw - 1440px) / 2)); background: #f8f4ee; }
+.mw200-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr); align-items: center; gap: clamp(38px, 7vw, 110px); min-height: 610px; padding: clamp(58px, 7vw, 106px) max(7vw, calc((100vw - 1440px) / 2)); background: #f1f5f4; }
 .mw200-overview-copy { max-width: 640px; }
 .mw200-rule { display: block; width: 130px; height: 10px; margin-bottom: 24px; background: var(--accent); }
 .mw200-overview h2 { font-size: clamp(40px, 4.3vw, 66px); }

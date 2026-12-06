@@ -73,6 +73,10 @@ export const articleTopics = {
     tags: ['family', 'air-purifier', 'air-quality'],
     products: ['mw200', 'commercial-air-purifier'],
   },
+  'portable-usb-c-air-purifier': {
+    tags: ['allergies', 'air-purifier', 'air-quality'],
+    products: ['desktop-air-purifier'],
+  },
 };
 
 function sortDate(article) {

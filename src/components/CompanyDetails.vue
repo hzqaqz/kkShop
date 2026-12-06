@@ -203,13 +203,13 @@ const rows = computed(() => {
   padding: clamp(24px, 3vw, 40px);
   border: 1px solid rgba(51, 76, 81, 0.16);
   border-radius: 14px;
-  background: #f8fbfa;
+  background: #f1f5f4;
   color: #334c51;
 }
 
 .company-details-title {
   margin: 0 0 clamp(18px, 2.2vw, 28px);
-  color: #274b52;
+  color: #334c51;
   font-size: clamp(20px, 2vw, 28px);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -243,7 +243,7 @@ const rows = computed(() => {
   flex: 0 0 auto;
   width: 17px;
   height: 17px;
-  color: #345258;
+  color: #334c51;
   stroke-width: 1.9;
 }
 
@@ -257,12 +257,12 @@ const rows = computed(() => {
 
 .company-value {
   display: block;
-  color: #22383c;
+  color: #334c51;
   font-weight: 500;
 }
 
 .company-link {
-  color: #274b52;
+  color: #334c51;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -299,12 +299,12 @@ const rows = computed(() => {
 }
 
 .company-zone-label {
-  color: #33565c;
+  color: #334c51;
   font-weight: 500;
 }
 
 .company-zone-window {
-  color: #22383c;
+  color: #334c51;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -327,7 +327,7 @@ const rows = computed(() => {
 }
 
 .company-details-footer a {
-  color: #274b52;
+  color: #334c51;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;

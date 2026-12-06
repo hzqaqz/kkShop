@@ -151,9 +151,8 @@ function addToCartFromCard() {
   gap: clamp(24px, 4vw, 56px);
   align-items: center;
   padding: clamp(20px, 2.4vw, 30px);
-  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 14px;
-  background: #f7f1e7;
+  background: #f1f5f4;
 }
 
 .feature-card + .feature-card {
@@ -166,7 +165,7 @@ function addToCartFromCard() {
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 10px;
-  background: #f5efe5;
+  background: #f1f5f4;
   overflow: hidden;
 }
 
@@ -218,7 +217,7 @@ function addToCartFromCard() {
 
 .feature-card-title {
   margin: 0;
-  color: #22383c;
+  color: #334c51;
   font-size: clamp(24px, 2.6vw, 38px);
   font-weight: 600;
   line-height: 1.08;
@@ -251,7 +250,7 @@ function addToCartFromCard() {
    selector to follow the homepage's lighter type. */
 .feature-card :deep(.product-card-price) {
   margin: 0;
-  color: #22383c;
+  color: #334c51;
   font-size: clamp(18px, 1.5vw, 22px);
   font-weight: 600;
   letter-spacing: 0;
@@ -271,7 +270,7 @@ function addToCartFromCard() {
   padding: 0 24px;
   border: 0;
   border-radius: 999px;
-  background: #22383c;
+  background: #334c51;
   color: #fef5ed;
   font-size: 13px;
   font-weight: 600;
@@ -286,7 +285,7 @@ function addToCartFromCard() {
 
 .feature-card-add:hover:not(:disabled),
 .feature-card-add:focus-visible:not(:disabled) {
-  background: #314e53;
+  background: #334c51;
   transform: translateY(-1px);
 }
 

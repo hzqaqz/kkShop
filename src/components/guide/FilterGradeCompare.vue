@@ -103,7 +103,7 @@ const barWidth = computed(() => `${((active.value.capture - 90) / 10) * 100}%`);
 
 .tool-head h2 {
   margin: 8px 0 0;
-  color: #2c464c;
+  color: #334c51;
   font-size: clamp(20px, 2.1vw, 27px);
   font-weight: 600;
   line-height: 1.15;
@@ -191,7 +191,7 @@ const barWidth = computed(() => `${((active.value.capture - 90) / 10) * 100}%`);
 }
 
 .grade-capture strong {
-  color: #2c464c;
+  color: #334c51;
   font-size: 16px;
 }
 

@@ -128,8 +128,8 @@ const breadcrumbs = computed(() => [
 <style scoped>
 .legal-page { background: #fff; color: #202222; }
 .legal-hero { padding: clamp(140px, 12vw, 200px) max(7vw, calc((100vw - 1080px) / 2)) clamp(20px, 3vw, 40px); }
-.legal-eyebrow { margin: 24px 0 12px; color: #345258; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-.legal-hero h1 { margin: 0; color: #314e53; font-size: clamp(44px, 5.6vw, 88px); font-weight: 600; letter-spacing: -.05em; line-height: .98; }
+.legal-eyebrow { margin: 24px 0 12px; color: #334c51; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.legal-hero h1 { margin: 0; color: #334c51; font-size: clamp(44px, 5.6vw, 88px); font-weight: 600; letter-spacing: -.05em; line-height: .98; }
 .legal-updated { margin: 22px 0 0; color: #75949a; font-size: 14px; font-weight: 600; }
 .legal-intro { max-width: 780px; margin: 18px 0 0; color: #40595e; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.55; }
 .legal-body { padding: clamp(24px, 4vw, 56px) max(7vw, calc((100vw - 1080px) / 2)) clamp(70px, 9vw, 120px); }
@@ -142,41 +142,41 @@ const breadcrumbs = computed(() => [
    rendered outside `v-html`, so it needs its own typography to match
    `.legal-prose` — scoped styles would not reach into the injected HTML, and
    :deep() rules would not apply to this element's own children. */
-.legal-notice { max-width: 860px; margin-top: clamp(30px, 3.4vw, 46px); padding-top: clamp(26px, 3vw, 42px); border-top: 1px solid #ebe0d4; }
-.legal-notice h2 { margin: 0 0 14px; color: #314e53; font-size: clamp(22px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.legal-notice { max-width: 860px; margin-top: clamp(30px, 3.4vw, 46px); padding-top: clamp(26px, 3vw, 42px); border-top: 1px solid #fef5ed; }
+.legal-notice h2 { margin: 0 0 14px; color: #334c51; font-size: clamp(22px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
 .legal-notice p { margin: 0 0 14px; color: #40595e; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.65; }
 .legal-notice ul { display: grid; gap: 8px; margin: 0; padding-left: 22px; color: #40595e; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.6; }
-.legal-notice a { color: #2f6d78; text-decoration: underline; text-underline-offset: 2px; }
+.legal-notice a { color: #334c51; text-decoration: underline; text-underline-offset: 2px; }
 .legal-notice a:hover { color: #334c51; }
-.legal-section { max-width: 860px; padding-top: clamp(26px, 3vw, 42px); border-top: 1px solid #ebe0d4; }
+.legal-section { max-width: 860px; padding-top: clamp(26px, 3vw, 42px); border-top: 1px solid #fef5ed; }
 .legal-section + .legal-section { margin-top: clamp(26px, 3vw, 42px); }
-.legal-section h2 { margin: 0 0 14px; color: #314e53; font-size: clamp(22px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.02em; }
+.legal-section h2 { margin: 0 0 14px; color: #334c51; font-size: clamp(22px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.02em; }
 .legal-section p { margin: 0 0 14px; color: #40595e; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.65; }
 .legal-section p:last-child { margin-bottom: 0; }
 .legal-section ul { display: grid; gap: 8px; margin: 0 0 14px; padding-left: 20px; color: #40595e; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.6; }
 /* Shopify 后台的政策正文是富文本 HTML，用 v-html 注入，所以要穿透 scoped。 */
 .legal-prose { max-width: 860px; }
-.legal-prose :deep(h2) { margin: 38px 0 14px; color: #314e53; font-size: clamp(22px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
-.legal-prose :deep(h3) { margin: 26px 0 10px; color: #314e53; font-size: clamp(17px, 1.7vw, 21px); font-weight: 600; letter-spacing: -.01em; }
+.legal-prose :deep(h2) { margin: 38px 0 14px; color: #334c51; font-size: clamp(22px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.legal-prose :deep(h3) { margin: 26px 0 10px; color: #334c51; font-size: clamp(17px, 1.7vw, 21px); font-weight: 600; letter-spacing: -.01em; }
 .legal-prose :deep(h4) { margin: 22px 0 8px; color: #334c51; font-size: 16px; font-weight: 700; }
 .legal-prose :deep(p) { margin: 0 0 14px; color: #40595e; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.65; }
 .legal-prose :deep(ul),
 .legal-prose :deep(ol) { display: grid; gap: 8px; margin: 0 0 16px; padding-left: 22px; color: #40595e; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.6; }
 .legal-prose :deep(li > p) { margin: 0 0 8px; }
-.legal-prose :deep(a) { color: #2f6d78; text-decoration: underline; text-underline-offset: 2px; }
+.legal-prose :deep(a) { color: #334c51; text-decoration: underline; text-underline-offset: 2px; }
 .legal-prose :deep(a:hover) { color: #334c51; }
-.legal-prose :deep(strong) { color: #26393d; font-weight: 700; }
+.legal-prose :deep(strong) { color: #334c51; font-weight: 700; }
 .legal-prose :deep(table) { width: 100%; margin: 0 0 18px; border-collapse: collapse; font-size: 15px; }
 .legal-prose :deep(th),
-.legal-prose :deep(td) { padding: 10px 12px; border: 1px solid #ebe0d4; text-align: left; vertical-align: top; }
-.legal-prose :deep(th) { background: #f8fbfa; color: #314e53; font-weight: 600; }
-.legal-prose :deep(hr) { margin: 28px 0; border: 0; border-top: 1px solid #ebe0d4; }
+.legal-prose :deep(td) { padding: 10px 12px; border: 1px solid #fef5ed; text-align: left; vertical-align: top; }
+.legal-prose :deep(th) { background: #f1f5f4; color: #334c51; font-weight: 600; }
+.legal-prose :deep(hr) { margin: 28px 0; border: 0; border-top: 1px solid #fef5ed; }
 .legal-prose :deep(> div > :first-child),
 .legal-prose :deep(> :first-child) { margin-top: 0; }
 .legal-prose :deep(> div > :last-child),
 .legal-prose :deep(> :last-child) { margin-bottom: 0; }
 
-.legal-contact { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: clamp(36px, 4vw, 56px); padding: clamp(22px, 2.6vw, 32px); border: 1px dashed rgba(51, 76, 81, .24); border-radius: 12px; background: #f8fbfa; }
+.legal-contact { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: clamp(36px, 4vw, 56px); padding: clamp(22px, 2.6vw, 32px); border: 1px dashed rgba(51, 76, 81, .24); border-radius: 12px; background: #f1f5f4; }
 .legal-contact p { flex: 1 1 320px; margin: 0; color: #334c51; font-size: 16px; font-weight: 600; }
 .legal-contact-link { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: #334c51; color: #fef5ed; font-size: 15px; font-weight: 600; text-decoration: none; }
 .legal-contact-link:hover { background: #5a7c85; }

@@ -103,7 +103,7 @@ onMounted(async () => {
 }
 .cart-redirect__eyebrow {
   margin: 0 0 12px;
-  color: #345258;
+  color: #334c51;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: .1em;
@@ -111,14 +111,14 @@ onMounted(async () => {
 }
 .cart-redirect__panel h1 {
   margin: 0 0 16px;
-  color: #314e53;
+  color: #334c51;
   font-size: clamp(32px, 4vw, 54px);
   font-weight: 600;
   letter-spacing: -.04em;
   line-height: 1.02;
 }
 .cart-redirect__text { margin: 0 0 24px; color: #40595e; font-size: 17px; line-height: 1.6; }
-.cart-redirect__text a { color: #2f6d78; text-decoration: underline; text-underline-offset: 2px; }
+.cart-redirect__text a { color: #334c51; text-decoration: underline; text-underline-offset: 2px; }
 .cart-redirect__cta {
   display: inline-flex;
   align-items: center;

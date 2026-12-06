@@ -34,8 +34,8 @@ const benefits = [
 const features = [
   { label: 'Efficient Dehumidification', icon: Droplets },
   { label: 'Digital Humidity Display', icon: Gauge },
-  { label: '1.6 L Water Tank', icon: Waves },
-  { label: '103 m³/h Airflow', icon: Wind },
+  { label: '1.6 L (3.4 pt) Water Tank', icon: Waves },
+  { label: '103 m³/h (61 CFM) Airflow', icon: Wind },
   { label: 'Easy-Move Casters', icon: Move },
   { label: 'Compact Design', icon: Box },
   { label: 'Overflow Alarm', icon: BellRing },
@@ -102,9 +102,9 @@ const spaces = [
           MD001 helps create a fresher indoor environment wherever comfort matters most.
         </p>
         <dl class="md001-dimensions">
-          <div><dt>Width</dt><dd>272 mm</dd></div>
-          <div><dt>Depth</dt><dd>170 mm</dd></div>
-          <div><dt>Height</dt><dd>385 mm</dd></div>
+          <div><dt>Width</dt><dd>272 mm (10.7 in)</dd></div>
+          <div><dt>Depth</dt><dd>170 mm (6.7 in)</dd></div>
+          <div><dt>Height</dt><dd>385 mm (15.2 in)</dd></div>
         </dl>
       </div>
       <img src="/images/products/md001/product-transparent.webp" width="420" height="448" alt="White MD001 home dehumidifier" />
@@ -127,8 +127,8 @@ const spaces = [
 </template>
 
 <style scoped>
-.md001-dehumidifier { --ink: #314e53; --accent: #75949a; --warm: #f5eee5; --price-ink: var(--ink); --price-muted: var(--accent); color: #202222; background: #fff; }
-.md001-hero { position: relative; min-height: clamp(570px, 48vw, 760px); overflow: hidden; background: #f5eee5; }
+.md001-dehumidifier { --ink: #334c51; --accent: #75949a; --warm: #f1f5f4; --price-ink: var(--ink); --price-muted: var(--accent); color: #202222; background: #fff; }
+.md001-hero { position: relative; min-height: clamp(570px, 48vw, 760px); overflow: hidden; background: #f1f5f4; }
 .md001-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right bottom; }
 .md001-hero::after { position: absolute; inset: 0; content: ''; background: linear-gradient(90deg, rgba(255,250,244,.93) 0%, rgba(255,250,244,.7) 28%, rgba(255,250,244,0) 57%); }
 .md001-hero-copy { position: relative; z-index: 1; width: min(600px, 48vw); padding: clamp(150px, 13vw, 205px) 8vw 48px; }
@@ -147,10 +147,10 @@ const spaces = [
 .md001-section-heading { margin-bottom: clamp(30px, 4vw, 54px); text-align: center; }
 .md001-section-heading h2 { font-size: clamp(38px, 4vw, 64px); }
 .md001-feature-grid { display: grid; grid-template-columns: repeat(5, minmax(130px, 1fr)); gap: 16px; width: min(1160px, 100%); margin: 0 auto; }
-.md001-feature { display: grid; min-height: 146px; padding: 20px 12px; place-items: center; gap: 12px; border: 1px solid #ebe0d4; border-radius: 16px; background: #fdfaf6; text-align: center; }
+.md001-feature { display: grid; min-height: 146px; padding: 20px 12px; place-items: center; gap: 12px; border: 1px solid #fef5ed; border-radius: 16px; background: #f1f5f4; text-align: center; }
 .md001-feature svg { width: 34px; height: 34px; color: var(--accent); stroke-width: 1.65; }
 .md001-feature strong { font-size: 14px; line-height: 1.2; }
-.md001-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr); align-items: center; gap: clamp(38px, 7vw, 110px); min-height: 610px; padding: clamp(58px, 7vw, 106px) max(7vw, calc((100vw - 1440px) / 2)); background: #f8f4ee; }
+.md001-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr); align-items: center; gap: clamp(38px, 7vw, 110px); min-height: 610px; padding: clamp(58px, 7vw, 106px) max(7vw, calc((100vw - 1440px) / 2)); background: #f1f5f4; }
 .md001-overview-copy { max-width: 610px; }
 .md001-rule { display: block; width: 130px; height: 10px; margin-bottom: 24px; background: var(--accent); }
 .md001-overview h2 { font-size: clamp(40px, 4.3vw, 66px); }

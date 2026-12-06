@@ -96,7 +96,7 @@ watch(
         class="product-list-card"
         :to="{ name: 'product-detail', params: { productId: product.id } }"
       >
-        <img :src="product.image" :alt="product.title" />
+        <img :src="product.navImage ?? product.image" :alt="product.title" />
         <h3>{{ product.cardLabel }}</h3>
         <ProductFromPrice :handle="product.shopifyHandle" :fallback="product.priceFallback" />
         <p class="related-product-subtitle">{{ product.cardSubtitle }}</p>

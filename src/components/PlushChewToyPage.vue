@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { Bone, Check, Droplets, ShieldCheck, Volume2 } from 'lucide-vue-next';
+import ProductHeroBuyBox from './ProductHeroBuyBox.vue';
 import ProductPriceTag from './ProductPriceTag.vue';
 import { contactEmailHref } from '../data/siteInfo';
 import { getProduct } from '../data/products';
@@ -11,7 +12,7 @@ import { useVariantSelection } from '../composables/useVariantSelection';
  * Plush squeaky chew toys.
  *
  * Facts come from the seller: plush bodies with a squeaker inside, roughly
- * 21 cm tall and 12 cm wide, 74 g, machine washable, sold for chewing as well
+ * 21 cm (8.3 in) tall and 12 cm (4.7 in) wide, 74 g (2.6 oz), machine washable, sold for chewing as well
  * as play. The range photographed for the shop is two puppies, a donkey, a green onion, a
  * banana, three seahorses and a manta ray; the rope tail or loop on the sea
  * animals is what gives the chew something firmer than plush.
@@ -58,7 +59,7 @@ function designState(name) {
   return '';
 }
 
-const highlights = ['Squeaker inside', '21 × 12 cm', '74 g', 'Machine washable'];
+const highlights = ['Squeaker inside', '21 × 12 cm (8.3 × 4.7 in)', '74 g (2.6 oz)', 'Machine washable'];
 
 const designs = [
   {
@@ -170,39 +171,7 @@ const care = [
 
 <template>
   <div class="plush-page">
-    <section class="plush-hero" aria-labelledby="plush-title">
-      <div class="plush-hero-copy">
-        <p class="plush-eyebrow">Playtime · New</p>
-        <h1 id="plush-title">{{ product?.title ?? 'Meower Plush Squeaky Chew Toys' }}</h1>
-        <p class="plush-lead">
-          Plush chew toys with a squeaker buried inside: two puppies, a donkey, a green onion, a banana,
-          three seahorses and a manta ray. Each one is about 21 cm tall and 12 cm wide, weighs 74 g and can
-          go in the washing machine — and the seahorses and the manta ray add a cotton rope loop or
-          tail to grab.
-        </p>
-
-        <ul class="plush-highlights">
-          <li v-for="item in highlights" :key="item">{{ item }}</li>
-        </ul>
-
-        <ProductPriceTag :handle="shopifyHandle" note="per toy" />
-
-        <div class="plush-hero-actions">
-          <a class="plush-cta plush-cta--primary" href="#plush-designs">See all the designs</a>
-          <a class="plush-cta plush-cta--ghost" :href="contactEmailHref">Ask about these toys</a>
-        </div>
-      </div>
-
-      <img
-        class="plush-hero-media"
-        src="/images/products/plush-squeaky-toys/puppy-mint.webp"
-        width="942"
-        height="944"
-        alt="A mint-green plush puppy with sunshine-yellow paws and ears, sitting against a pale blue wall"
-        loading="eager"
-        decoding="async"
-      />
-    </section>
+    <ProductHeroBuyBox product-id="plush-squeaky-chew-toys" />
 
     <section id="plush-designs" class="plush-section" aria-labelledby="plush-designs-title">
       <div class="plush-heading">
@@ -210,7 +179,7 @@ const care = [
         <h2 id="plush-designs-title">Nine characters, one size</h2>
         <p>
           Every design is built the same way — plush body, squeaker inside, a rope part to grab — and
-          every one lands within a centimetre or two of 21 × 12 cm, so a puppy that likes one will
+          every one lands within a centimetre or two of 21 × 12 cm (8.3 × 4.7 in), so a puppy that likes one will
           like the rest. Which ones are in stock changes; ask us and we will confirm what is on the
           shelf.
         </p>
@@ -276,7 +245,7 @@ const care = [
         <p class="plush-eyebrow">Size and care</p>
         <h2 id="plush-care-title">Small enough to carry, tough enough to chew</h2>
         <p>
-          At 21 cm by 12 cm and 74 g, these sit in the range a puppy can pick up and shake without
+          At 21 cm (8.3 in) by 12 cm (4.7 in) and 74 g (2.6 oz), these sit in the range a puppy can pick up and shake without
           dragging it along the floor, and a cat can hook with a claw and bunny-kick. The rope part
           is the firm bit: sewn through the body rather than glued on, so it is the last piece to
           come away.
@@ -308,9 +277,9 @@ const care = [
 /* Same tokens as the rest of the pet range (PetBedProductPage, TriangleCatBedPage,
    PetStrollerPage, SisalCatScratcherPage, LoofahCatToyPage). */
 .plush-page {
-  --plush-ink: #314e53;
+  --plush-ink: #334c51;
   --plush-accent: #75949a;
-  --plush-warm: #f7ece1;
+  --plush-warm: #f1f5f4;
   --plush-red: #a33a33;
   /* Price lockup colours (see ProductPriceTag.vue). */
   --price-ink: var(--plush-ink);
@@ -324,7 +293,7 @@ const care = [
   gap: clamp(26px, 4vw, 56px);
   align-items: center;
   padding: clamp(130px, 11vw, 176px) max(7vw, calc((100vw - 1180px) / 2)) clamp(48px, 6vw, 76px);
-  background: linear-gradient(180deg, #fdf8f3, var(--plush-warm));
+  background: linear-gradient(180deg, #fef5ed, var(--plush-warm));
 }
 
 .plush-eyebrow {
@@ -365,7 +334,7 @@ const care = [
 
 .plush-highlights li {
   padding: 7px 13px;
-  border: 1px solid rgba(49, 78, 83, 0.16);
+  border: 1px solid rgba(51, 76, 81, 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
   color: #4d666b;
@@ -404,12 +373,12 @@ const care = [
 
 .plush-cta--primary:hover,
 .plush-cta--primary:focus-visible {
-  background: #22383c;
+  background: #334c51;
   transform: translateY(-2px);
 }
 
 .plush-cta--ghost {
-  border: 1.5px solid rgba(49, 78, 83, 0.3);
+  border: 1.5px solid rgba(51, 76, 81, 0.3);
   color: var(--plush-ink);
 }
 
@@ -424,7 +393,7 @@ const care = [
   width: 100%;
   border-radius: 16px;
   object-fit: cover;
-  box-shadow: 0 24px 48px rgba(49, 78, 83, 0.16);
+  box-shadow: 0 24px 48px rgba(51, 76, 81, 0.16);
 }
 
 /* ── Shared section shell ────────────────────────────────────────────────── */
@@ -467,7 +436,7 @@ const care = [
 .plush-design-card {
   margin: 0;
   overflow: hidden;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 12px;
   background: #fff;
 }
@@ -528,7 +497,7 @@ const care = [
 }
 
 .plush-design-card.is-sold-out .plush-design-flag {
-  background: rgba(49, 78, 83, 0.72);
+  background: rgba(51, 76, 81, 0.72);
 }
 
 .plush-design-card figcaption {
@@ -600,7 +569,7 @@ const care = [
 
 .plush-two-col-side {
   padding: 24px 22px 26px;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 14px;
   background: var(--plush-warm);
 }

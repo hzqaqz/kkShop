@@ -11,7 +11,7 @@ const sellingPoints = [
   },
   {
     title: 'High-capacity drying.',
-    text: 'A rated 3.3 kg/h, 4.0 kg/h at high temperature and 7.0 kg/h maximum, with 800 m³/h airflow.',
+    text: 'A rated 3.3 kg/h (7.28 lb/h), 4.0 kg/h (8.82 lb/h) at high temperature and 7.0 kg/h (15.4 lb/h) maximum, with 800 m³/h (471 CFM) airflow.',
     icon: Droplets,
   },
   {
@@ -73,9 +73,9 @@ const sellingPoints = [
 
 <style scoped>
 .ceiling-dehumidifier {
-  --ink: #324f54;
+  --ink: #334c51;
   --accent: #5f858d;
-  --tint: #bfd8dc;
+  --tint: #d4ebe5;
   --band: #eef4f5;
   --price-ink: var(--ink);
   --price-muted: var(--accent);
@@ -91,7 +91,7 @@ const sellingPoints = [
   min-height: clamp(610px, 54vw, 780px);
   /* No bottom padding: the selling-points bar closes the hero. */
   padding: clamp(130px, 12vw, 190px) max(7vw, calc((100vw - 1440px) / 2)) 0;
-  background: linear-gradient(112deg, #d5e8ea 0%, #eff6f6 56%, #fff 100%);
+  background: linear-gradient(112deg, #d4ebe5 0%, #eff6f6 56%, #fff 100%);
 }
 
 .ceiling-eyebrow {
@@ -170,7 +170,7 @@ const sellingPoints = [
 .ceiling-selling-point p {
   max-width: 300px;
   margin: 0;
-  color: #3f6159;
+  color: #334c51;
   font-size: 15px;
   line-height: 1.5;
 }

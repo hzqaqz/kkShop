@@ -5,6 +5,7 @@ import { formatMoney, isShopifyConfigured } from '../composables/useShopify';
 import { useCart } from '../composables/useCart';
 import { useShopifyProduct, useShopifyPrices } from '../composables/useShopifyPrices';
 import { useVariantSelection } from '../composables/useVariantSelection';
+import ProductHeroBuyBox from './ProductHeroBuyBox.vue';
 import ProductPriceTag from './ProductPriceTag.vue';
 import { getProduct } from '../data/products';
 import { contactEmailHref } from '../data/siteInfo';
@@ -14,8 +15,8 @@ import { contactEmailHref } from '../data/siteInfo';
  *
  * Facts from the seller: waffle-weave outer fabric that does not hold onto loose
  * hair, a white sherpa fleece lining for warmth, PP cotton filling so the sides
- * and cushions keep their shape, 58 × 50 × 40 cm, for cats and small dogs up to
- * about 7.5 kg, and it works in three shapes — triangle, sofa and flat mat. The
+ * and cushions keep their shape, 58 × 50 × 40 cm (22.8 × 19.7 × 15.7 in), for cats and small dogs up to
+ * about 7.5 kg (16.5 lb), and it works in three shapes — triangle, sofa and flat mat. The
  * shapes and the buttoned edges are what the product photos show; nothing
  * beyond them is claimed here.
  *
@@ -95,7 +96,7 @@ const features = [
     icon: Shapes,
   },
   {
-    title: '58 × 50 × 40 cm',
+    title: '58 × 50 × 40 cm (22.8 × 19.7 × 15.7 in)',
     text: 'The size of the whole bed, shaped to suit a curled-up cat rather than a stretched-out dog.',
     icon: Ruler,
   },
@@ -114,42 +115,7 @@ const features = [
 
 <template>
   <div class="tbed-page">
-    <section class="tbed-hero" aria-labelledby="tbed-title">
-      <div class="tbed-hero-copy">
-        <p class="tbed-eyebrow">Winter collection</p>
-        <h1 id="tbed-title">Meower 3-in-1 Triangle Cat Cave Bed &amp; Foldable Indoor Pet Tent</h1>
-        <p class="tbed-lead">
-          One bed for the spot your cat has already chosen, in three shapes: stood up and buttoned
-          together it is a triangle cave with a fleece floor, propped open it becomes a sofa, folded
-          down it is a flat sleeping mat. Waffle weave outside, white sherpa fleece inside, and a PP
-          cotton fill that keeps the sides standing.
-        </p>
-
-        <ul class="tbed-hero-facts" aria-label="Key facts">
-          <li><strong>Size</strong> 58 × 50 × 40 cm</li>
-          <li><strong>Outer</strong> Waffle weave</li>
-          <li><strong>Lining</strong> Sherpa fleece</li>
-          <li><strong>Filling</strong> PP cotton</li>
-        </ul>
-
-        <ProductPriceTag :handle="shopifyHandle" />
-
-        <div class="tbed-hero-actions">
-          <a class="tbed-cta tbed-cta--primary" href="#tbed-forms">See the three shapes</a>
-          <a class="tbed-cta tbed-cta--ghost" :href="contactEmailHref">Ask about this bed</a>
-        </div>
-      </div>
-
-      <img
-        class="tbed-hero-media"
-        src="/images/products/triangle-cat-bed/hero.webp"
-        width="1600"
-        height="1200"
-        alt="A Bengal cat investigating the waffle-weave triangle cat bed in a sunlit living room"
-        loading="eager"
-        decoding="async"
-      />
-    </section>
+    <ProductHeroBuyBox product-id="triangle-cat-bed" />
 
     <section id="tbed-forms" class="tbed-section" aria-labelledby="tbed-forms-title">
       <div class="tbed-heading">
@@ -181,7 +147,7 @@ const features = [
       <div class="tbed-buy">
         <div class="tbed-buy-copy">
           <p class="tbed-buy-label">One size</p>
-          <p class="tbed-buy-details">58 × 50 × 40 cm · cats and small dogs up to about 7.5 kg</p>
+          <p class="tbed-buy-details">58 × 50 × 40 cm (22.8 × 19.7 × 15.7 in) · cats and small dogs up to about 7.5 kg (16.5 lb)</p>
           <p v-if="priceLabel" class="tbed-buy-price">{{ priceLabel }}</p>
         </div>
 
@@ -251,9 +217,9 @@ const features = [
 /* Palette and type scale copied from `PetBedProductPage.vue` so the two beds
    share one visual language. */
 .tbed-page {
-  --tbed-ink: #314e53;
+  --tbed-ink: #334c51;
   --tbed-accent: #75949a;
-  --tbed-warm: #f7ece1;
+  --tbed-warm: #f1f5f4;
   --tbed-red: #a33a33;
   --price-ink: var(--tbed-ink);
   --price-muted: #7a9499;
@@ -266,7 +232,7 @@ const features = [
   gap: clamp(28px, 4vw, 60px);
   align-items: center;
   padding: clamp(130px, 11vw, 178px) max(7vw, calc((100vw - 1180px) / 2)) clamp(48px, 6vw, 76px);
-  background: linear-gradient(180deg, #fdf8f3, var(--tbed-warm));
+  background: linear-gradient(180deg, #fef5ed, var(--tbed-warm));
 }
 
 .tbed-eyebrow {
@@ -310,7 +276,7 @@ const features = [
 
 .tbed-hero-facts li {
   padding: 7px 13px;
-  border: 1px solid rgba(49, 78, 83, 0.16);
+  border: 1px solid rgba(51, 76, 81, 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
   color: #4d666b;
@@ -355,12 +321,12 @@ const features = [
 
 .tbed-cta--primary:hover,
 .tbed-cta--primary:focus-visible {
-  background: #22383c;
+  background: #334c51;
   transform: translateY(-2px);
 }
 
 .tbed-cta--ghost {
-  border: 1.5px solid rgba(49, 78, 83, 0.3);
+  border: 1.5px solid rgba(51, 76, 81, 0.3);
   color: var(--tbed-ink);
 }
 
@@ -375,7 +341,7 @@ const features = [
   width: 100%;
   border-radius: 14px;
   object-fit: cover;
-  box-shadow: 0 24px 48px rgba(49, 78, 83, 0.16);
+  box-shadow: 0 24px 48px rgba(51, 76, 81, 0.16);
 }
 
 /* ── Shared sections ─────────────────────────────────────────────────────── */
@@ -419,7 +385,7 @@ const features = [
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 12px;
   background: #fff;
 }
@@ -473,7 +439,7 @@ const features = [
   justify-content: space-between;
   margin-top: 18px;
   padding: 18px 22px;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 12px;
   background: #fff;
 }
@@ -530,12 +496,12 @@ const features = [
 
 .tbed-buy-add:hover:not(:disabled),
 .tbed-buy-add:focus-visible:not(:disabled) {
-  background: #22383c;
-  border-color: #22383c;
+  background: #334c51;
+  border-color: #334c51;
 }
 
 .tbed-buy-add:disabled {
-  border-color: rgba(49, 78, 83, 0.12);
+  border-color: rgba(51, 76, 81, 0.12);
   background: rgba(247, 236, 225, 0.6);
   color: #93a9ad;
   cursor: not-allowed;

@@ -5,6 +5,7 @@ import { formatMoney, isShopifyConfigured } from '../composables/useShopify';
 import { useCart } from '../composables/useCart';
 import { useShopifyProduct, useShopifyPrices } from '../composables/useShopifyPrices';
 import { useVariantSelection } from '../composables/useVariantSelection';
+import ProductHeroBuyBox from './ProductHeroBuyBox.vue';
 import ProductPriceTag from './ProductPriceTag.vue';
 import { getProduct } from '../data/products';
 import { contactEmailHref } from '../data/siteInfo';
@@ -15,9 +16,9 @@ import { contactEmailHref } from '../data/siteInfo';
  * Every figure on this page comes from the seller's specification sheet:
  * aluminium tube frame in matte black powder coat, stitched leather push-handle
  * grip, 600D Oxford fabric with a six-panel canopy and one shopping basket,
- * 8 in + 12 in ETPU quick-release wheels, a frame brake, 25 kg maximum load,
- * 82 × 59 × 95–105 cm open, 72 × 59 × 28.5 cm folded, carrycot 69 × 36 × 64 cm
- * inside (35 cm at the base) and 42.5 × 22 × 76 cm folded, 3.8 kg basket.
+ * 8 in + 12 in ETPU quick-release wheels, a frame brake, 25 kg (55.1 lb) maximum load,
+ * 82 × 59 × 95–105 cm (32.3 × 23.2 × 37.4–41.3 in) open, 72 × 59 × 28.5 cm (28.3 × 23.2 × 11.2 in) folded, carrycot 69 × 36 × 64 cm (27.2 × 14.2 × 25.2 in)
+ * inside (35 cm (13.8 in) at the base) and 42.5 × 22 × 76 cm (16.7 × 8.7 × 29.9 in) folded, 3.8 kg (8.4 lb) basket.
  *
  * Also from the seller: the carrycot releases from the frame with one click, so
  * the frame folds into the boot while the carrycot rides on the back seat with
@@ -70,12 +71,12 @@ const travel = [
   {
     tag: '02',
     title: 'The frame goes in the boot',
-    text: 'Folded to 72 × 59 × 28.5 cm the frame lies flat in the back of a car, out of the way of the people and the luggage.',
+    text: 'Folded to 72 × 59 × 28.5 cm (28.3 × 23.2 × 11.2 in) the frame lies flat in the back of a car, out of the way of the people and the luggage.',
   },
   {
     tag: '03',
     title: 'The carrycot takes the back seat',
-    text: 'With the frame in the boot, the carrycot rides on the back seat with the pet still inside it — 69 × 36 × 64 cm of familiar bed, 35 cm across the base.',
+    text: 'With the frame in the boot, the carrycot rides on the back seat with the pet still inside it — 69 × 36 × 64 cm (27.2 × 14.2 × 25.2 in) of familiar bed, 35 cm (13.8 in) across the base.',
   },
   {
     tag: '04',
@@ -86,13 +87,13 @@ const travel = [
 
 const features = [
   {
-    title: '82 × 59 × 95–105 cm',
-    text: 'Open size, with the push handle adjustable through 10 cm so a tall or a short walker both find a comfortable grip.',
+    title: '82 × 59 × 95–105 cm (32.3 × 23.2 × 37.4–41.3 in)',
+    text: 'Open size, with the push handle adjustable through 10 cm (3.9 in) so a tall or a short walker both find a comfortable grip.',
     icon: Ruler,
   },
   {
-    title: '25 kg load',
-    text: 'Rated for 25 kg — a cat, or a small dog, plus whatever goes in the shopping basket underneath.',
+    title: '25 kg (55.1 lb) load',
+    text: 'Rated for 25 kg (55.1 lb) — a cat, or a small dog, plus whatever goes in the shopping basket underneath.',
     icon: ShieldCheck,
   },
   {
@@ -110,67 +111,7 @@ const features = [
 
 <template>
   <div class="ps-page">
-    <section class="ps-hero" aria-labelledby="ps-title">
-      <div class="ps-hero-copy">
-        <p class="ps-eyebrow">For getting out</p>
-        <h1 id="ps-title">Meower Foldable Cat &amp; Dog Stroller with Detachable Carrier</h1>
-        <p class="ps-lead">
-          An aluminium stroller with a carrycot and a six-panel canopy, for cats and small dogs up to
-          25 kg — and the carrycot lifts off the frame with one click. Walk to the car, put the carrycot
-          on the back seat with the pet still in it, and fold the frame into the boot.
-        </p>
-
-        <ul class="ps-hero-facts" aria-label="Key facts">
-          <li><strong>Open</strong> 82 × 59 × 95–105 cm</li>
-          <li><strong>Folded</strong> 72 × 59 × 28.5 cm</li>
-          <li><strong>Load</strong> 25 kg</li>
-          <li><strong>Carrycot</strong> Clicks off</li>
-        </ul>
-
-        <ProductPriceTag :handle="shopifyHandle" />
-
-        <div class="ps-hero-actions">
-          <a class="ps-cta ps-cta--primary" href="#ps-travel">See how it travels</a>
-          <a class="ps-cta ps-cta--ghost" :href="contactEmailHref">Ask about this stroller</a>
-        </div>
-      </div>
-
-      <div class="ps-hero-media">
-        <img
-          src="/images/products/pet-stroller/hero-sunset.webp"
-          width="1536"
-          height="1024"
-          alt="A corgi sitting in the cream travel pet stroller beside a lake at sunset"
-          loading="eager"
-          decoding="async"
-        />
-      </div>
-    </section>
-
-    <section class="ps-section ps-section--buy" aria-label="Buy this stroller">
-      <div class="ps-buy">
-        <div class="ps-buy-copy">
-          <p class="ps-card-tag">One size</p>
-          <p class="ps-buy-details">
-            Cream grey · 82 × 59 × 95–105 cm open · 25 kg load · carrycot and canopy included
-          </p>
-          <p v-if="priceLabel" class="ps-buy-price">{{ priceLabel }}</p>
-        </div>
-
-        <button
-          v-if="shopifyReady && variant?.availableForSale !== false"
-          type="button"
-          class="ps-buy-add"
-          :disabled="!variant?.availableForSale || adding"
-          @click="addToCartFromPage"
-        >
-          {{ adding ? 'Adding…' : 'Add to cart' }}
-        </button>
-        <a v-else class="ps-buy-add" :href="contactEmailHref">
-          {{ variant ? 'Ask about availability' : 'Ask about this stroller' }}
-        </a>
-      </div>
-    </section>
+    <ProductHeroBuyBox product-id="pet-stroller" />
 
     <section class="ps-section" aria-labelledby="ps-canopy-title">
       <div class="ps-heading">
@@ -241,9 +182,9 @@ const features = [
 /* Palette and type scale copied from `PetBedProductPage.vue` so the pet range
    shares one visual language. */
 .ps-page {
-  --ps-ink: #314e53;
+  --ps-ink: #334c51;
   --ps-accent: #75949a;
-  --ps-warm: #f7ece1;
+  --ps-warm: #f1f5f4;
   --ps-red: #a33a33;
   --price-ink: var(--ps-ink);
   --price-muted: #7a9499;
@@ -256,7 +197,7 @@ const features = [
   gap: clamp(28px, 4vw, 60px);
   align-items: center;
   padding: clamp(130px, 11vw, 178px) max(7vw, calc((100vw - 1180px) / 2)) clamp(48px, 6vw, 76px);
-  background: linear-gradient(180deg, #fdf8f3, var(--ps-warm));
+  background: linear-gradient(180deg, #fef5ed, var(--ps-warm));
 }
 
 .ps-eyebrow {
@@ -300,7 +241,7 @@ const features = [
 
 .ps-hero-facts li {
   padding: 7px 13px;
-  border: 1px solid rgba(49, 78, 83, 0.16);
+  border: 1px solid rgba(51, 76, 81, 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
   color: #4d666b;
@@ -345,12 +286,12 @@ const features = [
 
 .ps-cta--primary:hover,
 .ps-cta--primary:focus-visible {
-  background: #22383c;
+  background: #334c51;
   transform: translateY(-2px);
 }
 
 .ps-cta--ghost {
-  border: 1.5px solid rgba(49, 78, 83, 0.3);
+  border: 1.5px solid rgba(51, 76, 81, 0.3);
   color: var(--ps-ink);
 }
 
@@ -365,7 +306,7 @@ const features = [
 .ps-hero-media {
   overflow: hidden;
   border-radius: 16px;
-  box-shadow: 0 24px 48px rgba(49, 78, 83, 0.16);
+  box-shadow: 0 24px 48px rgba(51, 76, 81, 0.16);
 }
 
 .ps-hero-media img {
@@ -415,7 +356,7 @@ const features = [
   width: min(360px, 100%);
   margin: 30px 0 0;
   overflow: hidden;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 12px;
   background: #fff;
 }
@@ -442,7 +383,7 @@ const features = [
   align-items: center;
   justify-content: space-between;
   padding: 18px 22px;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 12px;
   background: #fff;
 }
@@ -490,12 +431,12 @@ const features = [
 
 .ps-buy-add:hover:not(:disabled),
 .ps-buy-add:focus-visible:not(:disabled) {
-  background: #22383c;
-  border-color: #22383c;
+  background: #334c51;
+  border-color: #334c51;
 }
 
 .ps-buy-add:disabled {
-  border-color: rgba(49, 78, 83, 0.12);
+  border-color: rgba(51, 76, 81, 0.12);
   background: rgba(247, 236, 225, 0.6);
   color: #93a9ad;
   cursor: not-allowed;
@@ -513,7 +454,7 @@ const features = [
 
 .ps-card {
   padding: 18px 20px 22px;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 12px;
   background: #fff;
 }

@@ -10,12 +10,12 @@ export const productFaqs = {
     {
       question: 'What makes the Meower MW100 suitable for pet homes?',
       answer:
-        'The MW100 uses three-stage composite filtration with H13 HEPA media to capture airborne pet fur, dander and dust, and to help reduce everyday odours. Its 200 m³/h particle CADR is sized for the rooms where cats and dogs spend most of their time.',
+        'The MW100 uses three-stage composite filtration with H13 HEPA media to capture airborne pet fur, dander and dust, and to help reduce everyday odours. Its 200 m³/h (118 CFM) particle CADR is sized for the rooms where cats and dogs spend most of their time.',
     },
     {
       question: 'What room size does the Meower MW100 cover?',
       answer:
-        'The MW100 is designed for spaces of roughly 20–30 m², including bedrooms, living rooms, home offices and pet rooms.',
+        'The MW100 is designed for spaces of roughly 20–30 m² (215–323 sq ft), including bedrooms, living rooms, home offices and pet rooms.',
     },
     {
       question: 'How quiet is the Meower MW100?',
@@ -32,7 +32,7 @@ export const productFaqs = {
     {
       question: 'What is the difference between the Meower MW200 and the MW100?',
       answer:
-        'The MW200 is the larger model. It offers a 400 m³/h particle CADR for rooms of roughly 20–40 m², 360° air intake, four fan speeds, auto mode and real-time air quality monitoring. The MW100 offers a 200 m³/h CADR for rooms of roughly 20–30 m² with three fan speeds.',
+        'The MW200 is the larger model. It offers a 400 m³/h (235 CFM) particle CADR for rooms of roughly 20–40 m² (215–431 sq ft), 360° air intake, four fan speeds, auto mode and real-time air quality monitoring. The MW100 offers a 200 m³/h (118 CFM) CADR for rooms of roughly 20–30 m² (215–323 sq ft) with three fan speeds.',
     },
     {
       question: 'Does the Meower MW200 remove pet dander and odours?',
@@ -42,7 +42,7 @@ export const productFaqs = {
     {
       question: 'What size room does the Meower MW200 cover?',
       answer:
-        'The MW200 is suited to rooms of roughly 20–40 m², which covers most bedrooms and living areas. For best results, position the unit away from walls, curtains and bulky furniture so airflow stays clear.',
+        'The MW200 is suited to rooms of roughly 20–40 m² (215–431 sq ft), which covers most bedrooms and living areas. For best results, position the unit away from walls, curtains and bulky furniture so airflow stays clear.',
     },
     {
       question: 'How much power does the Meower MW200 use?',
@@ -64,27 +64,27 @@ export const productFaqs = {
     {
       question: 'How much space does the desktop air purifier clean?',
       answer:
-        'It is rated for rooms of 11–20 m², with an airflow of 51–150 m³/h. In practice that is the air around one person rather than a whole floor: a desk, a bedside table or a reading chair.',
+        'It is rated for rooms of 11–20 m² (118–215 sq ft), with an airflow of 51–150 m³/h (30–88 CFM). In practice that is the air around one person rather than a whole floor: a desk, a bedside table or a reading chair.',
     },
     {
       question: 'Does the desktop air purifier have adjustable fan speeds?',
       answer:
-        'No — it runs at a single fan setting rather than offering speeds to choose between. It is on or off, and at that one setting it is rated for 11–20 m² at ≤ 37 dB(A).',
+        'No — it runs at a single fan setting rather than offering speeds to choose between. It is on or off, and at that one setting it is rated for 11–20 m² (118–215 sq ft) at ≤ 37 dB(A).',
     },
     {
       question: 'What filter does the desktop air purifier use?',
       answer:
-        'An EPA11 filter with a VOC pad. Both are included in the 333.3 g net weight, and both are reached by lifting the top section off the body. Ask us about replacement filters and current availability.',
+        'An EPA11 filter with a VOC pad. Both are included in the 300 g (10.6 oz) net weight, and both are reached by lifting the top section off the body. Ask us about replacement filters and current availability.',
     },
     {
       question: 'How big and how heavy is it?',
       answer:
-        'The body measures 114 × 114 × 190 mm and weighs 333.3 g with the EPA11 filter and VOC pad fitted; packed, it is 490 g in a 119 × 119 × 199 mm carton. That is light enough to pick up in one hand and move between the desk, the bedside table and the sofa.',
+        'The body measures 114 × 114 × 190 mm (4.5 × 4.5 × 7.5 in) and weighs 300 g (10.6 oz) with the EPA11 filter and VOC pad fitted; packed, it is 490 g (17.3 oz) in a 119 × 119 × 199 mm (4.7 × 4.7 × 7.8 in) carton. That is light enough to pick up in one hand and move between the desk, the bedside table and the sofa.',
     },
     {
       question: 'Can I take the desktop air purifier with me?',
       answer:
-        'Yes. It weighs 333.3 g with the EPA11 filter and VOC pad fitted — 490 g in its carton — so it goes into a bag with its USB-C cable and comes out again on a hotel shelf, an office desk or a café table. There is no built-in battery: it runs from any USB-C port, charger or power bank.',
+        'Yes. It weighs 300 g (10.6 oz) with the EPA11 filter and VOC pad fitted — 490 g (17.3 oz) in its carton — so it goes into a bag with its USB-C cable and comes out again on a hotel shelf, an office desk or a café table. There is no built-in battery: it runs from any USB-C port, charger or power bank.',
     },
     {
       question: 'How do I clean the desktop air purifier?',
@@ -102,44 +102,44 @@ export const productFaqs = {
     {
       question: 'How much moisture does the Meower MD001 remove per day?',
       answer:
-        'The MD001 removes up to 12 L/day at high temperature, with a maximum dehumidification capacity of 15 L/day. Its rated dehumidification capacity is 0.28 kg/h.',
+        'The MD001 removes up to 12 L/day (25.4 pints/day) at high temperature, with a maximum dehumidification capacity of 15 L/day (31.7 pints/day). Its rated dehumidification capacity is 0.28 kg/h (0.62 lb/h).',
     },
     {
       question: 'What size room is the Meower MD001 suitable for?',
       answer:
-        'The MD001 is a compact home dehumidifier with 103 m³/h airflow, suited to bedrooms, living rooms, bathrooms and closets.',
+        'The MD001 is a compact home dehumidifier with 103 m³/h (61 CFM) airflow, suited to bedrooms, living rooms, bathrooms and closets.',
     },
     {
       question: 'Does the Meower MD001 have a water tank?',
       answer:
-        'Yes. The MD001 has a 1.6 L water tank with an overflow alarm. It also includes WiFi control, an ion generator and a child safety lock.',
+        'Yes. The MD001 has a 1.6 L (3.4 pt) water tank with an overflow alarm. It also includes WiFi control, an ion generator and a child safety lock.',
     },
     {
       question: 'How much power does the Meower MD001 use?',
       answer:
-        'The MD001 is rated at 223W with a maximum current of 1.6 A, and weighs 7.3 kg, so it can be moved between rooms on its casters.',
+        'The MD001 is rated at 223W with a maximum current of 1.6 A, and weighs 7.3 kg (16.1 lb), so it can be moved between rooms on its casters.',
     },
   ],
   md002: [
     {
       question: 'How much moisture does the Meower MD002 remove per day?',
       answer:
-        'The MD002 removes up to 20 L/day at high temperature, with a maximum dehumidification capacity of 25 L/day. Its nominal dehumidification capacity is 0.48 kg/h.',
+        'The MD002 removes up to 20 L/day (42.3 pints/day) at high temperature, with a maximum dehumidification capacity of 25 L/day (52.8 pints/day). Its nominal dehumidification capacity is 0.48 kg/h (1.06 lb/h).',
     },
     {
       question: 'Can the Meower MD002 dry laundry indoors?',
       answer:
-        'Yes. The MD002 has a clothes-drying function. Its 190 m³/h airflow moves dehumidified air across a drying rack or an indoor line, so washing dries indoors without releasing that moisture back into the room.',
+        'Yes. The MD002 has a clothes-drying function. Its 190 m³/h (112 CFM) airflow moves dehumidified air across a drying rack or an indoor line, so washing dries indoors without releasing that moisture back into the room.',
     },
     {
       question: 'How big is the water tank on the Meower MD002?',
       answer:
-        'The MD002 has a 4.0 L water tank, which is roughly two and a half times the 1.6 L tank on the compact MD001, so it can run longer between empties.',
+        'The MD002 has a 4.0 L (8.5 pt) water tank, which is roughly two and a half times the 1.6 L (3.4 pt) tank on the compact MD001, so it can run longer between empties.',
     },
     {
       question: 'How much power does the Meower MD002 use, and how heavy is it?',
       answer:
-        'The MD002 is rated at 295 W with a maximum current of 2.3 A on 220 V~50 Hz. It weighs 13 kg and measures 300 × 200 × 490 mm.',
+        'The MD002 is rated at 295 W with a maximum current of 2.3 A on 220 V~50 Hz. It weighs 13 kg (28.7 lb) and measures 300 × 200 × 490 mm (11.8 × 7.9 × 19.3 in).',
     },
   ],
   'woven-sisal-cat-scratcher': [
@@ -156,12 +156,12 @@ export const productFaqs = {
     {
       question: 'What is it made of?',
       answer:
-        'A woven sisal scratching surface finished with a colour-matched woven border. The whole board weighs 210 g.',
+        'A woven sisal scratching surface finished with a colour-matched woven border. The whole board weighs 210 g (7.4 oz).',
     },
     {
       question: 'What size is it, and how does it suit a cat?',
       answer:
-        'It measures 38 × 30 × 0.5 cm, which covers roughly the width of a cat stretching upward, so the cat can pull down on it without stepping off the surface.',
+        'It measures 38 × 30 × 0.5 cm (15.0 × 11.8 × 0.2 in), which covers roughly the width of a cat stretching upward, so the cat can pull down on it without stepping off the surface.',
     },
     {
       question: 'How do I fit it?',
@@ -179,7 +179,7 @@ export const productFaqs = {
     {
       question: 'What size is the sisal cat scratcher, and how heavy is it?',
       answer:
-        'It measures 60 × 40 × 8 cm and weighs 600 g. The flat scratching area is roughly the length of a cat from chest to hind leg, and the board stands 8 cm tall in total, with the edge raised all the way round.',
+        'It measures 60 × 40 × 8 cm (23.6 × 15.7 × 3.1 in) and weighs 600 g (21.2 oz). The flat scratching area is roughly the length of a cat from chest to hind leg, and the board stands 8 cm (3.1 in) tall in total, with the edge raised all the way round.',
     },
     {
       question: 'What is it made of?',
@@ -194,7 +194,7 @@ export const productFaqs = {
     {
       question: 'Can my cat sleep on it?',
       answer:
-        'Yes — that is what the rim is for. The 8 cm edge turns the board into a shallow tray shape with a raised side to lean against, so a cat can stretch, scratch and then curl up in the same spot.',
+        'Yes — that is what the rim is for. The 8 cm (3.1 in) edge turns the board into a shallow tray shape with a raised side to lean against, so a cat can stretch, scratch and then curl up in the same spot.',
     },
     {
       question: 'How do I keep it clean?',
@@ -204,7 +204,7 @@ export const productFaqs = {
     {
       question: 'Is it suitable for kittens and adult cats?',
       answer:
-        'Yes. The flat 60 × 40 cm surface suits a kitten as easily as an adult cat, and the rope surface takes the very sharp claws of a kitten the same way it takes an adult cat scratching daily.',
+        'Yes. The flat 60 × 40 cm (23.6 × 15.7 in) surface suits a kitten as easily as an adult cat, and the rope surface takes the very sharp claws of a kitten the same way it takes an adult cat scratching daily.',
     },
   ],
 
@@ -222,7 +222,7 @@ export const productFaqs = {
     {
       question: 'What size is the bed, and what size pet does it suit?',
       answer:
-        'It measures 58 × 50 × 40 cm and is sized for cats and small dogs up to about 7.5 kg — animals that curl up in a bed rather than stretch out across one.',
+        'It measures 58 × 50 × 40 cm (22.8 × 19.7 × 15.7 in) and is sized for cats and small dogs up to about 7.5 kg (16.5 lb) — animals that curl up in a bed rather than stretch out across one.',
     },
     {
       question: 'What is it made of?',
@@ -265,12 +265,12 @@ export const productFaqs = {
     {
       question: 'What size pet does this stroller suit?',
       answer:
-        'It is rated for up to 25 kg, which covers cats and small dogs, plus whatever goes in the shopping basket. The carrycot measures 69 × 36 × 64 cm inside, with a 35 cm base.',
+        'It is rated for up to 25 kg (55.1 lb), which covers cats and small dogs, plus whatever goes in the shopping basket. The carrycot measures 69 × 36 × 64 cm (27.2 × 14.2 × 25.2 in) inside, with a 35 cm (13.8 in) base.',
     },
     {
       question: 'How small does it fold?',
       answer:
-        'The frame folds to 72 × 59 × 28.5 cm and the carrycot folds separately to 42.5 × 22 × 76 cm, so the two parts pack down for a car boot or a hallway.',
+        'The frame folds to 72 × 59 × 28.5 cm (28.3 × 23.2 × 11.2 in) and the carrycot folds separately to 42.5 × 22 × 76 cm (16.7 × 8.7 × 29.9 in), so the two parts pack down for a car boot or a hallway.',
     },
     {
       question: 'Does it have brakes?',
@@ -313,7 +313,7 @@ export const productFaqs = {
     {
       question: 'What size pet does it suit?',
       answer:
-        'It measures 60 × 50 × 32 cm and is sized for cats and small dogs up to about 10 kg — most cats, and breeds such as a corgi or a beagle.',
+        'It measures 60 × 50 × 32 cm (23.6 × 19.7 × 12.6 in) and is sized for cats and small dogs up to about 10 kg (22 lb) — most cats, and breeds such as a corgi or a beagle.',
     },
     {
       question: 'Will it fit my car seat?',
@@ -331,7 +331,7 @@ export const productFaqs = {
     {
       question: 'How big are the three pieces?',
       answer:
-        'The bread loaf measures 11.5 × 5.5 cm, the donut 7.5 × 7.5 cm and the star cookie 10.5 × 9 cm. The loaf is the one cats hold down and gnaw, the donut is light enough to bat and chase, and the cookie is the biggest surface to chew.',
+        'The bread loaf measures 11.5 × 5.5 cm (4.5 × 2.2 in), the donut 7.5 × 7.5 cm (3.0 × 3.0 in) and the star cookie 10.5 × 9 cm (4.1 × 3.5 in). The loaf is the one cats hold down and gnaw, the donut is light enough to bat and chase, and the cookie is the biggest surface to chew.',
     },
     {
       question: 'Is it safe for kittens to chew?',
@@ -363,7 +363,7 @@ export const productFaqs = {
     {
       question: 'How big is one toy, and how heavy?',
       answer:
-        'About 21 cm tall and 12 cm wide, and 74 g. That is small enough for a puppy to pick up and carry and light enough that a cat can bat it across a room.',
+        'About 21 cm (8.3 in) tall and 12 cm (4.7 in) wide, and 74 g (2.6 oz). That is small enough for a puppy to pick up and carry and light enough that a cat can bat it across a room.',
     },
     {
       question: 'Which designs do you have?',
@@ -427,7 +427,7 @@ export const productFaqs = {
     {
       question: 'What sizes does the festive plaid pet bed come in?',
       answer:
-        'It comes in three sizes: small at 40 × 30 × 20 cm, medium at 50 × 40 × 25 cm and large at 60 × 50 × 30 cm. The small bed suits cats and small pets, the medium suits medium dogs such as a beagle, and the large suits larger dogs such as a labrador.',
+        'It comes in three sizes: small at 40 × 30 × 20 cm (15.7 × 11.8 × 7.9 in), medium at 50 × 40 × 25 cm (19.7 × 15.7 × 9.8 in) and large at 60 × 50 × 30 cm (23.6 × 19.7 × 11.8 in). The small bed suits cats and small pets, the medium suits medium dogs such as a beagle, and the large suits larger dogs such as a labrador.',
     },
     {
       question: 'How do I choose the right size for my pet?',
@@ -454,12 +454,12 @@ export const productFaqs = {
     {
       question: 'What filter grade does the Meower MW1000 use?',
       answer:
-        'The MW1000 commercial air purifier uses an H13 filter grade, combined with an 877 m³/h particle CADR for air purification in commercial spaces.',
+        'The MW1000 commercial air purifier uses an H13 filter grade, combined with an 877 m³/h (516 CFM) particle CADR for air purification in commercial spaces.',
     },
     {
       question: 'What size space is the Meower MW1000 suitable for?',
       answer:
-        'The MW1000 is rated for a recommended usable area of up to 105 m², with an 877 m³/h particle CADR. That covers large rooms such as gyms, open-plan offices and classrooms.',
+        'The MW1000 is rated for a recommended usable area of up to 105 m² (1,130 sq ft), with an 877 m³/h (516 CFM) particle CADR. That covers large rooms such as gyms, open-plan offices and classrooms.',
     },
     {
       question: 'How loud is the Meower MW1000?',
@@ -469,14 +469,14 @@ export const productFaqs = {
     {
       question: 'What are the Meower MW1000 dimensions and power requirements?',
       answer:
-        'The unit measures 390 × 390 × 760 mm and is rated at 105 W. Gross weight is 20 kg, and the packing size is 480 × 480 × 880 mm.',
+        'The unit measures 390 × 390 × 760 mm (15.4 × 15.4 × 29.9 in) and is rated at 105 W. Gross weight is 20 kg (44.1 lb), and the packing size is 480 × 480 × 880 mm (18.9 × 18.9 × 34.6 in).',
     },
   ],
   'commercial-dehumidifier': [
     {
       question: 'How much moisture can a Meower commercial dehumidifier remove?',
       answer:
-        'The MD0001 has a rated dehumidification capacity of 1.25 kg/h and removes up to 50 L/day at high temperature, with a maximum capacity of 60 L/day and 320 m³/h airflow.',
+        'The MD0001 has a rated dehumidification capacity of 1.25 kg/h (2.76 lb/h) and removes up to 50 L/day (105.7 pints/day) at high temperature, with a maximum capacity of 60 L/day (126.8 pints/day) and 320 m³/h (188 CFM) airflow.',
     },
     {
       question: 'What kind of spaces is the Meower commercial dehumidifier designed for?',
@@ -486,7 +486,7 @@ export const productFaqs = {
     {
       question: 'What are the MD0001 dimensions and power requirements?',
       answer:
-        'The MD0001 measures 375×295×625 mm, weighs 28 kg, runs on 220V~50Hz and is rated at 650W with a maximum current of 4.5A.',
+        'The MD0001 measures 375×295×625 mm (14.8 × 11.6 × 24.6 in), weighs 28 kg (61.7 lb), runs on 220V~50Hz and is rated at 650W with a maximum current of 4.5A.',
     },
     {
       question: 'Do you offer OEM and ODM services?',
@@ -503,12 +503,12 @@ export const productFaqs = {
     {
       question: 'How much moisture does the MD0002 remove?',
       answer:
-        'The MD0002 has a rated dehumidification capacity of 3.3 kg/h, 4.0 kg/h at high temperature, and a maximum capacity of 7.0 kg/h, with 800 m³/h airflow.',
+        'The MD0002 has a rated dehumidification capacity of 3.3 kg/h (7.28 lb/h), 4.0 kg/h (8.82 lb/h) at high temperature, and a maximum capacity of 7.0 kg/h (15.4 lb/h), with 800 m³/h (471 CFM) airflow.',
     },
     {
       question: 'What are the MD0002 dimensions and power requirements?',
       answer:
-        'The MD0002 measures 600×520×450 mm, weighs 45 kg, runs on 220V~50Hz and is rated at 1400W with a maximum current of 9.2A.',
+        'The MD0002 measures 600×520×450 mm (23.6 × 20.5 × 17.7 in), weighs 45 kg (99.2 lb), runs on 220V~50Hz and is rated at 1400W with a maximum current of 9.2A.',
     },
     {
       question: 'Can Meower supply ceiling-mounted units for projects?',

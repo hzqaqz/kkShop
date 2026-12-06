@@ -174,7 +174,7 @@ function lineTotal(line) {
   display: flex;
   width: min(440px, 92vw);
   flex-direction: column;
-  background: #fffdfa;
+  background: #f1f5f4;
   color: #21150f;
   box-shadow: -24px 0 60px rgba(20, 28, 30, 0.18);
 }
@@ -396,7 +396,7 @@ function lineTotal(line) {
   padding: 16px;
   border: none;
   border-radius: 14px;
-  background: #1e2e32;
+  background: #334c51;
   color: #fff;
   font-size: 16px;
   font-weight: 600;
@@ -405,7 +405,7 @@ function lineTotal(line) {
 }
 
 .cart-drawer-checkout:hover:not(:disabled) {
-  background: #162529;
+  background: #334c51;
   transform: translateY(-1px);
 }
 

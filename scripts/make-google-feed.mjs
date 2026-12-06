@@ -89,12 +89,41 @@ const TOKEN = (process.env.VITE_SHOPIFY_STOREFRONT_TOKEN || '').trim();
 
 // --- GMC 分类映射 -----------------------------------------------------------
 
-/** Vue 站商品分类 → Google product taxonomy（猜得太细反而容易被判分类错误）。 */
+/**
+ * Vue 站商品分类 → Google product taxonomy（2021-09-21）。
+ *
+ * Google 要求填**最具体的适用节点**，不是父级。全部落进
+ * `Animals & Pet Supplies > Pet Supplies`（GMC 里显示为 ID 2，只有第 2 级）
+ * 会抹掉品类相关性，购物广告的匹配和排序都吃亏；而且 7 个宠物 SKU
+ * 挤在同一个节点上，Ads 里也没法按类目给不同价位的商品分开出价。
+ *
+ * 括号里的数字是 Google 的分类 ID，GMC 会把路径文本换算成 ID 显示。
+ * 改这里的值只会影响 feed 的 `g:google_product_category`，不动站点分类。
+ */
 const CATEGORY_MAP = {
   'Air Purifier': 'Home & Garden > Household Appliances > Climate Control Appliances > Air Purifiers',
+  'Commercial Air Purifier':
+    'Home & Garden > Household Appliances > Climate Control Appliances > Air Purifiers',
+  'Home Dehumidifier':
+    'Home & Garden > Household Appliances > Climate Control Appliances > Dehumidifiers',
+  'Commercial Dehumidifier':
+    'Home & Garden > Household Appliances > Climate Control Appliances > Dehumidifiers',
   Dehumidifier: 'Home & Garden > Household Appliances > Climate Control Appliances > Dehumidifiers',
+  // 4433 —— Cat Beds（叶节点，细分到不能再细）
+  'Pet Bed': 'Animals & Pet Supplies > Pet Supplies > Cat Supplies > Cat Beds',
+  // 4997 —— Cat Furniture（墙挂猫抓板属于猫家具，不是猫床）
+  'Cat Scratcher': 'Animals & Pet Supplies > Pet Supplies > Cat Supplies > Cat Furniture',
+  // 5001 —— Cat Toys
+  'Pet Toy': 'Animals & Pet Supplies > Pet Supplies > Cat Supplies > Cat Toys',
+  // 6251 —— Pet Carriers & Crates（车载座椅、推车都是携行具）
+  'Pet Carrier': 'Animals & Pet Supplies > Pet Supplies > Pet Carriers & Crates',
+  'Pet Stroller': 'Animals & Pet Supplies > Pet Supplies > Pet Carriers & Crates',
 };
 
+/**
+ * 兜底：以后新增的分类没在 CATEGORY_MAP 里登记时会落到这个泛类目。
+ * 新增 SKU 时请顺手补一条映射，别让它掉在这里。
+ */
 const PET_CATEGORY = 'Animals & Pet Supplies > Pet Supplies';
 
 function googleCategory(vueProduct) {

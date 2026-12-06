@@ -81,7 +81,7 @@ const productContent = {
     ],
     specs: {
       power: '36W',
-      cadr: '200 m³/h',
+      cadr: '200 m³/h (118 CFM)',
       noise: '36-45 dB(A)',
       fan: '3 Levels',
       coverage: '20–30',
@@ -136,7 +136,7 @@ const productContent = {
     ],
     specs: {
       power: '38W',
-      cadr: '400 m³/h',
+      cadr: '400 m³/h (235 CFM)',
       noise: '36-50 dB(A)',
       fan: '4 Levels',
       coverage: '20–40',
@@ -335,16 +335,16 @@ const specs = computed(() => [
 </template>
 
 <style scoped>
-/* Palette matched to Md001DehumidifierPage.vue (--ink #314e53, --accent #75949a,
-   #f5eee5 / #f8f4ee bands) so the air purifier and dehumidifier pages read as
+/* Palette matched to Md001DehumidifierPage.vue (--ink #334c51, --accent #75949a,
+   #fef5ed / #fef5ed bands) so the air purifier and dehumidifier pages read as
    one family. Body copy stays near-black, exactly as on MD001. */
 .mw100 {
-  --ink: #314e53;
+  --ink: #334c51;
   --accent: #75949a;
   --body: #202222;
-  --card: #fdfaf6;
-  --card-border: #ebe0d4;
-  --card-shadow: 0 12px 32px rgba(49, 78, 83, 0.07);
+  --card: #f1f5f4;
+  --card-border: #f1f5f4;
+  --card-shadow: 0 12px 32px rgba(51, 76, 81, 0.07);
   --section-title-size: clamp(38px, 4.4vw, 64px);
   --section-subtitle-size: clamp(22px, 2.2vw, 32px);
   --section-content-size: clamp(15px, 1.2vw, 18px);
@@ -442,7 +442,7 @@ const specs = computed(() => [
   margin: clamp(70px, 9vw, 140px) 0 0 23%;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 18px 55px rgba(49, 78, 83, 0.12);
+  box-shadow: 0 18px 55px rgba(51, 76, 81, 0.12);
 }
 
 .hero-feature {
@@ -544,13 +544,13 @@ const specs = computed(() => [
   border: 1px solid var(--card-border);
   border-radius: 22px;
   background: var(--card);
-  box-shadow: 0 16px 38px rgba(49, 78, 83, 0.1);
+  box-shadow: 0 16px 38px rgba(51, 76, 81, 0.1);
   overflow: hidden;
 }
 
 .bedroom-card,
 .bedroom-image-shadow {
-  box-shadow: 0 18px 42px rgba(49, 78, 83, 0.16);
+  box-shadow: 0 18px 42px rgba(51, 76, 81, 0.16);
 }
 
 .space-card img {
@@ -586,7 +586,7 @@ const specs = computed(() => [
 
 .why-section {
   padding: clamp(42px, 3vw, 60px) max(4vw, calc((100vw - 1180px) / 2));
-  background: #f8f4ee;
+  background: #f1f5f4;
 }
 
 .why-heading {
@@ -736,7 +736,7 @@ const specs = computed(() => [
   margin: 0 auto clamp(12px, 0.8vw, 16px);
   flex: 0 0 auto;
   border-radius: 3px;
-  box-shadow: 4px 5px 8px rgba(49, 78, 83, 0.14);
+  box-shadow: 4px 5px 8px rgba(51, 76, 81, 0.14);
 }
 
 .pre-filter {

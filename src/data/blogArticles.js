@@ -74,7 +74,7 @@ Two details matter as much as size: a low entry, because older cats and cats wit
 
 ![A padded waffle-weave cat bed stood up as a triangular cave on a wooden floor](/images/blogs/cat-wont-sleep-in-its-bed/form-triangle.webp)
 
-Meower's [3-in-1 triangle cat bed](/products/triangle-cat-bed) is the last of those: 58 × 50 × 40 cm, with a waffle-weave outer, a white sherpa fleece lining, and a PP cotton fill stiff enough for the sides to stand up. Buttoned rather than zipped, and it suits cats and small dogs up to about 7.5 kg.
+Meower's [3-in-1 triangle cat bed](/products/triangle-cat-bed) is the last of those: 58 × 50 × 40 cm (22.8 × 19.7 × 15.7 in), with a waffle-weave outer, a white sherpa fleece lining, and a PP cotton fill stiff enough for the sides to stand up. Buttoned rather than zipped, and it suits cats and small dogs up to about 7.5 kg (16.5 lb).
 
 ## Why a Bed That Can Stand Up Gets Used All Winter
 
@@ -105,7 +105,7 @@ Festive beds are the seasonal trap: they sell out in December and get ignored in
 
 ![The festive plaid pet bed in three sizes, modelled by a cat, a beagle and a labrador](/images/products/christmas-pet-bed/hero-sizes.webp)
 
-The [Christmas plaid pet bed](/products/christmas-pet-bed) comes in three sizes: 40 × 30 × 20 cm for cats and small pets, 50 × 40 × 25 cm for a medium dog such as a beagle, and 60 × 50 × 30 cm for a larger dog such as a labrador. For a cat, take the small. In a multi-cat house, two small beds in two places beat one large one. Order early enough to arrive before the holiday.
+The [Christmas plaid pet bed](/products/christmas-pet-bed) comes in three sizes: 40 × 30 × 20 cm (15.7 × 11.8 × 7.9 in) for cats and small pets, 50 × 40 × 25 cm (19.7 × 15.7 × 9.8 in) for a medium dog such as a beagle, and 60 × 50 × 30 cm (23.6 × 19.7 × 11.8 in) for a larger dog such as a labrador. For a cat, take the small. In a multi-cat house, two small beds in two places beat one large one. Order early enough to arrive before the holiday.
 
 ## FAQ
 
@@ -242,7 +242,7 @@ Carbon is spent long before the HEPA media looks dirty, and the signal is the sm
 
 ## Using the MW200 in a Litter Box Corner
 
-[The Meower MW200](/products/mw200) is the unit we would put in a room with a litter box, with one caveat: it is the third step, not the first. It brings a 360° intake that pulls air in from every side at floor level, H13 HEPA media for the dust and dander a cat kicks up, and an activated carbon stage for gases, rated at 400 m³/h for rooms of roughly 20–40 m². In practice:
+[The Meower MW200](/products/mw200) is the unit we would put in a room with a litter box, with one caveat: it is the third step, not the first. It brings a 360° intake that pulls air in from every side at floor level, H13 HEPA media for the dust and dander a cat kicks up, and an activated carbon stage for gases, rated at 400 m³/h (235 CFM) for rooms of roughly 20–40 m² (215–431 sq ft). In practice:
 
 - Placement as above, with nothing blocking the 360° intake.
 - Auto mode, running around the clock — at 36–50 dB(A) it is quiet enough to leave on overnight in the next room.
@@ -349,7 +349,7 @@ Each material asks something different of the cat and of you.
 
 **Sisal rope** is the closest thing to a standard. The fibres are bound into a firm surface that holds its shape under repeated scratching, so the cat gets a consistent surface month after month. It lasts well, and it does not leave a drift of debris on the floor the way cardboard does.
 
-**Woven sisal mat** is the newest format and the most space-efficient. A woven face on a thin board gives the same claw-catching texture in a flat panel, which means it can be fixed to a wall, the side of a sofa or a cabinet door rather than taking up floor area. This is the format behind Meower's [woven sisal scratching board](/products/woven-sisal-cat-scratcher): a 38 × 30 cm mat that hangs with velcro pads, so nothing is drilled and nothing is left behind when it moves.
+**Woven sisal mat** is the newest format and the most space-efficient. A woven face on a thin board gives the same claw-catching texture in a flat panel, which means it can be fixed to a wall, the side of a sofa or a cabinet door rather than taking up floor area. This is the format behind Meower's [woven sisal scratching board](/products/woven-sisal-cat-scratcher): a 38 × 30 cm (15.0 × 11.8 in) mat that hangs with velcro pads, so nothing is drilled and nothing is left behind when it moves.
 
 **Cardboard** works, and many cats love it, but pressed-cardboard boards break down under claws and shed flakes. They are cheap to replace — just expect to buy more of them.
 
@@ -423,7 +423,7 @@ Floor space is usually the limiting factor. A standard post plus a cardboard tra
 
 A flat woven panel covers the same claw-catching surface in a fraction of the footprint and can go where the cat already scratches: the hallway wall, the side of a sofa, a cabinet door. Meower's [woven sisal board](/products/woven-sisal-cat-scratcher) mounts with four pairs of velcro pads rather than screws, so it can be moved between rooms and comes off without leaving adhesive behind — the practical reason it works in rental homes where drilling is not an option.
 
-If the cat prefers to lie down straight after scratching, a flat lounger is a better fit than a vertical post. That is the logic behind the [sisal rope scratcher and lounger](/products/sisal-cat-scratcher): a 60 × 40 cm surface with a raised rim, long enough to stretch out on and wide enough to turn around on, at 8 cm tall with 600 g of weight so it stays put. Both formats are listed under [cat scratching posts](/products#cat-scratchers).
+If the cat prefers to lie down straight after scratching, a flat lounger is a better fit than a vertical post. That is the logic behind the [sisal rope scratcher and lounger](/products/sisal-cat-scratcher): a 60 × 40 cm (23.6 × 15.7 in) surface with a raised rim, long enough to stretch out on and wide enough to turn around on, at 8 cm (3.1 in) tall with 600 g (21.2 oz) of weight so it stays put. Both formats are listed under [cat scratching posts](/products#cat-scratchers).
 
 ## FAQ
 
@@ -472,11 +472,11 @@ Here is how to read them, in the order we would check them ourselves.
 
 ## 1. Start with CADR: does it move enough air?
 
-CADR — Clean Air Delivery Rate — is the volume of filtered air a purifier delivers per hour. The Meower MW200, for example, is rated at 400 m³/h.
+CADR — Clean Air Delivery Rate — is the volume of filtered air a purifier delivers per hour. The Meower MW200, for example, is rated at 400 m³/h (235 CFM).
 
 The reason to check it first is simple: **the higher the CADR, the faster a room is actually cleaned.** A unit with a low CADR can be left running all afternoon and still not turn over the air in a living room, while a higher-CADR unit does the same job in a fraction of the time. That difference matters in a pet home, where fur and dander are being added to the air continuously.
 
-CADR is also how you work out the room size. Manufacturers publish a recommended room area derived from it, so the practical step is straightforward: measure the floor area of the room where the purifier will stand, and choose a unit whose recommended area covers it with a little headroom. The MW200, at 400 m³/h, is sized for rooms of roughly 20–40 m² — most bedrooms and living areas.
+CADR is also how you work out the room size. Manufacturers publish a recommended room area derived from it, so the practical step is straightforward: measure the floor area of the room where the purifier will stand, and choose a unit whose recommended area covers it with a little headroom. The MW200, at 400 m³/h (235 CFM), is sized for rooms of roughly 20–40 m² (215–431 sq ft) — most bedrooms and living areas.
 
 If the room is open-plan, or connects to a hallway through an open door, size for the space the air can actually reach rather than for the sofa it sits beside.
 
@@ -533,7 +533,7 @@ Fan speeds matter just as much. Three or four speeds let the unit idle quietly o
 
 ## Where the MW200 fits
 
-We built the MW200 around exactly these points: a three-stage composite filter with H13 HEPA media and an activated carbon stage, 360° air intake, a 400 m³/h particle CADR for rooms of roughly 20–40 m², and 36–50 dB(A) across four fan speeds with auto mode and a timer, all at a rated 38 W.
+We built the MW200 around exactly these points: a three-stage composite filter with H13 HEPA media and an activated carbon stage, 360° air intake, a 400 m³/h (235 CFM) particle CADR for rooms of roughly 20–40 m² (215–431 sq ft), and 36–50 dB(A) across four fan speeds with auto mode and a timer, all at a rated 38 W.
 
 [See the Meower MW200 air purifier](/products/mw200)`,
   },
@@ -637,7 +637,7 @@ Look for a clearly specified high-efficiency particle filter designed to capture
 
 A purifier needs to move enough air to clean the room effectively. Check the manufacturer's recommended room size and Clean Air Delivery Rate (CADR). A purifier designed for a small bedroom may not suit a large master bedroom.
 
-For most bedrooms, the [Meower MW200](/products/mw200) is a strong fit. Its 400 m³/h particle CADR covers rooms of roughly 20–40 m², and its 360° air intake draws air in from every direction rather than from a single face — so particles already circulating are captured instead of being left to settle again.
+For most bedrooms, the [Meower MW200](/products/mw200) is a strong fit. Its 400 m³/h (235 CFM) particle CADR covers rooms of roughly 20–40 m² (215–431 sq ft), and its 360° air intake draws air in from every direction rather than from a single face — so particles already circulating are captured instead of being left to settle again.
 
 ### 3. Quiet operation for better sleep
 
@@ -751,7 +751,7 @@ Good habits reduce how much pollen gets in. Filtration helps with what is left.
 
 **A HEPA air purifier can add another layer of indoor particle filtration by continuously circulating and filtering the air in your home.** Placed in the rooms where your family spends the most time — bedrooms, living areas, home offices — it can capture pollen and other fine particles that make it past the doorway.
 
-For pet-owning households, the [Meower MW200](/products/mw200) combines 360° air intake with three-stage composite filtration and H13 HEPA media, so particles drawn in from every direction are captured instead of being left to settle again. A 400 m³/h particle CADR suits rooms of roughly 20–40 m², which covers most bedrooms and living areas.
+For pet-owning households, the [Meower MW200](/products/mw200) combines 360° air intake with three-stage composite filtration and H13 HEPA media, so particles drawn in from every direction are captured instead of being left to settle again. A 400 m³/h (235 CFM) particle CADR suits rooms of roughly 20–40 m² (215–431 sq ft), which covers most bedrooms and living areas.
 
 A few practical points when choosing and using one:
 
@@ -1263,6 +1263,113 @@ The CDC recognizes cleaner air as an important part of reducing respiratory-viru
 That should be enough to make us pause. Our children spend thousands of hours inside buildings while they are growing, learning, and developing. **The air they breathe should not be an invisible afterthought.** It should be part of the conversation about children's health.
 
 Because clean air is not a luxury. For our children, it is part of the environment in which they grow, learn, and become who they are. And as a mother, I believe it is worth protecting.`,
+  },
+  {
+    slug: 'portable-usb-c-air-purifier',
+    title: 'A Portable USB-C Air Purifier for Allergy Relief Anywhere You Sit',
+    date: '2026-12-04',
+    sortDate: '2026-12-04',
+    // The office scene is the widest shot of the unit in use, so it doubles as
+    // the list card and the hero band; the product's own social card is the og
+    // image. `imageFit: 'natural'` keeps each scene photo at its own ratio.
+    coverImage: '/images/products/desktop-air-purifier/scene-office.webp',
+    heroImage: '/images/products/desktop-air-purifier/scene-office.webp',
+    ogImage: '/images/products/desktop-air-purifier/og-card.jpg',
+    imageFit: 'natural',
+    contentMarkdown: `# A Portable USB-C Air Purifier for Allergy Relief Anywhere You Sit
+
+Most air purifiers are built for a room. They are sized for a living space, parked in a corner, and expected to clean the air around them. That works while you are in that room — and stops working the moment you are not.
+
+Your day does not happen in one room. You wake up in the bedroom, take a ride to school or the office, sit at a desk, get ready at a mirror, cook in the kitchen, and come home to the bedside table. The air you actually breathe follows you through all of them, and a purifier that cannot leave its corner becomes a piece of furniture as soon as you walk out of the door.
+
+A portable air purifier starts from the other end. It is built for the pocket of air around one person, wherever that person happens to be. It is light enough to lift with one hand, small enough to drop into a bag, and powered by the same USB-C cable you already carry. That changes what an air purifier can be asked to do.
+
+![A desktop air purifier on a bedside table beside a lamp, with the bed pillows behind it](/images/products/desktop-air-purifier/scene-bedside.webp)
+
+## What "portable" actually means
+
+Portable is usually a word printed on the box. Here it has to mean three specific things.
+
+**It fits the spaces you sit in.** The Meower Desktop Air Purifier is 114 mm (4.5 in) across and 190 mm (7.5 in) tall — about the footprint of a mug and a little shorter than a water bottle. It stands on a desk, a bedside table, a school desk or a car tray table without asking for floor space.
+
+**It moves in one hand.** At 300 g (10.6 oz) with its filter fitted, it weighs less than a full water bottle. There is no app to re-pair, no base to unplug and no parts to keep track of. Moving it means picking it up.
+
+**It does not need a socket.** It runs from USB-C at 5 V 2 A — a laptop, a wall charger, a power bank or a car charger all work. That one cable is the whole power story, which is what makes it genuinely portable rather than merely small.
+
+## One unit, six places it earns its keep
+
+The reason to buy a portable purifier instead of a second room unit is that you can put it wherever you are, rather than only wherever the big unit lives.
+
+### The ride-share car
+
+A car is a small, sealed box that holds dust from the mats, pollen from open windows and whatever the last passenger left in the air. A unit running from a power bank or a USB-C car charger sits beside you for the length of the trip and works on the air in front of your face — the air you are actually breathing.
+
+### The school desk or dorm
+
+Classrooms and dorm rooms are shared air. One person's cold, one person's perfume, the dust a hallway of feet carries in — none of it stays on the other side of the room. A small purifier aimed at your own desk does not clean the whole classroom, but it does clean the air closest to you, which is the part a room-sized unit in someone else's corner never reaches.
+
+### The office desk
+
+An office purifier is usually a shared appliance, placed where nobody asked and run on someone else's terms. A personal unit changes the deal: it runs at your desk, quiet enough to sit beside a phone call, and it travels with you when you move desks.
+
+### The makeup table
+
+Powder, setting spray and fragrance all put fine particles into the air right where you lean into the mirror. A small purifier a few inches away pulls those particles in as they rise, instead of leaving them to settle on the mirror, the brushes and your skin.
+
+### The kitchen bench
+
+Cooking releases steam, oil droplets and odours into a room that is already warm. A compact unit on the bench works on the air above the worktop while you cook, then moves back to the table when the meal does.
+
+![The desktop air purifier on a wooden dining table with flowers, a striped mug and cane chairs](/images/products/desktop-air-purifier/scene-dining.webp)
+
+### The bedside table
+
+At night, the air you breathe for eight hours is the air in the last metre around your pillow. A quiet unit on the bedside table — the desktop purifier runs at ≤ 37 dB(A) — keeps that pocket of air moving through its filter while you sleep.
+
+![The desktop air purifier on a sunlit study desk with a laptop, books and a mug](/images/products/desktop-air-purifier/scene-study.webp)
+
+## Why close range matters for allergy sufferers
+
+Allergy symptoms are triggered by what reaches your nose and lungs — not by what is floating on the far side of the room. Pollen, dust mite debris, pet dander and the fine particles that ride along with them have to be removed from the air you are breathing in, at the moment you are breathing it.
+
+A room-sized purifier does that job for the room, given enough time to turn the air over. A close-range purifier does it for the pocket of air around you, almost immediately, because that pocket is small and the unit is right beside you. For someone whose eyes water at a friend's cat or whose nose closes up on a pollen-heavy morning, that is the difference between relief that takes an hour and relief that takes minutes.
+
+This is not a claim that any purifier removes every allergen or replaces medication. It is a much simpler point: exposure is what causes symptoms, and less of the trigger reaching your face is less exposure. A unit that follows you to the car, the desk and the pillow reduces exposure in the places a fixed unit cannot reach at all.
+
+## What a unit this size can and cannot do
+
+An honest look at a small purifier starts with what it is not.
+
+It is not a whole-room solution. Its airflow of 51–150 m³/h (30–88 CFM) is rated for spaces of roughly 11–20 m² (118–215 sq ft), aimed at the desk or bedside rather than the open-plan floor. It will not clean a living room the way a 400 m³/h (235 CFM) floor unit does, and it is not meant to.
+
+It is not cordless. There is no built-in battery. It runs wherever there is a USB-C port, a charger or a power bank, which covers a laptop, a car and a bag — but it is portable between power sources, not untethered.
+
+What it does well is the job it was sized for: the air around one person. The EPA11 filter captures fine airborne particles — dust, pollen, dander and similar — while the VOC pad takes on odours and the volatile compounds from cooking, cosmetics and cleaning products. A 360° perforated intake means it does not have to be pointed at you to work.
+
+![The USB-C port set into the upper band of the desktop air purifier](/images/products/desktop-air-purifier/front-usb-c.webp)
+
+## Placement and filter care
+
+Three habits make the most of a close-range unit:
+
+- **Keep it within arm's reach.** The whole point is the air around you, so put it on the desk, the tray table or the bedside table — not on the floor across the room.
+- **Keep the intake clear.** The perforated lower band is the 360° intake. A book, a bag or a cushion pushed against it is the same as switching it off.
+- **Replace the filter when it stops earning its place.** The EPA11 filter and the VOC pad are reached by lifting the top section off — no tools and no clips. When the filter has turned grey, or when a room that used to feel fresh starts to feel stale again, it is time. Our [filter care guide](/blogs/filter-care-everyday-performance) covers the weekly checks.
+
+![The desktop air purifier with its top section lifted off beside the perforated body](/images/products/desktop-air-purifier/two-piece.webp)
+
+## Who a portable purifier is for
+
+- **Allergy sufferers** who want cleaner air in the car, the office and the bedroom — not just in the one room with the big unit.
+- **Students** in dorms and shared classrooms, where the air is not theirs to control.
+- **People who work in open-plan or shared spaces** and want a quiet, personal zone of cleaner air.
+- **Anyone who moves between rooms all day** and wants one device to move with them.
+
+## The short version
+
+A room purifier cleans a room. A portable purifier cleans the air around you, wherever you are — the ride, the desk, the mirror, the kitchen, the pillow. The Meower Desktop Air Purifier does that at 300 g (10.6 oz), on one USB-C cable, with an EPA11 filter and a VOC pad for particles and odours. It is not a whole-room unit and it does not pretend to be; it is the unit for the spaces you actually sit in.
+
+[See the Meower Desktop Air Purifier](/products/desktop-air-purifier)`,
   },
 ];
 

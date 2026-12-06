@@ -250,7 +250,7 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
-  color: #22383c;
+  color: #334c51;
   cursor: pointer;
   transition: background-color 160ms ease, transform 160ms ease;
 }
@@ -264,7 +264,7 @@ onBeforeUnmount(() => {
 .offer-pop-media {
   margin: 0;
   min-height: 100%;
-  background: #f7f1e7;
+  background: #f1f5f4;
 }
 
 .offer-pop-media img {
@@ -293,7 +293,7 @@ onBeforeUnmount(() => {
 
 .offer-pop-title {
   margin: 0;
-  color: #22383c;
+  color: #334c51;
   font-size: clamp(24px, 2.6vw, 36px);
   font-weight: 600;
   line-height: 1.1;
@@ -312,7 +312,7 @@ onBeforeUnmount(() => {
   display: flex;
   gap: 9px;
   align-items: flex-start;
-  color: #3f6167;
+  color: #334c51;
   font-size: clamp(14.5px, 1.15vw, 16.5px);
   line-height: 1.5;
 }
@@ -331,7 +331,7 @@ onBeforeUnmount(() => {
   margin-top: 8px;
   padding: 0 30px;
   border-radius: 999px;
-  background: #22383c;
+  background: #334c51;
   color: #fef5ed;
   font-size: 13px;
   font-weight: 600;
@@ -343,7 +343,7 @@ onBeforeUnmount(() => {
 
 .offer-pop-cta:hover,
 .offer-pop-cta:focus-visible {
-  background: #314e53;
+  background: #334c51;
   transform: translateY(-1px);
 }
 
@@ -361,7 +361,7 @@ onBeforeUnmount(() => {
 
 .offer-pop-dismiss:hover,
 .offer-pop-dismiss:focus-visible {
-  color: #3f6167;
+  color: #334c51;
 }
 
 .offer-pop-enter-active,

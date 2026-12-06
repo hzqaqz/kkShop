@@ -1,39 +1,100 @@
 <script setup>
+import { computed, ref } from 'vue';
 import {
+  ChevronDown,
   Feather,
   House,
   Layers,
   RefreshCw,
   RotateCcw,
   ShieldCheck,
+  Truck,
   Usb,
   Volume2,
   Wind,
   Zap,
 } from 'lucide-vue-next';
+import ProductHeroBuyBox from './ProductHeroBuyBox.vue';
 import ProductPriceTag from './ProductPriceTag.vue';
 import { getProduct } from '../data/products';
-import { contactEmailHref } from '../data/siteInfo';
+import { getProductOverview } from '../data/productOverview';
+import { getProductFaqs } from '../data/productFaqs';
+import { contactEmailHref, fulfilment } from '../data/siteInfo';
+import { useCart } from '../composables/useCart';
+import { isShopifyConfigured } from '../composables/useShopify';
+import { useShopifyProduct } from '../composables/useShopifyPrices';
+import { useVariantSelection } from '../composables/useVariantSelection';
 
 /**
  * Desktop air purifier — laid out exactly like Mw200AirPurifierPage.vue (split
  * hero with the warm wash, benefits band, "Key Features" icon grid, overview
  * with spec chips and filter stages, then a three-card strip) so the two
- * air-purifier pages read as one family: same palette (#314e53 ink, #75949a
- * accent, #f5eee5 warm), same type scale, same section rhythm.
+ * air-purifier pages read as one family: same palette (#334c51 ink, #75949a
+ * accent, #fef5ed warm), same type scale, same section rhythm.
  *
- * Every figure repeats the manufacturer data sheet: 114 × 114 × 190 mm body,
- * 119 × 119 × 199 mm packing, 333.3 g net (pack 490 g), EPA11 filter with a VOC
- * pad, 51–150 m³/h airflow at a single fan setting, ≤ 37 dB(A), 11–20 m²,
+ * Every figure repeats the manufacturer data sheet: 114 × 114 × 190 mm (4.5 × 4.5 × 7.5 in) body,
+ * 119 × 119 × 199 mm (4.7 × 4.7 × 7.8 in) packing, 300 g (10.6 oz) net (pack 490 g / 17.3 oz), EPA11 filter with a VOC
+ * pad, 51–150 m³/h (30–88 CFM) airflow at a single fan setting, ≤ 37 dB(A), 11–20 m² (118–215 sq ft),
  * USB-C 5 V 2 A / 50 Hz, 10 W rated with a 12 W peak. Keep `products.js`,
  * `productOverview.js` and `productFaqs.js` in sync with any change here.
  */
 const shopifyHandle = getProduct('desktop-air-purifier')?.shopifyHandle ?? '';
 
+/* Same inline "Add to cart" as the other purchasable single-variant pages
+   (TriangleCatBedPage.vue): the hero button adds the default variant and keeps
+   the fixed buy bar's selection in sync. */
+const shopifyReady = isShopifyConfigured() && Boolean(shopifyHandle);
+const { product: shopifyProduct } = useShopifyProduct(shopifyHandle);
+const variant = computed(() => shopifyProduct.value?.variants?.nodes?.[0] ?? null);
+
+const { addToCart, isAdding } = useCart();
+const { setVariant } = useVariantSelection();
+const adding = computed(() => isAdding(variant.value?.id));
+const quantity = ref(1);
+
+function addToCartFromPage() {
+  const entry = variant.value;
+  if (!entry?.id || !entry.availableForSale || adding.value) {
+    return;
+  }
+  setVariant(shopifyHandle, entry.id);
+  addToCart(entry.id, quantity.value);
+  quantity.value = 1;
+}
+
+/* Shopify-style buy box: image gallery plus collapsible specs & FAQs. */
+const overview = getProductOverview('desktop-air-purifier');
+const overviewSpecs = overview?.specs ?? [];
+const faqs = getProductFaqs('desktop-air-purifier');
+
+const gallery = [
+  {
+    src: '/images/products/desktop-air-purifier/scene-office.webp',
+    alt: 'Desktop air purifier on an office desk beside an open laptop, a mug and a plant',
+  },
+  {
+    src: '/images/products/desktop-air-purifier/scene-bedside.webp',
+    alt: 'Desktop air purifier on a bedside table beside a lamp, with the bed pillows behind it',
+  },
+  {
+    src: '/images/products/desktop-air-purifier/scene-study.webp',
+    alt: 'Desktop air purifier on a sunlit study desk with a laptop, books and a mug',
+  },
+  {
+    src: '/images/products/desktop-air-purifier/scene-dining.webp',
+    alt: 'Desktop air purifier on a wooden dining table with flowers, a striped mug and cane chairs',
+  },
+];
+const activeImage = ref(gallery[0]);
+
+function selectImage(image) {
+  activeImage.value = image;
+}
+
 const benefits = [
   {
     title: 'Cleaner air, where you sit.',
-    text: '51–150 m³/h of airflow rated for 11–20 m², aimed at the desk or the bedside table rather than the whole floor.',
+    text: '51–150 m³/h (30–88 CFM) of airflow rated for 11–20 m² (118–215 sq ft), aimed at the desk or the bedside table rather than the whole floor.',
     icon: Wind,
   },
   {
@@ -43,14 +104,14 @@ const benefits = [
   },
   {
     title: 'Pick it up and take it.',
-    text: 'At 333.3 g it lifts off the desk in one hand, and USB-C at 5 V 2 A (10 W, 12 W peak) runs it from a laptop, a charger or a power bank — no socket required.',
+    text: 'At 300 g (10.6 oz) it lifts off the desk in one hand, and USB-C at 5 V 2 A (10 W, 12 W peak) runs it from a laptop, a charger or a power bank — no socket required.',
     icon: Usb,
   },
 ];
 
 const features = [
-  { label: '11–20 m² Coverage', icon: House },
-  { label: '51–150 m³/h Airflow', icon: Wind },
+  { label: '11–20 m² (118–215 sq ft) Coverage', icon: House },
+  { label: '51–150 m³/h (30–88 CFM) Airflow', icon: Wind },
   { label: 'Lift-Off Top', icon: RotateCcw },
   { label: '≤ 37 dB(A)', icon: Volume2 },
   { label: '10 W Rated Power', icon: Zap },
@@ -58,7 +119,7 @@ const features = [
   { label: 'EPA11 Filter', icon: ShieldCheck },
   { label: 'VOC Pad', icon: Layers },
   { label: '360° Air Intake', icon: RefreshCw },
-  { label: '333.3 g Portable', icon: Feather },
+  { label: '300 g (10.6 oz) Portable', icon: Feather },
 ];
 
 const filterStages = [
@@ -68,8 +129,8 @@ const filterStages = [
 ];
 
 const specs = [
-  ['Airflow', '51–150 m³/h'],
-  ['Recommended room', '11–20 m²'],
+  ['Airflow', '51–150 m³/h\n30–88 CFM'],
+  ['Recommended room', '11–20 m²\n118–215 sq ft'],
   ['Noise level', '≤ 37 dB(A)'],
   ['Rated power', '10 W'],
 ];
@@ -136,32 +197,18 @@ const scenes = [
 
 <template>
   <article class="dp-purifier">
-    <section class="dp-hero" aria-labelledby="dp-title">
-      <div class="dp-hero-copy">
-        <p class="dp-eyebrow">USB-C Purification for One Person</p>
-        <h1 id="dp-title">
-          <span class="dp-title-lead">Meower Desktop EPA11</span>
-          <span class="dp-title-keep">Air Purifier</span>
-          <span class="dp-title-sub">for the Desk, the Bedside Table &amp; the Study Corner</span>
-        </h1>
+    <ProductHeroBuyBox product-id="desktop-air-purifier" />
 
-        <ProductPriceTag :handle="shopifyHandle" fallback="Price on request" />
-
-        <div class="dp-hero-actions">
-          <a class="dp-cta dp-cta--primary" href="#product-specs" @click="scrollToSpecs">
-            View product specs
-          </a>
-          <a class="dp-cta dp-cta--ghost" :href="contactEmailHref">Ask about this purifier</a>
-        </div>
-      </div>
-
+    <section class="dp-slogan" aria-label="Cleaner air, where you sit">
       <img
-        class="dp-hero-image"
-        src="/images/products/desktop-air-purifier/scene-office.webp"
-        width="1536"
-        height="1024"
-        alt="Meower desktop air purifier on an office desk beside an open laptop, a mug and a plant"
+        class="dp-slogan-bg"
+        src="/images/products/desktop-air-purifier/scene-study.webp"
+        alt="Desktop air purifier on a sunlit study desk with a laptop, books and a mug"
+        loading="lazy"
+        decoding="async"
       />
+      <span class="dp-slogan-scrim" aria-hidden="true"></span>
+      <h2 class="dp-slogan-title">Cleaner air, where you sit.</h2>
     </section>
 
     <section class="dp-benefits" aria-label="Everyday benefits">
@@ -192,7 +239,7 @@ const scenes = [
         <p>One person, four places</p>
         <h2 id="dp-scenes-title">Where It Earns Its Space</h2>
         <p class="dp-section-note">
-          Same unit in all four: 333.3 g, one USB-C cable, no socket of its own — so it moves
+          Same unit in all four: 300 g (10.6 oz), one USB-C cable, no socket of its own — so it moves
           with you instead of staying where it was plugged in.
         </p>
       </div>
@@ -215,13 +262,13 @@ const scenes = [
           floor-standing unit has to turn over the whole room to reach them.
         </p>
         <p>
-          The body is 114 mm across and 190 mm tall, and weighs 333.3 g with the EPA11 filter and
+          The body is 114 mm (4.5 in) across and 190 mm (7.5 in) tall, and weighs 300 g (10.6 oz) with the EPA11 filter and
           VOC pad fitted. Air comes in through the perforated lower half from every direction and
           leaves through the concentric rings on top, so the unit only has to be near you rather
           than pointed at you. It runs at a single fan setting rather than offering a speed
           selector, so it works the same way whether you are at the desk or out of the room.
           USB-C at 5 V 2 A draws 10 W, peaking at
-          12 W, which is what makes it genuinely portable: 333.3 g in one hand, a cable in the
+          12 W, which is what makes it genuinely portable: 300 g (10.6 oz) in one hand, a cable in the
           bag, and it runs from a laptop, a charger or a power bank wherever you set it down —
           desk, nightstand, hotel shelf or café table.
         </p>
@@ -268,53 +315,112 @@ const scenes = [
 <style scoped>
 /* Same palette and rhythm as Mw200AirPurifierPage.vue. */
 .dp-purifier {
-  --ink: #314e53;
+  --ink: #334c51;
   --accent: #75949a;
-  --warm: #f5eee5;
+  --warm: #f1f5f4;
   --price-ink: var(--ink);
   --price-muted: var(--accent);
   color: #202222;
   background: #fff;
 }
 
-/* Hero matched to the MW200 page: the photo fills the band (contain, anchored
-   right/bottom) and a warm left-to-right wash keeps the copy readable. */
-/* Hero exactly as MW200: the photo fills the band (contain, anchored
-   right/bottom) and a warm left-to-right wash keeps the copy readable. No
-   rounded corner here — the radius belongs to the illustrations further down. */
-.dp-hero {
-  position: relative;
-  min-height: clamp(570px, 48vw, 760px);
-  overflow: hidden;
+/* Shopify-style two-column product section: image gallery on the left, buy box
+   on the right. */
+.dp-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+  padding: clamp(120px, 10vw, 168px) max(7vw, calc((100vw - 1240px) / 2)) clamp(56px, 6vw, 84px);
+  background: #fff;
+}
+
+.dp-gallery-main {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  object-fit: cover;
   background: var(--warm);
 }
 
-.dp-hero-image {
+.dp-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dp-thumb {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--warm);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.dp-thumb.is-active {
+  border-color: var(--ink);
+}
+
+.dp-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.dp-buy {
+  min-width: 0;
+}
+
+/* Full-screen slogan band between the buy box and the selling points. */
+.dp-slogan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 24px;
+  text-align: center;
+}
+
+.dp-slogan-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: right bottom;
+  object-fit: cover;
 }
 
-.dp-hero::after {
+.dp-slogan-scrim {
   position: absolute;
   inset: 0;
-  content: '';
-  background: linear-gradient(
-    90deg,
-    rgba(255, 250, 244, 0.93) 0%,
-    rgba(255, 250, 244, 0.7) 28%,
-    rgba(255, 250, 244, 0) 57%
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 50%,
+    rgba(10, 24, 28, 0.42) 0%,
+    rgba(10, 24, 28, 0.18) 60%,
+    rgba(10, 24, 28, 0) 100%
   );
 }
 
-.dp-hero-copy {
+.dp-slogan-title {
   position: relative;
   z-index: 1;
-  width: min(600px, 48vw);
-  padding: clamp(150px, 13vw, 205px) 8vw 48px;
+  max-width: 18ch;
+  margin: 0;
+  color: #fef5ed;
+  font-size: clamp(38px, 6vw, 84px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 8px rgba(10, 24, 28, 0.4),
+    0 16px 48px rgba(10, 24, 28, 0.5);
 }
 
 .dp-eyebrow,
@@ -327,7 +433,6 @@ const scenes = [
   text-transform: uppercase;
 }
 
-.dp-hero h1,
 .dp-section-heading h2,
 .dp-overview h2 {
   margin: 0;
@@ -337,79 +442,233 @@ const scenes = [
   line-height: 0.98;
 }
 
-.dp-hero h1 {
-  font-size: clamp(52px, 6vw, 94px);
-  letter-spacing: -0.045em;
-  line-height: 0.98;
-}
-
-/* Model and filter grade above, product name large, use case below — the same
-   three-line split the MW200 heading uses. */
-.dp-title-lead {
-  display: block;
-  color: #1e2625;
-  font-size: 0.28em;
-  letter-spacing: -0.025em;
-  line-height: 1.35;
-}
-
-.dp-title-keep {
-  display: block;
+.dp-buy h1 {
+  margin: 0;
   color: var(--ink);
-  font-size: 1em;
-  white-space: nowrap;
-}
-
-.dp-title-sub {
-  display: block;
-  margin-top: 0.14em;
-  color: #403a35;
-  font-size: 0.26em;
+  font-size: clamp(28px, 3vw, 40px);
   font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-.dp-hero-actions {
+/* Single-variant selection line (replaces a variant picker). */
+.dp-variant {
+  margin: 18px 0 0;
+  color: #5f7a80;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Quantity stepper above Add to cart. */
+.dp-qty {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 26px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
 }
 
-.dp-cta {
-  display: inline-flex;
+.dp-qty-label {
+  color: #5f7a80;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dp-qty-stepper {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  border: 1px solid rgba(51, 76, 81, 0.2);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.dp-qty-stepper button {
+  width: 42px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dp-qty-stepper button:hover:not(:disabled) {
+  background: rgba(51, 76, 81, 0.06);
+}
+
+.dp-qty-stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dp-qty-value {
+  min-width: 36px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full-width Add to cart + shipping line. */
+.dp-add {
+  display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 18px;
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
-}
-
-.dp-cta--primary {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 10px;
   background: var(--ink);
-  color: #fef5ed;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease, opacity 180ms ease;
 }
 
-.dp-cta--primary:hover,
-.dp-cta--primary:focus-visible {
-  background: #24444a;
+.dp-add:hover:not(:disabled),
+.dp-add:focus-visible:not(:disabled) {
+  background: #334c51;
+  transform: translateY(-1px);
 }
 
-.dp-cta--ghost {
-  border: 1px solid rgba(49, 78, 83, 0.28);
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--ink);
+.dp-add:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.dp-cta--ghost:hover,
-.dp-cta--ghost:focus-visible {
-  border-color: var(--ink);
+.dp-add--ghost {
+  border: 1px solid rgba(51, 76, 81, 0.28);
   background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.dp-add--ghost:hover,
+.dp-add--ghost:focus-visible {
+  border-color: var(--ink);
+}
+
+.dp-shipping {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(51, 76, 81, 0.16);
+  border-radius: 10px;
+  background: #fff;
+  color: #40595e;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.dp-shipping svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--ink);
+  stroke-width: 1.9;
+}
+
+.dp-shipping strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Collapsible Specifications / FAQs accordions. */
+.dp-acc {
+  margin-top: 14px;
+  border: 1px solid rgba(51, 76, 81, 0.16);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.dp-acc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.dp-acc summary::-webkit-details-marker {
+  display: none;
+}
+
+.dp-acc-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  transition: transform 200ms ease;
+}
+
+.dp-acc[open] .dp-acc-chevron {
+  transform: rotate(180deg);
+}
+
+.dp-spec-list {
+  margin: 0;
+  padding: 0 18px 18px;
+}
+
+.dp-spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(51, 76, 81, 0.08);
+  font-size: 14px;
+}
+
+.dp-spec-row dt {
+  color: #6b8388;
+  font-weight: 500;
+}
+
+.dp-spec-row dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+.dp-faq-list {
+  padding: 0 18px 18px;
+}
+
+.dp-faq {
+  padding: 14px 0;
+  border-top: 1px solid rgba(51, 76, 81, 0.08);
+}
+
+.dp-faq h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.dp-faq p {
+  margin: 8px 0 0;
+  color: #40595e;
+  font-size: 13.5px;
+  line-height: 1.6;
 }
 
 .dp-benefits {
@@ -492,9 +751,9 @@ const scenes = [
   padding: 20px 12px;
   place-items: center;
   gap: 12px;
-  border: 1px solid #ebe0d4;
+  border: 1px solid #fef5ed;
   border-radius: 16px;
-  background: #fdfaf6;
+  background: #f1f5f4;
   text-align: center;
 }
 
@@ -517,7 +776,7 @@ const scenes = [
   gap: clamp(38px, 7vw, 110px);
   min-height: 610px;
   padding: clamp(58px, 7vw, 106px) max(7vw, calc((100vw - 1440px) / 2));
-  background: #f8f4ee;
+  background: #f1f5f4;
 }
 
 .dp-overview-copy {
@@ -574,6 +833,8 @@ const scenes = [
   color: var(--ink);
   font-size: 18px;
   font-weight: 600;
+  /* Metric and US figures sit on separate lines (see the `specs` array). */
+  white-space: pre-line;
 }
 
 .dp-stages {
@@ -684,18 +945,10 @@ const scenes = [
 }
 
 @media (max-width: 900px) {
-  /* Same hero treatment as MW200 on small screens. */
-  .dp-hero {
-    min-height: 590px;
-  }
-
-  .dp-hero::after {
-    background: linear-gradient(90deg, rgba(255, 250, 244, 0.93), rgba(255, 250, 244, 0.22));
-  }
-
-  .dp-hero-copy {
-    width: min(620px, 100%);
-    padding: 176px 28px 48px;
+  /* Stack the gallery above the buy box on tablet/phone. */
+  .dp-product {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 136px;
   }
 
   .dp-benefits {
@@ -733,16 +986,8 @@ const scenes = [
 }
 
 @media (max-width: 520px) {
-  .dp-hero {
-    min-height: 640px;
-  }
-
-  .dp-hero-copy {
-    padding-top: 170px;
-  }
-
-  .dp-title-keep {
-    white-space: normal;
+  .dp-product {
+    padding: 124px 22px 44px;
   }
 
   .dp-feature {

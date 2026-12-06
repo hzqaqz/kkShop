@@ -4,6 +4,7 @@ import { Layers, Ruler, Sticker, TreePine } from 'lucide-vue-next';
 import { useCart } from '../composables/useCart';
 import { useShopifyProduct } from '../composables/useShopifyPrices';
 import { useVariantSelection } from '../composables/useVariantSelection';
+import ProductHeroBuyBox from './ProductHeroBuyBox.vue';
 import ProductPriceTag from './ProductPriceTag.vue';
 import { getProduct } from '../data/products';
 import { contactEmailHref } from '../data/siteInfo';
@@ -11,8 +12,8 @@ import { contactEmailHref } from '../data/siteInfo';
 /**
  * Woven sisal cat scratching board.
  *
- * Facts from the seller: four artworks, a woven sisal face, 38 × 30 × 0.5 cm,
- * 210 g, mounted with four pairs of velcro pads that leave no residue on walls
+ * Facts from the seller: four artworks, a woven sisal face, 38 × 30 × 0.5 cm (15.0 × 11.8 × 0.2 in),
+ * 210 g (7.4 oz), mounted with four pairs of velcro pads that leave no residue on walls
  * or furniture. The five fitting steps are the manufacturer's.
  */
 const designs = [
@@ -92,7 +93,7 @@ const steps = [
 const features = [
   {
     title: 'Hangs like wall art',
-    text: 'A woven sisal mat at 38 × 30 cm with a colour-matched border, so it reads as art rather than cat furniture.',
+    text: 'A woven sisal mat at 38 × 30 cm (15.0 × 11.8 in) with a colour-matched border, so it reads as art rather than cat furniture.',
     icon: Ruler,
   },
   {
@@ -102,7 +103,7 @@ const features = [
   },
   {
     title: 'Woven sisal',
-    text: 'A woven sisal face for claws that keeps the whole board light at 210 g.',
+    text: 'A woven sisal face for claws that keeps the whole board light at 210 g (7.4 oz).',
     icon: Layers,
   },
   {
@@ -115,41 +116,7 @@ const features = [
 
 <template>
   <div class="cframe-page">
-    <section class="cframe-hero" aria-labelledby="cframe-title">
-      <div class="cframe-hero-copy">
-        <p class="cframe-eyebrow">Cat scratching</p>
-        <h1 id="cframe-title">Meower Wall-Mounted Sisal Cat Scratcher &amp; Furniture Protector</h1>
-        <p class="cframe-lead">
-          A scratching board that hangs like a small woven wall hanging. Four velcro pads hold it to
-          a wall, a sofa side or a cabinet — and when it comes down it leaves no glue behind. Woven
-          sisal, 38 × 30 cm and 0.5 cm thin, 210 g.
-        </p>
-
-        <ul class="cframe-highlights">
-          <li>38 × 30 × 0.5 cm · 210 g</li>
-          <li>Woven sisal</li>
-          <li>No-residue velcro mounting</li>
-          <li>Four artworks</li>
-        </ul>
-
-        <ProductPriceTag :handle="shopifyHandle" note="Four designs" />
-
-        <div class="cframe-hero-actions">
-          <a class="cframe-cta cframe-cta--primary" href="#cframe-designs">See the designs</a>
-          <a class="cframe-cta cframe-cta--ghost" :href="contactEmailHref">Ask about this board</a>
-        </div>
-      </div>
-
-      <img
-        class="cframe-hero-media"
-        src="/images/products/woven-sisal-cat-scratcher/hero.webp"
-        width="1135"
-        height="1386"
-        alt="A Bengal cat stretching up to scratch the woven Starry Night sisal board mounted on a wall"
-        loading="eager"
-        decoding="async"
-      />
-    </section>
+    <ProductHeroBuyBox product-id="woven-sisal-cat-scratcher" />
 
     <section id="cframe-designs" class="cframe-section" aria-labelledby="cframe-designs-title">
       <div class="cframe-heading">
@@ -230,11 +197,11 @@ const features = [
         <p class="cframe-eyebrow">Measurements</p>
         <h2 id="cframe-specs-title">A board that fits the wall it hangs on</h2>
         <p>
-          At 38 × 30 cm and 0.5 cm thick, it covers roughly the width of a cat’s stretch, so the cat
+          At 38 × 30 cm (15.0 × 11.8 in) and 0.5 cm (0.2 in) thick, it covers roughly the width of a cat’s stretch, so the cat
           can reach up and pull down without stepping off the surface.
         </p>
         <p>
-          At 210 g it stays up on four small pads, and it can be moved between rooms without leaving
+          At 210 g (7.4 oz) it stays up on four small pads, and it can be moved between rooms without leaving
           a mark.
         </p>
       </div>
@@ -271,9 +238,9 @@ const features = [
 
 <style scoped>
 .cframe-page {
-  --cframe-ink: #314e53;
+  --cframe-ink: #334c51;
   --cframe-accent: #8a6a4a;
-  --cframe-cream: #f8f3ec;
+  --cframe-cream: #f1f5f4;
   --price-ink: var(--cframe-ink);
   --price-muted: #7a9499;
 }
@@ -285,7 +252,7 @@ const features = [
   gap: clamp(26px, 4vw, 56px);
   align-items: center;
   padding: clamp(130px, 11vw, 176px) max(7vw, calc((100vw - 1180px) / 2)) clamp(46px, 6vw, 74px);
-  background: linear-gradient(180deg, #fdfaf5, var(--cframe-cream));
+  background: linear-gradient(180deg, #fef5ed, var(--cframe-cream));
 }
 
 .cframe-eyebrow {
@@ -329,7 +296,7 @@ const features = [
 
 .cframe-highlights li {
   padding: 7px 13px;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 999px;
   background: #fff;
   color: #4d666b;
@@ -368,12 +335,12 @@ const features = [
 
 .cframe-cta--primary:hover,
 .cframe-cta--primary:focus-visible {
-  background: #22383c;
+  background: #334c51;
   transform: translateY(-2px);
 }
 
 .cframe-cta--ghost {
-  border: 1.5px solid rgba(49, 78, 83, 0.28);
+  border: 1.5px solid rgba(51, 76, 81, 0.28);
   color: var(--cframe-ink);
 }
 
@@ -390,7 +357,7 @@ const features = [
   border-radius: 16px;
   object-fit: cover;
   object-position: center top;
-  box-shadow: 0 24px 48px rgba(49, 78, 83, 0.14);
+  box-shadow: 0 24px 48px rgba(51, 76, 81, 0.14);
 }
 
 /* ── Shared sections ─────────────────────────────────────────────────────── */
@@ -432,7 +399,7 @@ const features = [
 
 .cframe-design {
   overflow: hidden;
-  border: 1px solid rgba(49, 78, 83, 0.12);
+  border: 1px solid rgba(51, 76, 81, 0.12);
   border-radius: 12px;
   background: #fff;
 }
@@ -470,7 +437,7 @@ const features = [
   min-height: 40px;
   margin-top: 12px;
   padding: 0 16px;
-  border: 1px solid rgba(49, 78, 83, 0.24);
+  border: 1px solid rgba(51, 76, 81, 0.24);
   border-radius: 8px;
   background: #fff;
   color: var(--cframe-ink);
@@ -492,7 +459,7 @@ const features = [
 }
 
 .cframe-design-add:disabled {
-  border-color: rgba(49, 78, 83, 0.12);
+  border-color: rgba(51, 76, 81, 0.12);
   background: rgba(248, 243, 236, 0.8);
   color: #93a9ad;
   cursor: not-allowed;
@@ -510,10 +477,10 @@ const features = [
 .cframe-tip {
   margin: 0;
   padding: 12px 12px 14px;
-  border: 1px solid rgba(49, 78, 83, 0.16);
+  border: 1px solid rgba(51, 76, 81, 0.16);
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 16px 34px rgba(49, 78, 83, 0.07);
+  box-shadow: 0 16px 34px rgba(51, 76, 81, 0.07);
 }
 
 .cframe-tip img {
@@ -582,7 +549,7 @@ const features = [
 
 .cframe-steps p {
   margin: 3px 0 0;
-  color: #3f5c62;
+  color: #334c51;
   font-size: 14.5px;
   line-height: 1.55;
 }

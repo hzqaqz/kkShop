@@ -315,7 +315,7 @@ onBeforeUnmount(() => {
 
 .topbar--halo:not(.topbar--overlay) .nav-label,
 .topbar--halo:not(.topbar--overlay) .nav-trigger {
-  color: #1b2f33;
+  color: #334c51;
   /* Layered tight white edges so the links read on any photo without a scrim. */
   text-shadow:
     0 0 2px rgba(255, 255, 255, 0.98),
@@ -331,7 +331,7 @@ onBeforeUnmount(() => {
 }
 
 .topbar--halo:not(.topbar--overlay) .cart-button {
-  color: #1b2f33;
+  color: #334c51;
   filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.98))
     drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
 }
@@ -360,7 +360,7 @@ onBeforeUnmount(() => {
 .topbar--overlay .nav-trigger:hover,
 .topbar--overlay .nav-trigger:focus-visible,
 .topbar--overlay .nav-trigger[aria-expanded="true"] {
-  color: #d9eee8;
+  color: #d4ebe5;
 }
 
 .topbar--overlay .cart-button:hover {

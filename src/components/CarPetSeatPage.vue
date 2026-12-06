@@ -4,6 +4,7 @@ import { Anchor, BedDouble, Droplets, Link2, PawPrint, ShieldCheck } from 'lucid
 import { useCart } from '../composables/useCart';
 import { useShopifyProduct } from '../composables/useShopifyPrices';
 import { useVariantSelection } from '../composables/useVariantSelection';
+import ProductHeroBuyBox from './ProductHeroBuyBox.vue';
 import ProductPriceTag from './ProductPriceTag.vue';
 import { getProduct } from '../data/products';
 import { contactEmailHref } from '../data/siteInfo';
@@ -12,9 +13,9 @@ import { contactEmailHref } from '../data/siteInfo';
  * Car seat pet bed / carrier.
  *
  * Facts from the seller: straps onto a car seat, lifts out as a carrier, and the
- * side unzips so the whole thing lies flat as a bed. 60 × 50 × 32 cm, waterproof
+ * side unzips so the whole thing lies flat as a bed. 60 × 50 × 32 cm (23.6 × 19.7 × 12.6 in), waterproof
  * faux leather that wipes clean and does not hold hair, for cats and small dogs
- * up to about 10 kg.
+ * up to about 10 kg (22 lb).
  */
 const modes = [
   {
@@ -135,42 +136,7 @@ const safety = [
 
 <template>
   <div class="carseat-page">
-    <section class="carseat-hero" aria-labelledby="carseat-title">
-      <div class="carseat-hero-copy">
-        <p class="carseat-eyebrow">Travel &amp; car</p>
-        <h1 id="carseat-title">Meower Waterproof 2-in-1 Pet Car Seat &amp; Travel Carrier</h1>
-        <p class="carseat-lead">
-          A padded seat that straps into the car, lifts out as a carrier, and unzips into a flat bed.
-          Waterproof faux leather wipes clean and does not hold onto hair — for cats and small dogs
-          up to about 10 kg.
-        </p>
-
-        <ul class="carseat-highlights">
-          <li>60 × 50 × 32 cm</li>
-          <li>Waterproof faux leather</li>
-          <li>Seat, carrier and flat bed</li>
-          <li>Headrest straps + harness tether</li>
-          <li>Two colours</li>
-        </ul>
-
-        <ProductPriceTag :handle="shopifyHandle" note="Two colours" />
-
-        <div class="carseat-hero-actions">
-          <a class="carseat-cta carseat-cta--primary" href="#carseat-modes">See the three modes</a>
-          <a class="carseat-cta carseat-cta--ghost" :href="contactEmailHref">Ask about this bed</a>
-        </div>
-      </div>
-
-      <img
-        class="carseat-hero-media"
-        src="/images/products/car-pet-seat/car-cat.webp"
-        width="1000"
-        height="1012"
-        alt="A silver tabby cat sitting in the car seat pet bed on a car seat"
-        loading="eager"
-        decoding="async"
-      />
-    </section>
+    <ProductHeroBuyBox product-id="car-pet-seat" />
 
     <section id="carseat-modes" class="carseat-section" aria-labelledby="carseat-modes-title">
       <div class="carseat-heading">
@@ -282,12 +248,12 @@ const safety = [
         <p class="carseat-eyebrow">Measurements</p>
         <h2 id="carseat-scene-title">Fits a seat, fits a small pet</h2>
         <p>
-          At 60 × 50 × 32 cm the bed sits inside a normal passenger seat, with enough room for a cat
+          At 60 × 50 × 32 cm (23.6 × 19.7 × 12.6 in) the bed sits inside a normal passenger seat, with enough room for a cat
           or a small dog to turn around. The bolsters are deep enough to lean on, and low enough that
           a nervous traveller can still see out.
         </p>
         <p>
-          It suits cats and small dogs up to about 10 kg — most cats, and breeds such as a corgi or
+          It suits cats and small dogs up to about 10 kg (22 lb) — most cats, and breeds such as a corgi or
           a beagle.
         </p>
       </div>
@@ -297,9 +263,9 @@ const safety = [
 
 <style scoped>
 .carseat-page {
-  --carseat-ink: #314e53;
+  --carseat-ink: #334c51;
   --carseat-tan: #b98a5c;
-  --carseat-cream: #f7f1e8;
+  --carseat-cream: #f1f5f4;
   --price-ink: var(--carseat-ink);
   --price-muted: #7a9499;
 }
@@ -311,7 +277,7 @@ const safety = [
   gap: clamp(26px, 4vw, 56px);
   align-items: center;
   padding: clamp(130px, 11vw, 176px) max(7vw, calc((100vw - 1180px) / 2)) clamp(46px, 6vw, 74px);
-  background: linear-gradient(180deg, #fdfaf6, var(--carseat-cream));
+  background: linear-gradient(180deg, #fef5ed, var(--carseat-cream));
 }
 
 .carseat-eyebrow {
@@ -355,7 +321,7 @@ const safety = [
 
 .carseat-highlights li {
   padding: 7px 13px;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 999px;
   background: #fff;
   color: #4d666b;
@@ -394,12 +360,12 @@ const safety = [
 
 .carseat-cta--primary:hover,
 .carseat-cta--primary:focus-visible {
-  background: #22383c;
+  background: #334c51;
   transform: translateY(-2px);
 }
 
 .carseat-cta--ghost {
-  border: 1.5px solid rgba(49, 78, 83, 0.28);
+  border: 1.5px solid rgba(51, 76, 81, 0.28);
   color: var(--carseat-ink);
 }
 
@@ -414,7 +380,7 @@ const safety = [
   width: 100%;
   border-radius: 16px;
   object-fit: cover;
-  box-shadow: 0 24px 48px rgba(49, 78, 83, 0.14);
+  box-shadow: 0 24px 48px rgba(51, 76, 81, 0.14);
 }
 
 /* ── Shared sections ─────────────────────────────────────────────────────── */
@@ -456,7 +422,7 @@ const safety = [
 
 .carseat-mode {
   overflow: hidden;
-  border: 1px solid rgba(49, 78, 83, 0.13);
+  border: 1px solid rgba(51, 76, 81, 0.13);
   border-radius: 12px;
   background: #fff;
 }
@@ -544,7 +510,7 @@ const safety = [
 
 .carseat-safety-card {
   padding: 24px 22px 26px;
-  border: 1px solid rgba(49, 78, 83, 0.1);
+  border: 1px solid rgba(51, 76, 81, 0.1);
   border-radius: 14px;
   background: var(--carseat-cream);
 }
@@ -592,7 +558,7 @@ const safety = [
 
 .carseat-colour {
   overflow: hidden;
-  border: 1px solid rgba(49, 78, 83, 0.13);
+  border: 1px solid rgba(51, 76, 81, 0.13);
   border-radius: 12px;
   background: #fff;
 }
@@ -606,7 +572,7 @@ const safety = [
 
 .carseat-colour-copy {
   padding: 14px 18px 20px;
-  border-top: 1px solid rgba(49, 78, 83, 0.09);
+  border-top: 1px solid rgba(51, 76, 81, 0.09);
 }
 
 .carseat-colour-copy h3 {
@@ -631,7 +597,7 @@ const safety = [
   min-height: 42px;
   margin-top: 14px;
   padding: 0 18px;
-  border: 1px solid rgba(49, 78, 83, 0.24);
+  border: 1px solid rgba(51, 76, 81, 0.24);
   border-radius: 8px;
   background: #fff;
   color: var(--carseat-ink);
@@ -653,7 +619,7 @@ const safety = [
 }
 
 .carseat-colour-add:disabled {
-  border-color: rgba(49, 78, 83, 0.12);
+  border-color: rgba(51, 76, 81, 0.12);
   background: rgba(247, 241, 232, 0.7);
   color: #93a9ad;
   cursor: not-allowed;

@@ -311,7 +311,7 @@ watch(() => props.handle, load);
   padding: 0 22px;
   border: none;
   border-radius: 14px;
-  background: #1e2e32;
+  background: #334c51;
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -320,7 +320,7 @@ watch(() => props.handle, load);
 }
 
 .buy-bar-add:hover:not(:disabled) {
-  background: #162529;
+  background: #334c51;
   transform: translateY(-1px);
 }
 

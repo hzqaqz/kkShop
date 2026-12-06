@@ -53,7 +53,7 @@ export const products = {
     // Own page component, laid out like MD001 (Mw100ProductPage stays for MW100).
     page: 'mw200',
     description:
-      'The Meower MW200 air purifier combines 360° air intake, three-stage composite filtration and H13 HEPA media with a 400 m³/h CADR for rooms of 20–40 m².',
+      'The Meower MW200 air purifier combines 360° air intake, three-stage composite filtration and H13 HEPA media with a 400 m³/h (235 CFM) CADR for rooms of 20–40 m² (215–431 sq ft).',
     image: '/images/products/list/mw200.webp',
     ogImage: '/images/products/mw200/hero-armchair.webp',
     // Transparent cut-out for the navigation mega menu.
@@ -61,12 +61,12 @@ export const products = {
   },
   'desktop-air-purifier': {
     id: 'desktop-air-purifier',
-    // 桌面 / 个人空间空气净化器。参数来自厂家数据表：114×114×190mm、净重 333.3g、
-    // EPA11 滤网 + VOC 贴棉、风量 51–150 m³/h（三档）、≤37 dB(A)、11–20 m²、
+    // 桌面 / 个人空间空气净化器。参数来自厂家数据表：114×114×190mm、净重 300g、
+    // EPA11 滤网 + VOC 贴棉、风量 51–150 m³/h (30–88 CFM)（三档）、≤37 dB(A)、11–20 m² (118–215 sq ft)、
     // USB-C 5V2A、额定 10W / 峰值 12W。页面上的规格表见
     // DesktopAirPurifierPage.vue 的 `specs`，改一处要三处同步
     // （这里 + productOverview.js + productFaqs.js）。
-    // 通过 Shopify Storefront 在线下单（单变体 Default Title，US$29.00）。
+    // 通过 Shopify Storefront 在线下单（单变体 Default Title，US$39.00）。
     // handle 是 Shopify 自动生成的超长串，和站内路由 id 无关，所以照抄全名。
     purchasable: true,
     shopifyHandle:
@@ -79,14 +79,14 @@ export const products = {
     page: 'desktop-air-purifier',
     // 与 Shopify 后台商品标题逐字一致（Shopify Admin → Products）。
     title:
-      'Meower Desktop EPA11 Air Purifier for the Desk, the Bedside Table & the Study Corner',
-    cardSubtitle: 'USB-C · 11–20 m² · ≤ 37 dB(A)',
+      'Meower Desktop Air Purifier for the Desk, the Bedside Table & the Study Corner',
+    cardSubtitle: 'USB-C · 11–20 m² (118–215 sq ft) · ≤ 37 dB(A)',
     description:
-      'A 114 × 114 × 190 mm desktop air purifier that weighs 333.3 g with its EPA11 filter fitted. 51–150 m³/h airflow covers 11–20 m² at a single fan setting and ≤ 37 dB(A), and it runs from USB-C at 5 V 2 A on 10 W rated power (12 W peak).',
-    // 卡片、导航和概览区统一用透明底产品图（和 MW200 的 card/cut-out 一致）；
+      'A 114 × 114 × 190 mm (4.5 × 4.5 × 7.5 in) desktop air purifier that weighs 300 g (10.6 oz) with its EPA11 filter fitted. 51–150 m³/h (30–88 CFM) airflow covers 11–20 m² (118–215 sq ft) at a single fan setting and ≤ 37 dB(A), and it runs from USB-C at 5 V 2 A on 10 W rated power (12 W peak).',
+    // 目录/卡片用白底产品图；导航 mega menu 用按 MW200 同比例裁切好的抠图，
     // 社交卡片保留桌面实景。
-    image: '/images/products/desktop-air-purifier/product-cutout.webp',
-    navImage: '/images/products/desktop-air-purifier/product-cutout.webp',
+    image: '/images/products/desktop-air-purifier/product-white.webp',
+    navImage: '/images/products/navigation/desktop-air-purifier-nav.webp',
     ogImage: '/images/products/desktop-air-purifier/og-card.jpg',
     inquiryNote: 'Stock and filter spares — ask us and we will confirm.',
   },
@@ -112,7 +112,7 @@ export const products = {
     title: 'Meower Wall-Mounted Sisal Cat Scratcher & Furniture Protector',
     cardSubtitle: 'Woven Sisal, Wall-Hung Art',
     description:
-      'A wall-hung cat scratching board with a woven sisal face and a colour-matched woven border, made in four cat-themed artworks — 38 × 30 × 0.5 cm and 210 g, mounted on walls, sofas or cabinets with four velcro pads that leave no residue.',
+      'A wall-hung cat scratching board with a woven sisal face and a colour-matched woven border, made in four cat-themed artworks — 38 × 30 × 0.5 cm (15.0 × 11.8 × 0.2 in) and 210 g (7.4 oz), mounted on walls, sofas or cabinets with four velcro pads that leave no residue.',
     image: '/images/products/woven-sisal-cat-scratcher/design-starry.webp',
     ogImage: '/images/products/woven-sisal-cat-scratcher/hero.jpg',
     inquiryNote: 'Stock, designs and delivery — ask us and we will confirm.',
@@ -134,7 +134,7 @@ export const products = {
     title: 'Meower Curved Sisal Cat Scratcher & Lounger, 60 × 40 cm',
     cardSubtitle: 'A Scratcher It Can Sleep In',
     description:
-      'A sisal rope cat scratcher and lounger — 60 × 40 × 8 cm and 600 g, with a raised rim so a cat can stretch, scratch and then curl up on it. The rope wrap does not crumble into flakes the way a cardboard board does.',
+      'A sisal rope cat scratcher and lounger — 60 × 40 × 8 cm (23.6 × 15.7 × 3.1 in) and 600 g (21.2 oz), with a raised rim so a cat can stretch, scratch and then curl up on it. The rope wrap does not crumble into flakes the way a cardboard board does.',
     image: '/images/products/sisal-cat-scratcher/card-cutout.webp',
     ogImage: '/images/products/sisal-cat-scratcher/hero.webp',
     inquiryNote: 'Stock, sizes and delivery — ask us and we will confirm.',
@@ -142,7 +142,7 @@ export const products = {
 
   'car-pet-seat': {
     id: 'car-pet-seat',
-    // 通过 Shopify Storefront 在线下单（两个颜色变体，US$100.00）。
+    // 通过 Shopify Storefront 在线下单（两个颜色变体，US$119.00）。
     purchasable: true,
     shopifyHandle: 'car-seat-pet-bed-travel-carrier',
     // Shopify 里的变体值目前是中文，前台统一显示英文。
@@ -156,7 +156,7 @@ export const products = {
     title: 'Meower Waterproof 2-in-1 Pet Car Seat & Travel Carrier',
     cardSubtitle: 'Seat, Carrier and Flat Bed',
     description:
-      'A waterproof faux-leather car seat bed that straps into the car, carries like a bag and unzips into a flat bed — 60 × 50 × 32 cm, for cats and small dogs up to about 10 kg.',
+      'A waterproof faux-leather car seat bed that straps into the car, carries like a bag and unzips into a flat bed — 60 × 50 × 32 cm (23.6 × 19.7 × 12.6 in), for cats and small dogs up to about 10 kg (22 lb).',
     image: '/images/products/car-pet-seat/card-cutout.webp',
     ogImage: '/images/products/car-pet-seat/car-dog.webp',
     inquiryNote: 'Stock, colours and delivery — ask us and we will confirm.',
@@ -176,7 +176,7 @@ export const products = {
     title: 'Meower Foldable Cat & Dog Stroller with Detachable Carrier',
     cardSubtitle: 'Click-Off Carrycot, Folding Frame',
     description:
-      'An aluminium pet stroller whose carrycot lifts off the frame in one click — the carrycot rides on the back seat for a long drive while the frame folds into the boot. 82 × 59 × 95–105 cm open, 25 kg load, six-panel canopy, brake and quick-release ETPU wheels.',
+      'An aluminium pet stroller whose carrycot lifts off the frame in one click — the carrycot rides on the back seat for a long drive while the frame folds into the boot. 82 × 59 × 95–105 cm (32.3 × 23.2 × 37.4–41.3 in) open, 25 kg (55.1 lb) load, six-panel canopy, brake and quick-release ETPU wheels.',
     image: '/images/products/pet-stroller/studio.webp',
     ogImage: '/images/products/pet-stroller/hero-sunset.jpg',
     inquiryNote: 'Stock, colours and delivery — ask us and we will confirm.',
@@ -184,7 +184,7 @@ export const products = {
 
   'triangle-cat-bed': {
     id: 'triangle-cat-bed',
-    // 通过 Shopify Storefront 在线下单（单变体，US$57.00）。
+    // 通过 Shopify Storefront 在线下单（单变体，US$89.00）。
     purchasable: true,
     shopifyHandle: '3-in-1-triangle-cat-bed',
     label: 'Triangle Cat Bed',
@@ -196,7 +196,7 @@ export const products = {
     title: 'Meower 3-in-1 Triangle Cat Cave Bed & Foldable Indoor Pet Tent',
     cardSubtitle: 'Triangle, Sofa and Sleeping Mat',
     description:
-      'A waffle-weave cat bed that works three ways — stood up as a triangle cave, propped open as a sofa or laid flat as a sleeping mat. 58 × 50 × 40 cm, with a sherpa fleece lining over a PP cotton fill that keeps its shape, for cats and small dogs up to about 7.5 kg.',
+      'A waffle-weave cat bed that works three ways — stood up as a triangle cave, propped open as a sofa or laid flat as a sleeping mat. 58 × 50 × 40 cm (22.8 × 19.7 × 15.7 in), with a sherpa fleece lining over a PP cotton fill that keeps its shape, for cats and small dogs up to about 7.5 kg (16.5 lb).',
     image: '/images/products/triangle-cat-bed/card-cutout.webp',
     ogImage: '/images/products/triangle-cat-bed/hero.webp',
     inquiryNote: 'Stock, sizes and delivery — ask us and we will confirm.',
@@ -204,7 +204,7 @@ export const products = {
 
   'pom-pom-cat-toy': {
     id: 'pom-pom-cat-toy',
-    // 通过 Shopify Storefront 在线下单（单变体，US$59.00）。
+    // 通过 Shopify Storefront 在线下单（单变体，US$49.00）。
     purchasable: true,
     shopifyHandle: 'push-button-pom-pom-cat-toy',
     label: 'Pom-Pom Cat Toy',
@@ -256,7 +256,7 @@ export const products = {
     title: 'Meower Plush Squeaky Chew Toys for Puppies & Cats, Machine Washable',
     cardSubtitle: 'Squeaker Inside, Washable',
     description:
-      'Plush squeaky chew toys — two puppies, a donkey, a green onion, a banana, three seahorses and a manta ray — about 21 × 12 cm and 74 g each, with a rope loop or tail and a squeaker sealed inside. Machine washable.',
+      'Plush squeaky chew toys — two puppies, a donkey, a green onion, a banana, three seahorses and a manta ray — about 21 × 12 cm (8.3 × 4.7 in) and 74 g (2.6 oz) each, with a rope loop or tail and a squeaker sealed inside. Machine washable.',
     image: '/images/products/plush-squeaky-toys/puppy-mint.webp',
     ogImage: '/images/products/plush-squeaky-toys/puppy-mint.webp',
     inquiryNote: 'Designs, stock and delivery — ask us and we will confirm.',
@@ -275,7 +275,7 @@ export const products = {
     title: 'Meower Christmas Plaid Bolster Cat & Dog Bed, Washable Cushion',
     cardSubtitle: 'Festive Plaid, Plush Comfort',
     description:
-      'A festive plaid cat and dog bed with a short plush surface and PP cotton fill, raised bolsters and red pom-pom trim — warm all year, in three sizes from 40 × 30 × 20 cm to 60 × 50 × 30 cm.',
+      'A festive plaid cat and dog bed with a short plush surface and PP cotton fill, raised bolsters and red pom-pom trim — warm all year, in three sizes from 40 × 30 × 20 cm (15.7 × 11.8 × 7.9 in) to 60 × 50 × 30 cm (23.6 × 19.7 × 11.8 in).',
     // Product cards use the cut-out (transparent background) so the wide bed
     // reads at a similar weight to the tall purifier cut-outs; the category tile
     // and the social card keep their own framings.
@@ -292,7 +292,7 @@ export const products = {
     title: 'Commercial Air Purifier MW1000',
     cardSubtitle: 'H13 Filtration for Large Spaces',
     description:
-      'The Meower MW1000 commercial air purifier pairs an H13 filter with an 877 m³/h particle CADR to cover commercial spaces of up to 105 m².',
+      'The Meower MW1000 commercial air purifier pairs an H13 filter with an 877 m³/h (516 CFM) particle CADR to cover commercial spaces of up to 105 m² (1,130 sq ft).',
     image: '/images/products/mw1000/product-white.webp',
     navImage: '/images/products/mw1000/product-transparent.webp',
     ogImage: '/images/products/mw1000/hero-gym.webp',
@@ -324,7 +324,7 @@ export const products = {
     title: 'MD002 Home Dehumidifier with Clothes Drying',
     cardSubtitle: 'Dry Laundry, Dry Rooms',
     description:
-      'The Meower MD002 home dehumidifier removes up to 20 L/day at high temperature and includes a clothes-drying function for bathrooms, laundry rooms and bedrooms.',
+      'The Meower MD002 home dehumidifier removes up to 20 L/day (42.3 pints/day) at high temperature and includes a clothes-drying function for bathrooms, laundry rooms and bedrooms.',
     image: '/images/products/md002/product-white.webp',
     ogImage: '/images/products/md002/og-card.jpg',
     navImage: '/images/products/md002/product-transparent.webp',
@@ -364,8 +364,8 @@ export const products = {
 /** Display order used by related-product lists (hidden products excluded). */
 export const productOrder = [
   'mw100',
-  'mw200',
   'desktop-air-purifier',
+  'mw200',
   'christmas-pet-bed',
   'pom-pom-cat-toy',
   'loofah-cat-toy',

@@ -5,6 +5,7 @@ import { formatMoney, isShopifyConfigured } from '../composables/useShopify';
 import { useCart } from '../composables/useCart';
 import { useShopifyProduct, useShopifyPrices } from '../composables/useShopifyPrices';
 import { useVariantSelection } from '../composables/useVariantSelection';
+import ProductHeroBuyBox from './ProductHeroBuyBox.vue';
 import ProductPriceTag from './ProductPriceTag.vue';
 import { getProduct } from '../data/products';
 import { contactEmailHref } from '../data/siteInfo';
@@ -12,7 +13,7 @@ import { contactEmailHref } from '../data/siteInfo';
 /**
  * Sisal cat scratcher and lounger.
  *
- * Facts from the seller: sisal rope, 60 × 40 × 8 cm, 600 g, the cat can scratch
+ * Facts from the seller: sisal rope, 60 × 40 × 8 cm (23.6 × 15.7 × 3.1 in), 600 g (21.2 oz), the cat can scratch
  * and sleep on it, and the rope wrap does not crumble into flakes the way a
  * cardboard board does. The raised rim and the ball on a cord are what the
  * product photos show; nothing beyond them is claimed here.
@@ -70,13 +71,13 @@ const reasons = [
   {
     tag: '03',
     title: 'A rim the cat can lean on',
-    text: 'The board stands 8 cm tall in total, with the edge raised all the way round. That holds the scratching area together and gives the cat something to brace against mid-stretch.',
+    text: 'The board stands 8 cm (3.1 in) tall in total, with the edge raised all the way round. That holds the scratching area together and gives the cat something to brace against mid-stretch.',
   },
 ];
 
 const features = [
   {
-    title: '60 × 40 cm of surface',
+    title: '60 × 40 cm (23.6 × 15.7 in) of surface',
     text: 'Roughly the length of a cat from chest to hind leg, and wide enough to stretch out across it.',
     icon: Ruler,
   },
@@ -91,7 +92,7 @@ const features = [
     icon: BedDouble,
   },
   {
-    title: '600 g, one hand',
+    title: '600 g (21.2 oz), one hand',
     text: 'Light enough to carry from the living room to the bedroom when the cat changes favourite spot.',
     icon: Feather,
   },
@@ -123,41 +124,7 @@ const care = [
 
 <template>
   <div class="sisal-page">
-    <section class="sisal-hero" aria-labelledby="sisal-title">
-      <div class="sisal-hero-copy">
-        <p class="sisal-eyebrow">Cat scratching</p>
-        <h1 id="sisal-title">Meower Curved Sisal Cat Scratcher &amp; Lounger, 60 × 40 cm</h1>
-        <p class="sisal-lead">
-          A scratching board made from wrapped sisal rope instead of pressed cardboard, so it does not
-          leave flakes on the floor. At 60 × 40 × 8 cm the raised rim also turns it into somewhere the cat
-          can curl up — scratch first, sleep after.
-        </p>
-
-        <ul class="sisal-hero-facts" aria-label="Key facts">
-          <li><strong>Size</strong> 60 × 40 × 8 cm</li>
-          <li><strong>Weight</strong> 600 g</li>
-          <li><strong>Surface</strong> Sisal rope</li>
-          <li><strong>Use</strong> Scratch and sleep</li>
-        </ul>
-
-        <ProductPriceTag :handle="shopifyHandle" />
-
-        <div class="sisal-hero-actions">
-          <a class="sisal-cta sisal-cta--primary" href="#sisal-why">See what makes it different</a>
-          <a class="sisal-cta sisal-cta--ghost" :href="contactEmailHref">Ask about this board</a>
-        </div>
-      </div>
-
-      <img
-        class="sisal-hero-media"
-        src="/images/products/sisal-cat-scratcher/hero.webp"
-        width="1199"
-        height="1312"
-        alt="A Bengal cat stretching forward to scratch the sisal rope cat scratcher in a sunlit living room"
-        loading="eager"
-        decoding="async"
-      />
-    </section>
+    <ProductHeroBuyBox product-id="sisal-cat-scratcher" />
 
     <section id="sisal-why" class="sisal-section" aria-labelledby="sisal-why-title">
       <div class="sisal-heading">
@@ -182,7 +149,7 @@ const care = [
       <div class="sisal-buy">
         <div class="sisal-buy-copy">
           <p class="sisal-buy-label">One size</p>
-          <p class="sisal-buy-details">60 × 40 × 8 cm · 600 g · wrapped sisal rope</p>
+          <p class="sisal-buy-details">60 × 40 × 8 cm (23.6 × 15.7 × 3.1 in) · 600 g (21.2 oz) · wrapped sisal rope</p>
           <p v-if="priceLabel" class="sisal-buy-price">{{ priceLabel }}</p>
         </div>
 
@@ -234,12 +201,12 @@ const care = [
         <h2 id="sisal-sleep-title">Scratch, then sleep in it</h2>
         <p>
           Cats scratch where they already spend time, and the spot they scratch is usually the spot they
-          sleep. The board is 8 cm tall overall, so its raised edge gives the whole thing a shallow tray
+          sleep. The board is 8 cm (3.1 in) tall overall, so its raised edge gives the whole thing a shallow tray
           shape — after the stretching and the clawing the cat can simply settle into it instead of walking
           off to a separate bed.
         </p>
         <p>
-          The 60 × 40 cm surface is enough for one cat to curl up on, with the rim to lean a chin against.
+          The 60 × 40 cm (23.6 × 15.7 in) surface is enough for one cat to curl up on, with the rim to lean a chin against.
           There is also a sisal ball on a cord at the edge for batting at — the same rope the cat is already
           scratching.
         </p>
@@ -271,9 +238,9 @@ const care = [
 /* Palette and type scale copied from `PetBedProductPage.vue` so the pet range
    shares one visual language. */
 .sisal-page {
-  --sisal-ink: #314e53;
+  --sisal-ink: #334c51;
   --sisal-accent: #75949a;
-  --sisal-warm: #f7ece1;
+  --sisal-warm: #f1f5f4;
   --sisal-red: #a33a33;
   --price-ink: var(--sisal-ink);
   --price-muted: #7a9499;
@@ -286,7 +253,7 @@ const care = [
   gap: clamp(28px, 4vw, 60px);
   align-items: center;
   padding: clamp(130px, 11vw, 178px) max(7vw, calc((100vw - 1180px) / 2)) clamp(48px, 6vw, 76px);
-  background: linear-gradient(180deg, #fdf8f3, var(--sisal-warm));
+  background: linear-gradient(180deg, #fef5ed, var(--sisal-warm));
 }
 
 .sisal-eyebrow {
@@ -330,7 +297,7 @@ const care = [
 
 .sisal-hero-facts li {
   padding: 7px 13px;
-  border: 1px solid rgba(49, 78, 83, 0.16);
+  border: 1px solid rgba(51, 76, 81, 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
   color: #4d666b;
@@ -375,12 +342,12 @@ const care = [
 
 .sisal-cta--primary:hover,
 .sisal-cta--primary:focus-visible {
-  background: #22383c;
+  background: #334c51;
   transform: translateY(-2px);
 }
 
 .sisal-cta--ghost {
-  border: 1.5px solid rgba(49, 78, 83, 0.3);
+  border: 1.5px solid rgba(51, 76, 81, 0.3);
   color: var(--sisal-ink);
 }
 
@@ -395,7 +362,7 @@ const care = [
   width: 100%;
   border-radius: 14px;
   object-fit: cover;
-  box-shadow: 0 24px 48px rgba(49, 78, 83, 0.16);
+  box-shadow: 0 24px 48px rgba(51, 76, 81, 0.16);
 }
 
 /* ── Shared sections ─────────────────────────────────────────────────────── */
@@ -443,7 +410,7 @@ const care = [
 
 .sisal-card {
   padding: 18px 20px 22px;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 12px;
   background: #fff;
 }
@@ -486,7 +453,7 @@ const care = [
   justify-content: space-between;
   margin-top: 18px;
   padding: 18px 22px;
-  border: 1px solid rgba(49, 78, 83, 0.14);
+  border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 12px;
   background: #fff;
 }
@@ -543,12 +510,12 @@ const care = [
 
 .sisal-buy-add:hover:not(:disabled),
 .sisal-buy-add:focus-visible:not(:disabled) {
-  background: #22383c;
-  border-color: #22383c;
+  background: #334c51;
+  border-color: #334c51;
 }
 
 .sisal-buy-add:disabled {
-  border-color: rgba(49, 78, 83, 0.12);
+  border-color: rgba(51, 76, 81, 0.12);
   background: rgba(247, 236, 225, 0.6);
   color: #93a9ad;
   cursor: not-allowed;

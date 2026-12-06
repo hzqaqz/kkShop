@@ -7,6 +7,10 @@
 }
 
 :root {
+  /* The site is light-only. `only light` also opts out of Chrome/Android's
+     "forced dark" auto-inversion, so the light-green surfaces keep their colour
+     when the phone is in night mode. */
+  color-scheme: only light;
   color: #334c51;
   background: #fff;
   font-family:
@@ -25,9 +29,9 @@
      由 .post-theme-* 按产品页覆盖 */
   --seo-ink: #334c51;
   --seo-muted: #5a7c85;
-  --seo-body: #46646c;
-  --seo-surface: rgba(212, 235, 229, 0.32);
-  --seo-surface-strong: rgba(212, 235, 229, 0.58);
+  --seo-body: #334c51;
+  --seo-surface: #f1f5f4;
+  --seo-surface-strong: #f1f5f4;
   --seo-border: rgba(51, 76, 81, 0.14);
   --seo-accent: #334c51;
 }
@@ -547,7 +551,7 @@ b {
   max-width: min(1020px, 100%);
   min-height: 2.2em;
   margin: 0;
-  color: #fffdf7;
+  color: #fef5ed;
   font-size: clamp(34px, 3.7vw, 54px);
   font-weight: 600;
   line-height: 1.08;
@@ -626,6 +630,10 @@ b {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Native image drag / long-press on touch can steal the swipe gesture. */
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
 /* A soft centre vignette: the white slogan needs a floor of contrast on the
@@ -658,7 +666,7 @@ b {
 
 .eyebrow {
   margin: 0 0 14px;
-  color: #b8d4d8;
+  color: #d4ebe5;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0;
@@ -715,7 +723,7 @@ b {
 
 .dot.active {
   width: 56px;
-  background: #fffdf7;
+  background: #f1f5f4;
 }
 
 .section {
@@ -1021,7 +1029,7 @@ b {
 
 .blog-hero-eyebrow {
   margin: 18px 0 10px;
-  color: #d9eee8;
+  color: #d4ebe5;
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1190,7 +1198,7 @@ b {
 
 .product-list-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
   margin-top: 16px;
 }
@@ -1198,8 +1206,9 @@ b {
 .product-list-card {
   display: flex;
   flex-direction: column;
-  min-height: 390px;
-  padding: 12px;
+  min-height: 300px;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 10px;
   background: #fff;
@@ -1218,14 +1227,20 @@ b {
 }
 
 .product-list-card img {
+  /* Edge-to-edge light-green tile at the top of the card — no card padding and
+     no negative-margin trick, so the tile cannot leave a white gap. */
+  display: block;
   width: 100%;
-  height: 310px;
+  height: 217px;
+  padding: 8px;
   object-fit: contain;
+  background: #f7faf9;
 }
 
 .product-list-card h3 {
   margin: auto 0 0;
-  font-size: clamp(20px, 2vw, 27px);
+  padding: 16px 14px 16px;
+  font-size: clamp(20px, 2vw, 26px);
   line-height: 1.15;
 }
 
@@ -1233,6 +1248,7 @@ b {
    without pushing the caption apart. */
 .product-list-card .product-card-price {
   margin-top: 6px;
+  padding: 0 14px;
 }
 
 .product-list-card .product-card-price + span {
@@ -1241,6 +1257,7 @@ b {
 
 .product-list-card span {
   margin-top: 10px;
+  padding: 0 14px 16px;
   color: #5a7c85;
   font-size: 14px;
   font-weight: 600;
@@ -1254,7 +1271,7 @@ b {
   padding: 34px 28px;
   border: 1px dashed rgba(51, 76, 81, 0.22);
   border-radius: 10px;
-  background: #f8fbfa;
+  background: #f1f5f4;
   color: #5a7c85;
 }
 
@@ -1378,7 +1395,7 @@ b {
 }
 
 .blog-detail-body strong {
-  color: #253b40;
+  color: #334c51;
   font-weight: 600;
 }
 
@@ -1469,7 +1486,7 @@ b {
   width: clamp(210px, 18vw, 300px);
   height: 120%;
   border-radius: 50% 0 0 50%;
-  background: #d8eee8;
+  background: #d4ebe5;
   transform: translateY(-50%);
 }
 
@@ -1530,7 +1547,7 @@ b {
 .contact-panel {
   min-height: 250px;
   padding-left: clamp(24px, 2.9vw, 36px);
-  border-left: 3px solid #d8eee8;
+  border-left: 3px solid #d4ebe5;
 }
 
 .contact-panel h3 {
@@ -1781,7 +1798,7 @@ b {
     min-height: 0;
     padding-top: 34px;
     padding-left: 0;
-    border-top: 3px solid #d8eee8;
+    border-top: 3px solid #d4ebe5;
     border-left: 0;
   }
 
@@ -2101,6 +2118,7 @@ b {
 
 .related-product-subtitle {
   margin: 8px 0 0;
+  padding: 0 14px;
   color: var(--seo-muted);
   font-size: 14px;
   font-weight: 600;
@@ -2133,11 +2151,11 @@ b {
   padding: 20px 24px;
   border: 1px solid var(--seo-border);
   border-radius: 10px;
-  background: var(--seo-surface);
+  background: #f1f5f4;
 }
 
 .faq-item[open] {
-  background: var(--seo-surface-strong);
+  background: #f1f5f4;
 }
 
 .faq-question {
@@ -2176,7 +2194,7 @@ b {
 
 .faq-answer {
   margin: 16px 0 0;
-  color: var(--seo-body);
+  color: var(--seo-ink);
   font-size: clamp(15px, 1.3vw, 17px);
   line-height: 1.7;
 }
@@ -2233,6 +2251,34 @@ b {
   object-fit: contain;
 }
 
+/* Opt-in scrollable overview copy: clamp the text column to the height of the
+   illustration beside it and scroll inside that box (`scrollableCopy` flag). */
+.product-overview-body--scroll {
+  align-items: stretch;
+}
+
+.product-overview-copy--scroll {
+  height: 0;
+  min-height: 100%;
+  overflow-y: auto;
+  padding-right: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(51, 76, 81, 0.35) transparent;
+}
+
+.product-overview-copy--scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.product-overview-copy--scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(51, 76, 81, 0.35);
+}
+
+.product-overview-copy--scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 @media (max-width: 900px) {
   .product-overview-body--split {
     grid-template-columns: minmax(0, 1fr);
@@ -2245,6 +2291,14 @@ b {
 
   .product-overview-figure--contain img {
     aspect-ratio: auto;
+  }
+
+  /* On a single column the text flows normally again — no clamped scroll. */
+  .product-overview-copy--scroll {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding-right: 0;
   }
 }
 
@@ -2279,7 +2333,7 @@ b {
   padding: 28px 30px;
   border: 1px solid var(--seo-border);
   border-radius: 12px;
-  background: var(--seo-surface);
+  background: #f1f5f4;
 }
 
 .product-overview-block h3 {
@@ -2294,7 +2348,7 @@ b {
   gap: 12px;
   margin: 0;
   padding-left: 1.15em;
-  color: var(--seo-body);
+  color: var(--seo-ink);
   font-size: 16px;
   line-height: 1.6;
 }
@@ -2317,7 +2371,7 @@ b {
 }
 
 .product-spec-row dt {
-  color: var(--seo-muted);
+  color: var(--seo-ink);
   font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
@@ -2338,33 +2392,33 @@ b {
 /* MW100 / MW200 — warm cream */
 /* MD001 — warm beige with muted teal */
 .post-theme-warm {
-  --seo-ink: #314e53;
+  --seo-ink: #334c51;
   --seo-muted: #75949a;
   --seo-body: #40595e;
-  --seo-surface: rgba(245, 238, 229, 0.78);
-  --seo-surface-strong: rgba(245, 238, 229, 0.98);
+  --seo-surface: #f1f5f4;
+  --seo-surface-strong: #f1f5f4;
   --seo-border: rgba(117, 148, 154, 0.26);
   --seo-accent: #75949a;
 }
 
 /* Commercial dehumidifier — teal */
 .post-theme-teal {
-  --seo-ink: #324f54;
+  --seo-ink: #334c51;
   --seo-muted: #5f858d;
-  --seo-body: #3f6167;
-  --seo-surface: rgba(191, 216, 220, 0.34);
-  --seo-surface-strong: rgba(191, 216, 220, 0.62);
+  --seo-body: #334c51;
+  --seo-surface: #f1f5f4;
+  --seo-surface-strong: #f1f5f4;
   --seo-border: rgba(95, 133, 141, 0.26);
   --seo-accent: #5f858d;
 }
 
 /* Ceiling-mounted dehumidifier — light green */
 .post-theme-green {
-  --seo-ink: #2f4f4a;
+  --seo-ink: #334c51;
   --seo-muted: #6b9a8e;
-  --seo-body: #3f6159;
-  --seo-surface: rgba(213, 232, 226, 0.58);
-  --seo-surface-strong: rgba(213, 232, 226, 0.9);
+  --seo-body: #334c51;
+  --seo-surface: #f1f5f4;
+  --seo-surface-strong: #f1f5f4;
   --seo-border: rgba(107, 154, 142, 0.3);
   --seo-accent: #6b9a8e;
 }
@@ -2451,7 +2505,7 @@ main.product-page + .site-footer .footer-to-top {
   justify-content: center;
   height: 36px;
   padding: 0 16px;
-  background: #22383c;
+  background: #334c51;
   color: #fef5ed;
   overflow: hidden;
 }
@@ -2465,7 +2519,7 @@ main.product-page + .site-footer .footer-to-top {
   font-size: 13px;
   letter-spacing: 0.01em;
   text-align: center;
-  /* The Black Friday line is long; keep it on one line inside the fixed-height
+  /* The Christmas Sale line is long; keep it on one line inside the fixed-height
      bar instead of letting it wrap and get clipped. */
   white-space: nowrap;
 }
@@ -2494,7 +2548,7 @@ main.product-page + .site-footer .footer-to-top {
   transform: translateY(-10px);
 }
 
-/* A message wider than the bar (the Black Friday line on phones) stays on one
+/* A message wider than the bar (the Christmas Sale line on phones) stays on one
    line and pans across instead of wrapping or clipping its tail. The distance
    and duration come from the measured overflow in HomePage.vue. */
 .home-announcement p.is-panning {
@@ -2537,7 +2591,7 @@ main.product-page + .site-footer .footer-to-top {
 
   .home-announcement p {
     gap: 6px;
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .home-page .topbar {
@@ -2553,7 +2607,7 @@ main.product-page + .site-footer .footer-to-top {
   }
 
   .home-announcement p {
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0;
   }
 
@@ -2564,7 +2618,7 @@ main.product-page + .site-footer .footer-to-top {
 
 .hero-copy h1 {
   margin: 0;
-  color: #22383c;
+  color: #334c51;
   font-size: clamp(30px, 3.9vw, 58px);
   font-weight: 600;
   line-height: 1.06;
@@ -2597,27 +2651,27 @@ main.product-page + .site-footer .footer-to-top {
 }
 
 .hero-card-cta--primary {
-  background: #22383c;
+  background: #334c51;
   color: #fef5ed;
 }
 
 .hero-card-cta--primary:hover,
 .hero-card-cta--primary:focus-visible {
-  background: #314e53;
+  background: #334c51;
   box-shadow: 0 22px 46px rgba(12, 26, 29, 0.36);
   transform: translateY(-2px);
 }
 
 /* A slide whose artwork is dark flips the button to light glass — no scrim. */
 .hero-carousel--light .hero-card-cta--primary {
-  background: #fdf7ee;
-  color: #22383c;
+  background: #f1f5f4;
+  color: #334c51;
 }
 
 .hero-carousel--light .hero-card-cta--primary:hover,
 .hero-carousel--light .hero-card-cta--primary:focus-visible {
   background: #fff;
-  color: #22383c;
+  color: #334c51;
 }
 
 /* Buying-guide teaser */
@@ -2715,7 +2769,7 @@ main.product-page + .site-footer .footer-to-top {
   align-items: center;
   padding: clamp(20px, 2.4vw, 30px);
   border-radius: 14px;
-  background: #22383c;
+  background: #334c51;
   color: #fef5ed;
 }
 
@@ -2779,8 +2833,8 @@ main.product-page + .site-footer .footer-to-top {
   min-height: 50px;
   padding: 0 clamp(22px, 2vw, 30px);
   border-radius: 999px;
-  background: #fef5ed;
-  color: #22383c;
+  background: #f1f5f4;
+  color: #334c51;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -2846,7 +2900,7 @@ main.product-page + .site-footer .footer-to-top {
 
 .brand-copy p {
   margin: 0 0 20px;
-  color: #46646c;
+  color: #334c51;
   font-size: clamp(16px, 1.25vw, 18px);
   line-height: 1.72;
 }

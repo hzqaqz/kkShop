@@ -13,7 +13,7 @@ import { useShopifyPrices } from '../composables/useShopifyPrices';
  *   - ranges sold by quote → the `fallback` text, e.g. "Price on request"
  *
  * Colours come from the page, not from here: each page sets `--price-ink` /
- * `--price-muted` from its own palette (they all use the shared #314e53 ink, but
+ * `--price-muted` from its own palette (they all use the shared #334c51 ink, but
  * the commercial pages are a shade darker).
  */
 const props = defineProps({
@@ -81,7 +81,7 @@ onMounted(() => {
   /* Reserve the line even before the price arrives, so the hero does not jump. */
   min-height: 1.15em;
   margin: 22px 0 0;
-  color: var(--price-ink, #314e53);
+  color: var(--price-ink, #334c51);
 }
 
 .product-price-tag-from {

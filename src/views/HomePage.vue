@@ -16,6 +16,7 @@ useSeo({
   path: '/',
 });
 
+const desktopAirPurifierRoute = { name: 'product-detail', params: { productId: 'desktop-air-purifier' } };
 const mw200Route = { name: 'product-detail', params: { productId: 'mw200' } };
 const petBedRoute = { name: 'product-detail', params: { productId: 'christmas-pet-bed' } };
 const petStrollerRoute = { name: 'product-detail', params: { productId: 'pet-stroller' } };
@@ -35,11 +36,20 @@ const featuredBlogs = computed(() =>
 
 const slides = [
   {
+    image: '/images/products/desktop-air-purifier/scene-office.webp',
+    alt: 'Meower desktop air purifier on an office desk beside an open laptop, a mug and a plant',
+    slogan: 'Cleaner Air, Where You Sit.',
+    // "Shop Now" lands on this category of the /products listing.
+    categoryId: 'air-purifiers',
+    to: desktopAirPurifierRoute,
+  },
+  {
     image: '/images/carousel/hero-festive-bed.webp',
     alt: 'A cream Ragdoll cat lying in the red and cream plaid Christmas pet bed in a sunlit living room',
     // The newline is a phone-only break after the comma (see the mobile
     // `white-space: pre-line` rule); on wider screens it collapses to a space.
     slogan: 'A Little Gift,\nA Lot of Comfort',
+    categoryId: 'pet-beds',
     to: petBedRoute,
   },
   {
@@ -48,6 +58,7 @@ const slides = [
     slogan: 'Easy Travel, Together',
     // A dark photo: the Shop Now button flips to light glass so it stays legible.
     theme: 'light',
+    categoryId: 'pet-strollers',
     to: petStrollerRoute,
   },
   {
@@ -56,6 +67,7 @@ const slides = [
     image: '/images/products/mw200/hero-armchair.webp',
     alt: 'Meower air purifier beside a linen armchair and houseplants in a sunlit living room',
     slogan: 'Cleaner Air. Comfier Pets. Happier Homes.',
+    categoryId: 'air-purifiers',
     to: mw200Route,
   },
 ];
@@ -80,17 +92,9 @@ const featuredCards = [
     pitch: 'Short plush, raised bolsters and a fill that keeps its shape — warm all year.',
   },
   {
-    id: 'pom-pom-cat-toy',
-    image: '/images/products/cat-toy/lifestyle-hero.webp',
-    // Square lifestyle shot: show it whole rather than cropping the toy.
-    contain: true,
-    pitch: 'One button fires the pom-pom, the other reels it back in — play without bending down.',
-  },
-  {
-    id: 'car-pet-seat',
-    name: 'Waterproof 2-in-1 Pet Car Seat & Travel Carrier',
-    image: '/images/products/car-pet-seat/car-dog.webp',
-    pitch: 'Straps into the car, carries like a bag and unzips into a flat bed.',
+    id: 'desktop-air-purifier',
+    image: '/images/products/desktop-air-purifier/scene-study.webp',
+    pitch: 'USB-C clean air for the desk, the bedside table and everywhere you sit.',
   },
   {
     id: 'woven-sisal-cat-scratcher',
@@ -162,6 +166,8 @@ function restartAutoSlideAfterManual() {
 const SWIPE_THRESHOLD_PX = 40;
 let swipeStartX = null;
 let swipeStartY = null;
+let swipeLastX = null;
+let swipeLastY = null;
 let swiped = false;
 
 function handlePointerDown(event) {
@@ -171,19 +177,35 @@ function handlePointerDown(event) {
 
   swipeStartX = event.clientX;
   swipeStartY = event.clientY;
+  swipeLastX = event.clientX;
+  swipeLastY = event.clientY;
   swiped = false;
   stopAutoSlide();
 }
 
-function handlePointerUp(event) {
+/* Track the latest position so a swipe still counts when the browser ends the
+   gesture with `pointercancel` (which phones do once they claim the touch for
+   scrolling) instead of `pointerup`. */
+function handlePointerMove(event) {
   if (swipeStartX === null) {
     return;
   }
 
-  const dx = event.clientX - swipeStartX;
-  const dy = event.clientY - swipeStartY;
+  swipeLastX = event.clientX;
+  swipeLastY = event.clientY;
+}
+
+function finishSwipe() {
+  if (swipeStartX === null) {
+    return;
+  }
+
+  const dx = swipeLastX - swipeStartX;
+  const dy = swipeLastY - swipeStartY;
   swipeStartX = null;
   swipeStartY = null;
+  swipeLastX = null;
+  swipeLastY = null;
 
   if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
     swiped = true;
@@ -194,13 +216,19 @@ function handlePointerUp(event) {
       previousSlide();
     }
   }
+}
 
+function handlePointerUp() {
+  finishSwipe();
   restartAutoSlideAfterManual();
 }
 
+/* A cancelled gesture (the browser took over for scrolling) must also re-arm
+   the auto-slide, and can still be a horizontal swipe if the finger travelled
+   far enough sideways before the cancel. */
 function handlePointerCancel() {
-  swipeStartX = null;
-  swipeStartY = null;
+  finishSwipe();
+  restartAutoSlideAfterManual();
 }
 
 function handleSwipeClick(event) {
@@ -228,10 +256,10 @@ function handleManualSlide(index) {
 }
 
 /* Store offers: a slim bar above the header, rotating between the messages.
-   The Black Friday line is wider than a phone screen, so a message that does not
+   The Christmas Sale line is wider than a phone screen, so a message that does not
    fit pans gently into view instead of wrapping or losing its tail. */
 const offers = [
-  'Black Friday Sale 🔥 Spend $200, Save $25 • Spend $400, Save $75',
+  'Christmas Sale 🔥 Spend $200, Save $25 • Spend $400, Save $75',
   'Free shipping on orders over $129.',
   'New Customers: Get $10 off your first order.',
 ];
@@ -338,6 +366,7 @@ onBeforeUnmount(() => {
       @focusin="stopAutoSlide"
       @focusout="startAutoSlide"
       @pointerdown="handlePointerDown"
+      @pointermove="handlePointerMove"
       @pointerup="handlePointerUp"
       @pointercancel="handlePointerCancel"
       @click.capture="handleSwipeClick"
@@ -358,6 +387,7 @@ onBeforeUnmount(() => {
                 :loading="index === 0 ? 'eager' : 'lazy'"
                 :fetchpriority="index === 0 ? 'high' : 'auto'"
                 decoding="async"
+                draggable="false"
               />
             </div>
           </component>
@@ -369,7 +399,10 @@ onBeforeUnmount(() => {
               <span :key="currentSlide">{{ slides[currentSlide]?.slogan }}</span>
             </h1>
 
-            <RouterLink class="hero-card-cta hero-card-cta--primary" :to="{ name: 'products' }">
+            <RouterLink
+              class="hero-card-cta hero-card-cta--primary"
+              :to="{ name: 'products', hash: `#${slides[currentSlide]?.categoryId ?? ''}` }"
+            >
               Shop Now
             </RouterLink>
           </div>

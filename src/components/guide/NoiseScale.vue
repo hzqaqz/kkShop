@@ -102,7 +102,7 @@ const summary = computed(() => {
 
 .tool-head h2 {
   margin: 8px 0 0;
-  color: #2c464c;
+  color: #334c51;
   font-size: clamp(20px, 2.1vw, 27px);
   font-weight: 600;
   line-height: 1.15;
@@ -146,7 +146,7 @@ const summary = computed(() => {
 }
 
 .noise-slider-label strong {
-  color: #2c464c;
+  color: #334c51;
   font-size: 22px;
   font-weight: 600;
 }
@@ -245,7 +245,7 @@ const summary = computed(() => {
 }
 
 .noise-summary-main strong {
-  color: #2c464c;
+  color: #334c51;
 }
 
 .noise-band-note {

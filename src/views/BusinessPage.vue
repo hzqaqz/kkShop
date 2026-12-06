@@ -67,7 +67,9 @@ const ranges = businessGroups.map((group) => ({
   products: getBusinessProducts(group.id).map((product) => ({
     id: product.id,
     name: product.label,
-    image: product.image,
+    // Transparent cut-out (same as the Shop listing), so the card shows the
+    // light tile instead of a white photo background.
+    image: product.navImage ?? product.image,
   })),
   placeholders: group.placeholders ?? [],
 }));
@@ -277,7 +279,7 @@ const ranges = businessGroups.map((group) => ({
 </template>
 
 <style scoped>
-.business-page { --ink: #345258; color: #171918; background: #fff; }
+.business-page { --ink: #334c51; color: #171918; background: #fff; }
 .business-hero {
   position: relative;
   display: flex;
@@ -310,7 +312,7 @@ const ranges = businessGroups.map((group) => ({
 .business-hero h1, .business-heading h2 { margin: 0; color: var(--ink); font-size: clamp(52px, 6.6vw, 104px); font-weight: 600; letter-spacing: -.055em; line-height: .96; }
 /* Copy sits on the photo, so it switches to light colours. */
 .business-hero h1 { color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.32); }
-.business-hero .business-eyebrow { color: #d9eee8; }
+.business-hero .business-eyebrow { color: #d4ebe5; }
 .business-tagline { max-width: 850px; margin: 30px 0 0; font-size: clamp(21px, 2.1vw, 33px); font-weight: 520; line-height: 1.3; }
 .business-hero .business-tagline { color: rgba(255, 255, 255, 0.94); }
 .business-hero-copy :deep(.site-breadcrumbs) { --seo-muted: rgba(255, 255, 255, 0.72); --seo-border: rgba(255, 255, 255, 0.45); --seo-ink: #fff; }
@@ -327,11 +329,11 @@ const ranges = businessGroups.map((group) => ({
 .business-about-entity {
   max-width: 900px;
   margin: clamp(22px, 2.6vw, 32px) 0 0;
-  color: #3f5b60;
+  color: #334c51;
   font-size: clamp(16px, 1.4vw, 20px);
   line-height: 1.6;
 }
-.business-about-entity strong { color: #22383c; font-weight: 600; }
+.business-about-entity strong { color: #334c51; font-weight: 600; }
 .business-about-entity span[lang='zh'] { color: #4f6b70; }
 .business-ranges { display: grid; gap: clamp(44px, 5vw, 72px); }
 .business-range { scroll-margin-top: 118px; }

@@ -6,20 +6,20 @@ import { House, ShieldCheck, Volume1, Wind } from 'lucide-vue-next';
  * MW1000 commercial air purifier.
  *
  * Every claim on this page comes from the manufacturer specification sheet:
- * H13 filter grade, 877 m³/h particle CADR, up to 105 m² recommended usable
- * area, ≤ 69 dB(A), 3 fan speeds, 105 W, 20 kg gross, 390 × 390 × 760 mm.
+ * H13 filter grade, 877 m³/h (516 CFM) particle CADR, up to 105 m² (1,130 sq ft) recommended usable
+ * area, ≤ 69 dB(A), 3 fan speeds, 105 W, 20 kg (44.1 lb) gross, 390 × 390 × 760 mm (15.4 × 15.4 × 29.9 in).
  * Add new claims only when they are backed by the same sheet.
  */
 /** Selling points, in the same shape as MD001 / MD002: icon + short title + one line. */
 const sellingPoints = [
   {
     title: 'Clean air at scale.',
-    text: 'H13 filtration with an 877 m³/h particle CADR keeps a large room turning over, not just the metres around the unit.',
+    text: 'H13 filtration with an 877 m³/h (516 CFM) particle CADR keeps a large room turning over, not just the metres around the unit.',
     icon: ShieldCheck,
   },
   {
-    title: 'Covers up to 105 m².',
-    text: 'A recommended usable area of up to 105 m², which suits gyms, offices and classrooms.',
+    title: 'Covers up to 105 m² (1,130 sq ft).',
+    text: 'A recommended usable area of up to 105 m² (1,130 sq ft), which suits gyms, offices and classrooms.',
     icon: House,
   },
   {
@@ -32,14 +32,14 @@ const sellingPoints = [
 const specs = [
   ['Model', 'MW1000'],
   ['Filter grade', 'H13'],
-  ['Particle CADR', '877 m³/h'],
-  ['Recommended room size', 'Up to 105 m²'],
+  ['Particle CADR', '877 m³/h (516 CFM)'],
+  ['Recommended room size', 'Up to 105 m² (1,130 sq ft)'],
   ['Noise level', '≤ 69 dB(A)'],
   ['Fan speeds', '3'],
   ['Rated power', '105 W'],
-  ['Gross weight', '20 kg'],
-  ['Product size', '390 × 390 × 760 mm'],
-  ['Packing size', '480 × 480 × 880 mm'],
+  ['Gross weight', '20 kg (44.1 lb)'],
+  ['Product size', '390 × 390 × 760 mm (15.4 × 15.4 × 29.9 in)'],
+  ['Packing size', '480 × 480 × 880 mm (18.9 × 18.9 × 34.6 in)'],
 ];
 
 const spaces = [
@@ -99,7 +99,7 @@ const spaces = [
         <span class="purifier-rule" aria-hidden="true"></span>
         <h2 id="purifier-engineered-title">Engineered for<br />Large Spaces.</h2>
         <p>
-          The MW1000 pairs an H13 filter with an 877 m³/h particle CADR, so it can keep turning
+          The MW1000 pairs an H13 filter with an 877 m³/h (516 CFM) particle CADR, so it can keep turning
           over the air in rooms where people, equipment and foot traffic keep particles moving.
           Three fan speeds cover day-to-day running through to heavy use, at a rated 105 W.
         </p>
@@ -117,8 +117,8 @@ const spaces = [
         <span class="purifier-rule" aria-hidden="true"></span>
         <h2 id="purifier-specs-title">Technical<br />Specification</h2>
         <p>
-          Recommended usable area is up to 105 m². The tower stands 760 mm tall on a
-          390 × 390 mm footprint, so it fits beside a wall without taking up floor space people
+          Recommended usable area is up to 105 m² (1,130 sq ft). The tower stands 760 mm (29.9 in) tall on a
+          390 × 390 mm (15.4 × 15.4 in) footprint, so it fits beside a wall without taking up floor space people
           need to walk through.
         </p>
       </div>
@@ -156,9 +156,9 @@ const spaces = [
 /* Heading system matched to CommercialDehumidifierPage.vue and
    CeilingMountedDehumidifierPage.vue so the commercial family reads as one set. */
 .commercial-purifier {
-  --ink: #324f54;
+  --ink: #334c51;
   --accent: #5f858d;
-  --tint: #bfd8dc;
+  --tint: #d4ebe5;
   --band: #eef4f5;
   --price-ink: var(--ink);
   --price-muted: var(--accent);
@@ -183,7 +183,7 @@ const spaces = [
   min-height: clamp(610px, 54vw, 780px);
   /* No bottom padding: the selling-points bar closes the hero. */
   padding: clamp(130px, 12vw, 190px) max(7vw, calc((100vw - 1440px) / 2)) 0;
-  background: linear-gradient(112deg, #d5e8ea 0%, #eff6f6 56%, #fff 100%);
+  background: linear-gradient(112deg, #d4ebe5 0%, #eff6f6 56%, #fff 100%);
 }
 
 .purifier-eyebrow {
@@ -252,7 +252,7 @@ const spaces = [
 .purifier-selling-point p {
   max-width: 300px;
   margin: 0;
-  color: #3f6167;
+  color: #334c51;
   font-size: 15px;
   line-height: 1.5;
 }

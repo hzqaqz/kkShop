@@ -56,7 +56,7 @@ watch(
   gap: 6px;
   align-items: baseline;
   margin: 8px 0 0;
-  color: #253b40;
+  color: #334c51;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;

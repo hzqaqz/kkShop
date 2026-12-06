@@ -137,7 +137,7 @@ const verdict = computed(() => {
 
 .tool-head h2 {
   margin: 8px 0 0;
-  color: #2c464c;
+  color: #334c51;
   font-size: clamp(20px, 2.1vw, 27px);
   font-weight: 600;
   line-height: 1.15;
@@ -177,7 +177,7 @@ const verdict = computed(() => {
 }
 
 .calc-slider-label strong {
-  color: #2c464c;
+  color: #334c51;
   font-size: 22px;
   font-weight: 600;
 }
@@ -253,7 +253,7 @@ const verdict = computed(() => {
 
 .calc-results dd {
   margin: 4px 0 0;
-  color: #2c464c;
+  color: #334c51;
   font-size: clamp(17px, 1.9vw, 22px);
   font-weight: 600;
   line-height: 1.15;
@@ -272,7 +272,7 @@ const verdict = computed(() => {
 .calc-verdict strong {
   display: block;
   margin-bottom: 3px;
-  color: #2c464c;
+  color: #334c51;
   font-size: 15px;
 }
 
