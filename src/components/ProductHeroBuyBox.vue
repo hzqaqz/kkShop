@@ -34,6 +34,8 @@ const faqs = computed(() => getProductFaqs(props.productId));
 /** Per-product galleries, in display order (first image is the hero). */
 const GALLERIES = {
   'desktop-air-purifier': [
+    { src: '/images/products/desktop-air-purifier/scene-cat-table.webp', alt: 'A Bengal cat sitting on a blue side table beside the desktop air purifier' },
+    { src: '/images/products/desktop-air-purifier/scene-blue-table.webp', alt: 'The desktop air purifier standing on a blue wooden table against a plain wall' },
     { src: '/images/products/desktop-air-purifier/scene-office.webp', alt: 'Desktop air purifier on an office desk beside an open laptop, a mug and a plant' },
     { src: '/images/products/desktop-air-purifier/scene-bedside.webp', alt: 'Desktop air purifier on a bedside table beside a lamp, with the bed pillows behind it' },
     { src: '/images/products/desktop-air-purifier/scene-study.webp', alt: 'Desktop air purifier on a sunlit study desk with a laptop, books and a mug' },
@@ -144,6 +146,13 @@ let swipeLastY = null;
 
 function onPointerDown(event) {
   if (event.pointerType === 'mouse' && event.button !== 0) {
+    return;
+  }
+  /* The prev/next buttons sit inside the frame. If we captured the pointer for
+     them, the pointerup would be retargeted at the frame, so the browser would
+     dispatch the click to the frame instead of the button and the buttons would
+     appear dead. Let those presses through untouched. */
+  if (event.target instanceof Element && event.target.closest('.pb-gallery-nav')) {
     return;
   }
   if (gallery.value.length < 2) {
@@ -413,6 +422,9 @@ function addToCartFromPage() {
 .pb-gallery-nav {
   position: absolute;
   top: 50%;
+  /* The transformed track creates its own stacking context; keep the buttons
+     above it so they stay clickable. */
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;

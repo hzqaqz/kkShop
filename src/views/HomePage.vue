@@ -10,7 +10,7 @@ import { quoteHref } from '../data/siteInfo';
 import { useSeo } from '../composables/useSeo';
 
 useSeo({
-  title: 'Pet Beds, Toys, Carriers & Pet-Friendly Air Purifiers',
+  title: 'Pet-Friendly Air Purifiers, pet beds and toys',
   description:
     'Meower pet supplies — beds, strollers, carriers, scratching posts and toys for cats and dogs — plus the pet-friendly HEPA H13 air purifiers we started with.',
   path: '/',
