@@ -252,7 +252,10 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .site-footer {
-  background: #f1f5f4;
+  /* Shared site surface token (defined on `:root` in styles.css): the brand
+     points card, the Support cards and the Company details card all use it, so
+     the footer can never be a slightly different tint from those. */
+  background: var(--surface, #f1f5f4);
   color: #334c51;
   border-top: 1px solid rgba(51, 76, 81, 0.1);
 }

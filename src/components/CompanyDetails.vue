@@ -10,8 +10,11 @@
  * scrolls to.
  *
  * It is used in three places, from one source (`src/data/siteInfo.js`):
- *   - `Business` page (#about) and `Support` page (#contact) → `variant="full"`
+ *   - `Support` page (#contact) → `variant="compact"` + `show-footer`
  *   - the Shipping and Refund policy pages → `variant="compact"`
+ *
+ * (The Business page no longer renders this card; its #about section states the
+ * same facts in prose instead.)
  *
  * Anything a reviewer could check elsewhere (feed, Shopify policy, GMC business
  * information) must match the values rendered here.
@@ -46,6 +49,15 @@ const props = defineProps({
     default: 'full',
     validator: (value) => ['full', 'compact'].includes(value),
   },
+  /**
+   * Closing "Buying from us, or checking us out first?" paragraph. Defaults to
+   * `true` on `full` only; pass it explicitly on a `compact` card (the Support
+   * page) to show the paragraph there as well.
+   */
+  showFooter: {
+    type: Boolean,
+    default: undefined,
+  },
   heading: {
     type: String,
     default: 'Company information',
@@ -57,6 +69,9 @@ const headingId = computed(
 );
 
 const showContact = computed(() => props.variant === 'full');
+
+/** `undefined` falls back to the variant; an explicit prop always wins. */
+const hasFooter = computed(() => props.showFooter ?? props.variant === 'full');
 
 /**
  * One flat list of facts, so the two variants cannot drift apart: `compact`
@@ -186,7 +201,7 @@ const rows = computed(() => {
       </div>
     </dl>
 
-    <p v-if="props.variant === 'full'" class="company-details-footer">
+    <p v-if="hasFooter" class="company-details-footer">
       Buying from us, or checking us out first? Our
       <RouterLink :to="{ name: 'shipping' }">Shipping Policy</RouterLink> and
       <RouterLink :to="{ name: 'refunds' }">Refund &amp; Exchanges</RouterLink> pages spell out the
@@ -203,7 +218,7 @@ const rows = computed(() => {
   padding: clamp(24px, 3vw, 40px);
   border: 1px solid rgba(51, 76, 81, 0.16);
   border-radius: 14px;
-  background: #f1f5f4;
+  background: var(--surface, #f1f5f4);
   color: #334c51;
 }
 

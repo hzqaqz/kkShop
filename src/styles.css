@@ -25,13 +25,20 @@
   --subtitle-size: clamp(15px, 1.3vw, 22px);
   --content-size: clamp(14px, 1vw, 16px);
 
+  /* 全站唯一的浅色"卡片/面板"底色。
+     页脚、品牌卖点卡、Support 的 FAQ / 卡片、Company details、文章卡、买手指南卡
+     全部取这一个值 —— 之前它们分别是 #f1f5f4 和 rgba(212,235,229,.4) 这类半透明
+     薄荷色，叠加到白底后会渲染成 #eef8f5 / #f1f9f7，肉眼能看出"两张卡不是同一个颜色"。
+     改这里就够，不要在组件里再硬编码近似色。 */
+  --surface: #f1f5f4;
+
   /* SEO 内容区（面包屑 / FAQ / 相关推荐 / 产品长文）默认配色，
      由 .post-theme-* 按产品页覆盖 */
   --seo-ink: #334c51;
   --seo-muted: #5a7c85;
   --seo-body: #334c51;
-  --seo-surface: #f1f5f4;
-  --seo-surface-strong: #f1f5f4;
+  --seo-surface: var(--surface);
+  --seo-surface-strong: var(--surface);
   --seo-border: rgba(51, 76, 81, 0.14);
   --seo-accent: #334c51;
 }
@@ -845,7 +852,8 @@ b {
 .blog-card {
   border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 8px;
-  background: rgba(212, 235, 229, 0.45);
+  /* Opaque shared surface: translucent mint composited to a different tint. */
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -2684,7 +2692,8 @@ main.product-page + .site-footer .footer-to-top {
   padding: clamp(20px, 2.4vw, 30px);
   border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 14px;
-  background: rgba(212, 235, 229, 0.32);
+  /* Opaque shared surface, same as the footer. */
+  background: var(--surface);
 }
 
 .guide-card-media {
@@ -2918,7 +2927,9 @@ main.product-page + .site-footer .footer-to-top {
   padding: 32px 34px;
   border: 1px solid rgba(51, 76, 81, 0.14);
   border-radius: 14px;
-  background: rgba(212, 235, 229, 0.4);
+  /* Opaque, and the same `--surface` value as the footer and the other cards,
+     so this can never drift into a slightly different tint again. */
+  background: var(--surface);
   list-style: none;
 }
 

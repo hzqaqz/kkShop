@@ -4,83 +4,10 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="96aea8bd-3f36-4821-9c3e-bbba4a319473" name="Changes" comment="跳转问题优化">
-      <change afterPath="$PROJECT_DIR$/blog-related.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/business-products.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/color-home.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/color-product.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/desktop-buybox.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/desktop-purifier-preview.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/fill-desktop-air-purifier.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/fill-mw200.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gallery-mw200.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gallery-nav.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gallery-pom-pom-cat-toy.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gallery-slide.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/overview-blocks.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/overview-scroll-preview.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/page-christmas-pet-bed.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/page-mw200.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/images/products/desktop-air-purifier/product-white.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/images/products/navigation/desktop-air-purifier-nav.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/seo-overview.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shop-card.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shop-mobile.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shop-order.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shop-thumbs.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/components/ProductHeroBuyBox.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/thumbs.png" afterDir="false" />
+    <list default="true" id="96aea8bd-3f36-4821-9c3e-bbba4a319473" name="Changes" comment="新增desktop purifier产品图">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/feeds/google-us.xml" beforeDir="false" afterPath="$PROJECT_DIR$/public/feeds/google-us.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/make-google-feed.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/make-google-feed.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/CarPetSeatPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/CarPetSeatPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/CartDrawer.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/CartDrawer.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/CatToyProductPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/CatToyProductPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/CeilingMountedDehumidifierPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/CeilingMountedDehumidifierPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/CommercialAirPurifierPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/CommercialAirPurifierPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/CommercialDehumidifierPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/CommercialDehumidifierPage.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/CompanyDetails.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/CompanyDetails.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/DesktopAirPurifierPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/DesktopAirPurifierPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/FeaturedProductCard.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/FeaturedProductCard.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/InquiryBar.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/InquiryBar.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/LoofahCatToyPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/LoofahCatToyPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Md001DehumidifierPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Md001DehumidifierPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Md002DehumidifierPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Md002DehumidifierPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Mw100ProductPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Mw100ProductPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Mw200AirPurifierPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Mw200AirPurifierPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/OfferModal.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/OfferModal.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PetBedProductPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PetBedProductPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PetStrollerPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PetStrollerPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PlushChewToyPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PlushChewToyPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ProductBuyBar.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ProductBuyBar.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ProductFromPrice.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ProductFromPrice.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ProductOverview.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ProductOverview.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ProductPriceTag.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ProductPriceTag.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PromoAdModal.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PromoAdModal.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/RelatedProducts.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/RelatedProducts.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/SisalCatScratcherPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/SisalCatScratcherPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/SiteFooter.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/SiteFooter.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/SiteHeader.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/SiteHeader.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/TriangleCatBedPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/TriangleCatBedPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/WovenCatScratcherPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/WovenCatScratcherPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/guide/AirPurifierCalculator.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/guide/AirPurifierCalculator.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/guide/FilterGradeCompare.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/guide/FilterGradeCompare.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/guide/FilterStack.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/guide/FilterStack.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/guide/NoiseScale.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/guide/NoiseScale.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/blogArticles.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/blogArticles.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/catalog.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/catalog.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/contentLinks.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/contentLinks.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/productFaqs.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/productFaqs.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/productOverview.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/productOverview.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/products.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/products.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/views/BusinessPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/BusinessPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/CartRedirectPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/CartRedirectPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/HomePage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/HomePage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/LegalPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/LegalPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/ProductDetailPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/ProductDetailPage.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/ProductListPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/ProductListPage.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/views/SupportPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/SupportPage.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -294,7 +221,21 @@
       <option name="project" value="LOCAL" />
       <updated>1795543487142</updated>
     </task>
-    <option name="localTasksCounter" value="25" />
+    <task id="LOCAL-00025" summary="更新了产品页面版式，优化手机端体验。">
+      <created>1796581534617</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1796581534617</updated>
+    </task>
+    <task id="LOCAL-00026" summary="新增desktop purifier产品图">
+      <created>1796638487949</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1796638487949</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -345,6 +286,8 @@
     <MESSAGE value="增加了chat气泡" />
     <MESSAGE value="优化桌面净化器的详情页" />
     <MESSAGE value="跳转问题优化" />
-    <option name="LAST_COMMIT_MESSAGE" value="跳转问题优化" />
+    <MESSAGE value="更新了产品页面版式，优化手机端体验。" />
+    <MESSAGE value="新增desktop purifier产品图" />
+    <option name="LAST_COMMIT_MESSAGE" value="新增desktop purifier产品图" />
   </component>
 </project>

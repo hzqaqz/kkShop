@@ -120,10 +120,12 @@ useHead(() => ({
         </li>
       </ul>
 
-      <!-- Same facts as the Business page: the parcel address, the shipping
-           origin, the delivery window and the return rule. A support page that
-           only offers a form reads as anonymous to both shoppers and Google. -->
-      <CompanyDetails variant="compact" heading="Company details" />
+      <!-- The Business page links here for exactly this block: the parcel
+           address, the shipping origin, the delivery window and the return
+           rule. A support page that only offers a form reads as anonymous to
+           both shoppers and Google. `show-footer` adds the "Buying from us?"
+           paragraph with the policy links directly under the card. -->
+      <CompanyDetails variant="compact" heading="Company details" show-footer />
     </section>
 
     <section class="support-section" aria-labelledby="support-topics-title">
@@ -153,6 +155,9 @@ useHead(() => ({
 .support-eyebrow { margin: 0 0 12px; color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .support-heading h2 { margin: 0; color: var(--ink); font-weight: 600; letter-spacing: -.05em; line-height: .98; }
 .support-section { padding: clamp(56px, 7vw, 104px) max(7vw, calc((100vw - 1240px) / 2)); }
+/* #contact is linked from the Business page, so leave room for the fixed header
+   when the router scrolls this section to the top of the viewport. */
+.support-section#contact { scroll-margin-top: 96px; }
 .support-section + .support-section { padding-top: 0; }
 .support-heading { margin-bottom: clamp(28px, 3.4vw, 46px); }
 .support-heading h2 { font-size: clamp(32px, 4.2vw, 60px); }
@@ -161,14 +166,14 @@ useHead(() => ({
 .support-contact-list svg { flex: 0 0 auto; width: 28px; height: 28px; color: var(--ink); stroke-width: 1.8; }
 .support-contact-list strong { font-weight: 600; }
 .support-faq-list { display: grid; gap: 12px; max-width: 980px; }
-.support-faq-item { padding: 20px 24px; border: 1px solid rgba(52, 82, 88, .16); border-radius: 10px; background: #f1f5f4; }
+.support-faq-item { padding: 20px 24px; border: 1px solid rgba(52, 82, 88, .16); border-radius: 10px; background: var(--surface, #f1f5f4); }
 .support-faq-item[open] { background: #fff; border-color: rgba(52, 82, 88, .28); }
 .support-faq-question { cursor: pointer; }
 .support-faq-question h3 { display: inline; margin: 0; color: var(--ink); font-size: clamp(17px, 1.5vw, 22px); font-weight: 600; line-height: 1.35; }
 .support-faq-answer { margin: 14px 0 0; color: #334c51; font-size: clamp(15px, 1.35vw, 19px); line-height: 1.55; }
 .support-faq-link { display: inline-block; margin-top: 12px; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
 .support-topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.support-topic-card { display: grid; gap: 10px; padding: 28px; border: 1px solid rgba(52, 82, 88, .16); border-radius: 12px; background: #f1f5f4; color: var(--ink); text-decoration: none; transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+.support-topic-card { display: grid; gap: 10px; padding: 28px; border: 1px solid rgba(52, 82, 88, .16); border-radius: 12px; background: var(--surface, #f1f5f4); color: var(--ink); text-decoration: none; transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
 .support-topic-card:hover, .support-topic-card:focus-visible { border-color: rgba(52, 82, 88, .34); background: #fff; box-shadow: 0 16px 30px rgba(52, 82, 88, .12); transform: translateY(-2px); }
 .support-topic-card h3 { margin: 0; font-size: clamp(20px, 1.9vw, 27px); font-weight: 600; }
 .support-topic-card p { margin: 0; color: #4f6b70; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.5; }
@@ -180,6 +185,7 @@ useHead(() => ({
 .support-guide .guide-card .eyebrow { color: var(--ink); }
 @media (max-width: 900px) {
   .support-section { padding: 56px 28px; }
+  .support-section#contact { scroll-margin-top: 142px; }
 .support-section + .support-section { padding-top: 0; }
   .support-guide { padding: 152px 28px 0; }
   .support-contact-list, .support-topic-grid { grid-template-columns: minmax(0, 1fr); }
