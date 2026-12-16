@@ -295,8 +295,9 @@
 | **建议标题** | Where to Put an Air Purifier (And Where It Stops Working) |
 | **slug** | `where-to-place-an-air-purifier` |
 | **支柱** | C |
-| **内链** | 产品：`/products/mw200`、`/products/commercial-air-purifier`；分类：`/products#air-purifiers`；文章：`/blogs/how-to-choose-an-air-purifier-for-pets` |
-| **字数** | 1400–1800 |
+| **内链** | 产品：`/products/mw200`、`/products/commercial-air-purifier`、`/products/desktop-air-purifier`；分类：`/products#air-purifiers`；文章：`/blogs/how-to-choose-an-air-purifier-for-pets` |
+| **外链** | AHAM「Stay Healthy in Your Home」、EPA「Guide to Air Cleaners in the Home」 |
+| **字数** | 1400–1800（**已发布 2026-12-17**，正文约 1,500 词，存档 `docs/blog-drafts/where-to-place-an-air-purifier.md`） |
 | **差异化** | v1 保留项（原 P0 #3）。MW100 换 MW200；加一节"商用空间为什么是另一回事"引到 MW1000 |
 
 **大纲**
@@ -306,6 +307,8 @@
 - H2 五个常见错误（贴墙、躲柜后、贴窗帘、放在门口风口、放在宠物必经路中间）
 - H3 360° 进风机型的差异（MW200）
 - H3 商用空间为什么不能照搬（MW1000，≤105 m²，877 m³/h）
+
+> **实际成文（2026-12-17）与上面的差异**：通用规则只留一个 H3（`Leave a gap, not a corner`），所以四个场景前多了一个 H2 总起 `Where to put an air purifier in each room`；每个场景各一个 H3。360° 与商用两节收在 `Two cases where the usual rule changes` 下面，仍为 H3。桌面款放在客厅段的“局部工具”里；MW1000 出现在商用段和结尾 CTA；正文没有出现 MW100。2026-12-17 修订：正文压缩至约 1,500 词，结尾 CTA 与文末推荐卡改为 MW1000，五条错误列表与正文列表统一字号/行高。
 
 ---
 
@@ -537,7 +540,7 @@ B 端：commercial-air-purifier · md001 · md002 · commercial-dehumidifier · 
 // 7
 'where-to-place-an-air-purifier': {
   tags: ['air-purifier', 'air-quality', 'buying-guide'],
-  products: ['mw200', 'commercial-air-purifier'],
+  products: ['mw200', 'commercial-air-purifier', 'desktop-air-purifier'],
 },
 // 8
 'dehumidifier-for-drying-clothes': {
@@ -584,9 +587,9 @@ B 端：commercial-air-purifier · md001 · md002 · commercial-dehumidifier · 
 
 | 老文章 | 加什么 |
 |---|---|
-| How to Choose an Air Purifier for You and Your Pet | ✅ 已回填 → `#2 猫砂异味`（2026-11-14，碳层那条）；仍待 → `#11 H13 vs H12`、`#7 摆放`（等它们发布后各加一句） |
-| Air Purifier for Pet Dander in Bedroom | ✅ 已回填 → `#2 猫砂异味`（2026-11-14） |
-| How Indoor Air Quality Affects Your Pets | ✅ 已回填 → `#1`（2026-11-06）；仍待加 → `#6 室内猫玩耍` |
+| How to Choose an Air Purifier for You and Your Pet | ✅ 已回填 → `#2 猫砂异味`（2026-11-14，碳层那条）；✅ 已回填 → `#7 摆放`（2026-12-17，开头那句）；仍待 → `#11 H13 vs H12` |
+| Air Purifier for Pet Dander in Bedroom | ✅ 已回填 → `#2 猫砂异味`（2026-11-14）；✅ 已回填 → `#7 摆放`（2026-12-17，每天 routine 那条） |
+| How Indoor Air Quality Affects Your Pets | ✅ 已回填 → `#1`（2026-11-06）；✅ 已回填 → `#7 摆放`（2026-12-17，Simple Steps 段）；仍待加 → `#6 室内猫玩耍` |
 | How Humid Air Affects Pets | ✅ 已回填 → `#4 猫窝`（2026-11-14，温度/舒适那段）；仍待 → `#9 理想湿度` |
 | Beyond Comfort / Data-Driven Science | → `#9`、`#10` |
 | Filter Care for Everyday Performance | → `#11` |
@@ -648,7 +651,7 @@ B 端：commercial-air-purifier · md001 · md002 · commercial-dehumidifier · 
 | 第 4 周 | #4 猫不睡窝 — **已完成（2026-11-14 提前上线）** | 吃入冬 + 圣诞送礼两个波；已回填 humid-air 老文 |
 | 第 5 周 | #5 猫推车 | 春季前铺好，3–5 月回暖时开始吃量 |
 | 第 6 周 | #6 室内猫玩耍 | 可与 #1 复用素材 |
-| 第 7 周 | #7 净化器摆放 | 顺手把 `how-to-choose` 那篇的内链补上 |
+| 第 7 周 | #7 净化器摆放 — **已完成（2026-12-17 上线）** | 已回填 `how-to-choose`、`dander`、`how-indoor-air-quality` 三篇；商品卡取 MW200 + MW1000，桌面款第三供桌面商品页反链 |
 | 第 8 周 | #8 干衣除湿 | 冬季潮湿地区（英/欧/美东北）当季 |
 | 第 9 周 | #9 理想湿度 | 春季前完成，赶回南天/梅雨 |
 | 第 10 周 | #10 浴室霉菌 | 同上 |
@@ -712,7 +715,7 @@ B 端：commercial-air-purifier · md001 · md002 · commercial-dehumidifier · 
 | 4 | `cat-wont-sleep-in-its-bed` | why won't my cat sleep in its bed | B | triangle-cat-bed, christmas-pet-bed | P0 |
 | 5 | `cat-stroller` | cat stroller | B | pet-stroller, car-pet-seat | P1 |
 | 6 | `indoor-cat-toys-and-play` | best cat toys for indoor cats | B | pom-pom-cat-toy, sisal-cat-scratcher | P1 |
-| 7 | `where-to-place-an-air-purifier` | where to put an air purifier | C | mw200, commercial-air-purifier | P1 |
+| 7 | `where-to-place-an-air-purifier` | where to put an air purifier | C | mw200, commercial-air-purifier, desktop-air-purifier | P1 |
 | 8 | `dehumidifier-for-drying-clothes` | dehumidifier for drying clothes | D | md002, md001 | P1 |
 | 9 | `ideal-indoor-humidity` | ideal indoor humidity | D | md001, md002 | P2 |
 | 10 | `how-to-stop-mold-in-bathroom` | how to stop mold in the bathroom | D | md001, md002 | P2 |

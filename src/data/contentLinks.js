@@ -77,6 +77,10 @@ export const articleTopics = {
     tags: ['allergies', 'air-purifier', 'air-quality'],
     products: ['desktop-air-purifier'],
   },
+  'where-to-place-an-air-purifier': {
+    tags: ['air-purifier', 'air-quality', 'buying-guide'],
+    products: ['mw200', 'commercial-air-purifier', 'desktop-air-purifier'],
+  },
 };
 
 function sortDate(article) {
