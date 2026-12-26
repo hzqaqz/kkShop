@@ -4,6 +4,7 @@ import MarkdownIt from 'markdown-it';
 import { RouterLink, useRoute } from 'vue-router';
 import { useHead } from '@unhead/vue';
 import AirPurifierCalculator from '../components/guide/AirPurifierCalculator.vue';
+import FilterClassChart from '../components/guide/FilterClassChart.vue';
 import FilterGradeCompare from '../components/guide/FilterGradeCompare.vue';
 import FilterStack from '../components/guide/FilterStack.vue';
 import NoiseScale from '../components/guide/NoiseScale.vue';
@@ -44,8 +45,8 @@ const bodyMarkdown = computed(() => {
   return md;
 });
 
-const BLOCK_PATTERN = /\[\[block:(calculator|grade|noise|stack)\]\]/g;
-const BLOCK_TOKEN = /(@@guide-block:(?:calculator|grade|noise|stack)@@)/;
+const BLOCK_PATTERN = /\[\[block:(calculator|en1822|grade|noise|stack)\]\]/g;
+const BLOCK_TOKEN = /(@@guide-block:(?:calculator|en1822|grade|noise|stack)@@)/;
 
 const renderedContent = computed(() =>
   bodyMarkdown.value
@@ -58,7 +59,7 @@ const segments = computed(() =>
     .split(BLOCK_TOKEN)
     .filter(Boolean)
     .map((chunk) => {
-      const block = chunk.match(/^@@guide-block:(calculator|grade|noise|stack)@@$/);
+      const block = chunk.match(/^@@guide-block:(calculator|en1822|grade|noise|stack)@@$/);
       return block ? { type: 'block', name: block[1] } : { type: 'html', html: chunk };
     }),
 );
@@ -172,6 +173,7 @@ useHead(() => ({
         <template v-for="(segment, index) in segments" :key="index">
           <div v-if="segment.type === 'html'" class="blog-detail-segment" v-html="segment.html" />
           <AirPurifierCalculator v-else-if="segment.name === 'calculator'" />
+          <FilterClassChart v-else-if="segment.name === 'en1822'" />
           <FilterGradeCompare v-else-if="segment.name === 'grade'" />
           <NoiseScale v-else-if="segment.name === 'noise'" />
           <FilterStack v-else-if="segment.name === 'stack'" />

@@ -402,7 +402,8 @@
 | **slug** | `h13-vs-h12-hepa` |
 | **支柱** | C |
 | **内链** | 产品：`/products/mw200`、`/products/commercial-air-purifier`；文章：`/blogs/filter-care-everyday-performance`、`/blogs/how-to-choose-an-air-purifier-for-pets` |
-| **字数** | 1800–2500 |
+| **外链** | DIN Media「DIN EN 1822-1:2019」标准页、US EPA「What is a HEPA filter?」 |
+| **字数** | 1800–2500（**已发布 2026-12-26**，正文约 2,480 词，存档 `docs/blog-drafts/h13-vs-h12-hepa.md`） |
 | **差异化** | ⚠️ 现有 *How to Choose an Air Purifier for Pets* 已用一节讲"H13 就是 HEPA"。这篇必须**只做** EN 1822 分级、MPPS、真伪 HEPA 命名、滤网寿命与更换——不要再讲"宠物房该选多大的机器" |
 | **重叠处理** | 发布后回填：在那篇的第 2 节末尾加一句"各等级的完整解释见 H13 vs H12 HEPA"，双向内链 |
 
@@ -587,12 +588,12 @@ B 端：commercial-air-purifier · md001 · md002 · commercial-dehumidifier · 
 
 | 老文章 | 加什么 |
 |---|---|
-| How to Choose an Air Purifier for You and Your Pet | ✅ 已回填 → `#2 猫砂异味`（2026-11-14，碳层那条）；✅ 已回填 → `#7 摆放`（2026-12-17，开头那句）；仍待 → `#11 H13 vs H12` |
+| How to Choose an Air Purifier for You and Your Pet | ✅ 已回填 → `#2 猫砂异味`（2026-11-14，碳层那条）；✅ 已回填 → `#7 摆放`（2026-12-17，开头那句）；✅ 已回填 → `#11 H13 vs H12`（2026-12-26，第 2 节末尾） |
 | Air Purifier for Pet Dander in Bedroom | ✅ 已回填 → `#2 猫砂异味`（2026-11-14）；✅ 已回填 → `#7 摆放`（2026-12-17，每天 routine 那条） |
 | How Indoor Air Quality Affects Your Pets | ✅ 已回填 → `#1`（2026-11-06）；✅ 已回填 → `#7 摆放`（2026-12-17，Simple Steps 段）；仍待加 → `#6 室内猫玩耍` |
 | How Humid Air Affects Pets | ✅ 已回填 → `#4 猫窝`（2026-11-14，温度/舒适那段）；仍待 → `#9 理想湿度` |
 | Beyond Comfort / Data-Driven Science | → `#9`、`#10` |
-| Filter Care for Everyday Performance | → `#11` |
+| Filter Care for Everyday Performance | ✅ 已回填 → `#11`（2026-12-26） |
 | 每篇新宠物用品文章 | → `/products#对应分类` + 1 篇空气/湿度文章（把人群接到净化器线） |
 
 ### 6.6 可选的结构升级（不是这一轮必须做的）

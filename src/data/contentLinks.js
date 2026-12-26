@@ -81,6 +81,10 @@ export const articleTopics = {
     tags: ['air-purifier', 'air-quality', 'buying-guide'],
     products: ['mw200', 'commercial-air-purifier', 'desktop-air-purifier'],
   },
+  'h13-vs-h12-hepa': {
+    tags: ['air-purifier', 'filters', 'buying-guide'],
+    products: ['mw200', 'commercial-air-purifier'],
+  },
 };
 
 function sortDate(article) {
